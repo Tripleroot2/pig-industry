@@ -1,0 +1,932 @@
+[
+ {
+  "id": "copper_ore",
+  "zh": "铜矿",
+  "en": "Copper Ore",
+  "icon": {
+   "shape": "ore",
+   "material": "copper"
+  },
+  "stack": 64,
+  "place": "ore_copper"
+ },
+ {
+  "id": "tin_ore",
+  "zh": "锡矿",
+  "en": "Tin Ore",
+  "icon": {
+   "shape": "ore",
+   "material": "tin"
+  },
+  "stack": 64,
+  "place": "ore_tin"
+ },
+ {
+  "id": "iron_ore",
+  "zh": "铁矿",
+  "en": "Iron Ore",
+  "icon": {
+   "shape": "ore",
+   "material": "iron"
+  },
+  "stack": 64,
+  "place": "ore_iron"
+ },
+ {
+  "id": "coal_ore",
+  "zh": "煤矿",
+  "en": "Coal Ore",
+  "icon": {
+   "shape": "ore",
+   "material": "coal"
+  },
+  "stack": 64,
+  "place": "ore_coal"
+ },
+ {
+  "id": "bauxite_ore",
+  "zh": "铝土矿",
+  "en": "Bauxite Ore",
+  "icon": {
+   "shape": "ore",
+   "material": "bauxite"
+  },
+  "stack": 64,
+  "place": "ore_bauxite"
+ },
+ {
+  "id": "redstone_ore",
+  "zh": "红石矿",
+  "en": "Redstone Ore",
+  "icon": {
+   "shape": "ore",
+   "material": "redstone"
+  },
+  "stack": 64,
+  "place": "ore_redstone"
+ },
+ {
+  "id": "copper_crushed",
+  "zh": "铜碎矿",
+  "en": "Copper Crushed",
+  "icon": {
+   "shape": "crushed",
+   "material": "copper"
+  },
+  "stack": 64
+ },
+ {
+  "id": "copper_dust",
+  "zh": "铜粉",
+  "en": "Copper Dust",
+  "icon": {
+   "shape": "dust",
+   "material": "copper"
+  },
+  "stack": 64
+ },
+ {
+  "id": "copper_ingot",
+  "zh": "铜锭",
+  "en": "Copper Ingot",
+  "icon": {
+   "shape": "ingot",
+   "material": "copper"
+  },
+  "stack": 64
+ },
+ {
+  "id": "copper_plate",
+  "zh": "铜板",
+  "en": "Copper Plate",
+  "icon": {
+   "shape": "plate",
+   "material": "copper"
+  },
+  "stack": 64
+ },
+ {
+  "id": "copper_wire",
+  "zh": "铜线",
+  "en": "Copper Wire",
+  "icon": {
+   "shape": "wire",
+   "material": "copper"
+  },
+  "stack": 64
+ },
+ {
+  "id": "copper_block",
+  "zh": "铜块",
+  "en": "Copper Block",
+  "icon": {
+   "shape": "block",
+   "material": "copper"
+  },
+  "stack": 64
+ },
+ {
+  "id": "tin_crushed",
+  "zh": "锡碎矿",
+  "en": "Tin Crushed",
+  "icon": {
+   "shape": "crushed",
+   "material": "tin"
+  },
+  "stack": 64
+ },
+ {
+  "id": "tin_dust",
+  "zh": "锡粉",
+  "en": "Tin Dust",
+  "icon": {
+   "shape": "dust",
+   "material": "tin"
+  },
+  "stack": 64
+ },
+ {
+  "id": "tin_ingot",
+  "zh": "锡锭",
+  "en": "Tin Ingot",
+  "icon": {
+   "shape": "ingot",
+   "material": "tin"
+  },
+  "stack": 64
+ },
+ {
+  "id": "tin_plate",
+  "zh": "锡板",
+  "en": "Tin Plate",
+  "icon": {
+   "shape": "plate",
+   "material": "tin"
+  },
+  "stack": 64
+ },
+ {
+  "id": "tin_wire",
+  "zh": "锡线",
+  "en": "Tin Wire",
+  "icon": {
+   "shape": "wire",
+   "material": "tin"
+  },
+  "stack": 64
+ },
+ {
+  "id": "tin_block",
+  "zh": "锡块",
+  "en": "Tin Block",
+  "icon": {
+   "shape": "block",
+   "material": "tin"
+  },
+  "stack": 64
+ },
+ {
+  "id": "iron_crushed",
+  "zh": "铁碎矿",
+  "en": "Iron Crushed",
+  "icon": {
+   "shape": "crushed",
+   "material": "iron"
+  },
+  "stack": 64
+ },
+ {
+  "id": "iron_dust",
+  "zh": "铁粉",
+  "en": "Iron Dust",
+  "icon": {
+   "shape": "dust",
+   "material": "iron"
+  },
+  "stack": 64
+ },
+ {
+  "id": "iron_ingot",
+  "zh": "铁锭",
+  "en": "Iron Ingot",
+  "icon": {
+   "shape": "ingot",
+   "material": "iron"
+  },
+  "stack": 64
+ },
+ {
+  "id": "iron_plate",
+  "zh": "铁板",
+  "en": "Iron Plate",
+  "icon": {
+   "shape": "plate",
+   "material": "iron"
+  },
+  "stack": 64
+ },
+ {
+  "id": "iron_wire",
+  "zh": "铁线",
+  "en": "Iron Wire",
+  "icon": {
+   "shape": "wire",
+   "material": "iron"
+  },
+  "stack": 64
+ },
+ {
+  "id": "iron_rod",
+  "zh": "铁棒",
+  "en": "Iron Rod",
+  "icon": {
+   "shape": "rod",
+   "material": "iron"
+  },
+  "stack": 64
+ },
+ {
+  "id": "iron_gear",
+  "zh": "铁齿轮",
+  "en": "Iron Gear",
+  "icon": {
+   "shape": "gear",
+   "material": "iron"
+  },
+  "stack": 64
+ },
+ {
+  "id": "iron_block",
+  "zh": "铁块",
+  "en": "Iron Block",
+  "icon": {
+   "shape": "block",
+   "material": "iron"
+  },
+  "stack": 64
+ },
+ {
+  "id": "bronze_dust",
+  "zh": "青铜粉",
+  "en": "Bronze Dust",
+  "icon": {
+   "shape": "dust",
+   "material": "bronze"
+  },
+  "stack": 64
+ },
+ {
+  "id": "bronze_ingot",
+  "zh": "青铜锭",
+  "en": "Bronze Ingot",
+  "icon": {
+   "shape": "ingot",
+   "material": "bronze"
+  },
+  "stack": 64
+ },
+ {
+  "id": "bronze_plate",
+  "zh": "青铜板",
+  "en": "Bronze Plate",
+  "icon": {
+   "shape": "plate",
+   "material": "bronze"
+  },
+  "stack": 64
+ },
+ {
+  "id": "bronze_gear",
+  "zh": "青铜齿轮",
+  "en": "Bronze Gear",
+  "icon": {
+   "shape": "gear",
+   "material": "bronze"
+  },
+  "stack": 64
+ },
+ {
+  "id": "bronze_block",
+  "zh": "青铜块",
+  "en": "Bronze Block",
+  "icon": {
+   "shape": "block",
+   "material": "bronze"
+  },
+  "stack": 64
+ },
+ {
+  "id": "steel_dust",
+  "zh": "钢粉",
+  "en": "Steel Dust",
+  "icon": {
+   "shape": "dust",
+   "material": "steel"
+  },
+  "stack": 64
+ },
+ {
+  "id": "steel_ingot",
+  "zh": "钢锭",
+  "en": "Steel Ingot",
+  "icon": {
+   "shape": "ingot",
+   "material": "steel"
+  },
+  "stack": 64
+ },
+ {
+  "id": "steel_plate",
+  "zh": "钢板",
+  "en": "Steel Plate",
+  "icon": {
+   "shape": "plate",
+   "material": "steel"
+  },
+  "stack": 64
+ },
+ {
+  "id": "steel_wire",
+  "zh": "钢线",
+  "en": "Steel Wire",
+  "icon": {
+   "shape": "wire",
+   "material": "steel"
+  },
+  "stack": 64
+ },
+ {
+  "id": "steel_rod",
+  "zh": "钢棒",
+  "en": "Steel Rod",
+  "icon": {
+   "shape": "rod",
+   "material": "steel"
+  },
+  "stack": 64
+ },
+ {
+  "id": "steel_gear",
+  "zh": "钢齿轮",
+  "en": "Steel Gear",
+  "icon": {
+   "shape": "gear",
+   "material": "steel"
+  },
+  "stack": 64
+ },
+ {
+  "id": "steel_block",
+  "zh": "钢块",
+  "en": "Steel Block",
+  "icon": {
+   "shape": "block",
+   "material": "steel"
+  },
+  "stack": 64
+ },
+ {
+  "id": "aluminium_dust",
+  "zh": "铝粉",
+  "en": "Aluminium Dust",
+  "icon": {
+   "shape": "dust",
+   "material": "aluminium"
+  },
+  "stack": 64
+ },
+ {
+  "id": "aluminium_ingot",
+  "zh": "铝锭",
+  "en": "Aluminium Ingot",
+  "icon": {
+   "shape": "ingot",
+   "material": "aluminium"
+  },
+  "stack": 64
+ },
+ {
+  "id": "aluminium_plate",
+  "zh": "铝板",
+  "en": "Aluminium Plate",
+  "icon": {
+   "shape": "plate",
+   "material": "aluminium"
+  },
+  "stack": 64
+ },
+ {
+  "id": "aluminium_wire",
+  "zh": "铝线",
+  "en": "Aluminium Wire",
+  "icon": {
+   "shape": "wire",
+   "material": "aluminium"
+  },
+  "stack": 64
+ },
+ {
+  "id": "aluminium_block",
+  "zh": "铝块",
+  "en": "Aluminium Block",
+  "icon": {
+   "shape": "block",
+   "material": "aluminium"
+  },
+  "stack": 64
+ },
+ {
+  "id": "annealed_copper_ingot",
+  "zh": "退火铜锭",
+  "en": "Annealed Copper Ingot",
+  "icon": {
+   "shape": "ingot",
+   "material": "annealed_copper"
+  },
+  "stack": 64
+ },
+ {
+  "id": "annealed_copper_wire",
+  "zh": "退火铜线",
+  "en": "Annealed Copper Wire",
+  "icon": {
+   "shape": "wire",
+   "material": "annealed_copper"
+  },
+  "stack": 64
+ },
+ {
+  "id": "bauxite_crushed",
+  "zh": "铝土碎矿",
+  "en": "Bauxite Crushed",
+  "icon": {
+   "shape": "crushed",
+   "material": "bauxite"
+  },
+  "stack": 64
+ },
+ {
+  "id": "bauxite_dust",
+  "zh": "铝土粉",
+  "en": "Bauxite Dust",
+  "icon": {
+   "shape": "dust",
+   "material": "bauxite"
+  },
+  "stack": 64
+ },
+ {
+  "id": "coal_dust",
+  "zh": "煤粉",
+  "en": "Coal Dust",
+  "icon": {
+   "shape": "dust",
+   "material": "coal"
+  },
+  "stack": 64
+ },
+ {
+  "id": "coal",
+  "zh": "煤",
+  "en": "Coal",
+  "icon": {
+   "shape": "coal"
+  },
+  "stack": 64
+ },
+ {
+  "id": "redstone_dust",
+  "zh": "红石粉",
+  "en": "Redstone Dust",
+  "icon": {
+   "shape": "dust",
+   "material": "redstone"
+  },
+  "stack": 64
+ },
+ {
+  "id": "log",
+  "zh": "原木",
+  "en": "Log",
+  "icon": {
+   "shape": "log"
+  },
+  "stack": 64,
+  "place": "log"
+ },
+ {
+  "id": "planks",
+  "zh": "木板",
+  "en": "Planks",
+  "icon": {
+   "shape": "planks"
+  },
+  "stack": 64,
+  "place": "planks"
+ },
+ {
+  "id": "stick",
+  "zh": "木棍",
+  "en": "Stick",
+  "icon": {
+   "shape": "stick"
+  },
+  "stack": 64
+ },
+ {
+  "id": "cobblestone",
+  "zh": "圆石",
+  "en": "Cobblestone",
+  "icon": {
+   "shape": "block",
+   "material": "stone"
+  },
+  "stack": 64,
+  "place": "stone"
+ },
+ {
+  "id": "sticky_resin",
+  "zh": "粘性树脂",
+  "en": "Sticky Resin",
+  "icon": {
+   "shape": "resin"
+  },
+  "stack": 64
+ },
+ {
+  "id": "rubber_sheet",
+  "zh": "橡胶片",
+  "en": "Rubber Sheet",
+  "icon": {
+   "shape": "sheet",
+   "material": "rubber"
+  },
+  "stack": 64
+ },
+ {
+  "id": "casing_lv",
+  "zh": "低压机器外壳",
+  "en": "LV Machine Casing",
+  "icon": {
+   "shape": "casing"
+  },
+  "stack": 64
+ },
+ {
+  "id": "casing_mv",
+  "zh": "中压机器外壳",
+  "en": "MV Machine Casing",
+  "icon": {
+   "shape": "casing"
+  },
+  "stack": 64
+ },
+ {
+  "id": "hull_lv",
+  "zh": "低压机器框架",
+  "en": "LV Machine Hull",
+  "icon": {
+   "shape": "hull"
+  },
+  "stack": 64
+ },
+ {
+  "id": "hull_mv",
+  "zh": "中压机器框架",
+  "en": "MV Machine Hull",
+  "icon": {
+   "shape": "hull"
+  },
+  "stack": 64
+ },
+ {
+  "id": "circuit_lv",
+  "zh": "基础电子电路",
+  "en": "Basic Electronic Circuit",
+  "icon": {
+   "shape": "circuit"
+  },
+  "stack": 64
+ },
+ {
+  "id": "circuit_mv",
+  "zh": "优质电子电路",
+  "en": "Good Electronic Circuit",
+  "icon": {
+   "shape": "circuit"
+  },
+  "stack": 64
+ },
+ {
+  "id": "motor_lv",
+  "zh": "低压电动马达",
+  "en": "LV Electric Motor",
+  "icon": {
+   "shape": "motor"
+  },
+  "stack": 64
+ },
+ {
+  "id": "pump_lv",
+  "zh": "低压电动泵",
+  "en": "LV Electric Pump",
+  "icon": {
+   "shape": "pump"
+  },
+  "stack": 64
+ },
+ {
+  "id": "conveyor_lv",
+  "zh": "低压传送带",
+  "en": "LV Conveyor Module",
+  "icon": {
+   "shape": "conveyor"
+  },
+  "stack": 64
+ },
+ {
+  "id": "battery_lv",
+  "zh": "低压电池",
+  "en": "LV Battery",
+  "icon": {
+   "shape": "battery"
+  },
+  "stack": 64
+ },
+ {
+  "id": "pickaxe_stone",
+  "zh": "石镐",
+  "en": "Stone Pickaxe",
+  "icon": {
+   "shape": "pickaxe"
+  },
+  "stack": 1,
+  "tool": "pickaxe_stone"
+ },
+ {
+  "id": "pickaxe_iron",
+  "zh": "铁镐",
+  "en": "Iron Pickaxe",
+  "icon": {
+   "shape": "pickaxe"
+  },
+  "stack": 1,
+  "tool": "pickaxe_iron"
+ },
+ {
+  "id": "hammer",
+  "zh": "锤子",
+  "en": "Forge Hammer",
+  "icon": {
+   "shape": "hammer"
+  },
+  "stack": 1,
+  "tool": "hammer"
+ },
+ {
+  "id": "wrench",
+  "zh": "扳手",
+  "en": "Wrench",
+  "icon": {
+   "shape": "wrench"
+  },
+  "stack": 1,
+  "tool": "wrench"
+ },
+ {
+  "id": "wire_cutters",
+  "zh": "剪线钳",
+  "en": "Wire Cutters",
+  "icon": {
+   "shape": "cutters"
+  },
+  "stack": 1,
+  "tool": "wire_cutters"
+ },
+ {
+  "id": "crafting_table",
+  "zh": "工作台",
+  "en": "Crafting Table",
+  "icon": {
+   "shape": "crafting_table"
+  },
+  "stack": 64,
+  "place": "crafting_table"
+ },
+ {
+  "id": "chest",
+  "zh": "箱子",
+  "en": "Chest",
+  "icon": {
+   "shape": "chest"
+  },
+  "stack": 64,
+  "place": "chest"
+ },
+ {
+  "id": "furnace",
+  "zh": "石炉",
+  "en": "Furnace",
+  "icon": {
+   "shape": "furnace"
+  },
+  "stack": 64,
+  "place": "furnace"
+ },
+ {
+  "id": "torch",
+  "zh": "火把",
+  "en": "Torch",
+  "icon": {
+   "shape": "torch"
+  },
+  "stack": 64,
+  "place": "torch"
+ },
+ {
+  "id": "cable_tin",
+  "zh": "锡线缆",
+  "en": "Tin Cable",
+  "icon": {
+   "shape": "cable",
+   "material": "tin"
+  },
+  "stack": 64,
+  "place": "cable_tin"
+ },
+ {
+  "id": "cable_copper",
+  "zh": "铜线缆",
+  "en": "Copper Cable",
+  "icon": {
+   "shape": "cable",
+   "material": "copper"
+  },
+  "stack": 64,
+  "place": "cable_copper"
+ },
+ {
+  "id": "cable_annealed_copper",
+  "zh": "退火铜线缆",
+  "en": "Annealed Copper Cable",
+  "icon": {
+   "shape": "cable",
+   "material": "annealed_copper"
+  },
+  "stack": 64,
+  "place": "cable_annealed_copper"
+ },
+ {
+  "id": "macerator_lv",
+  "zh": "低压研磨机",
+  "en": "LV Macerator",
+  "icon": {
+   "shape": "machine",
+   "machine": "macerator_lv"
+  },
+  "stack": 1,
+  "place_machine": "macerator_lv"
+ },
+ {
+  "id": "electric_furnace_lv",
+  "zh": "低压电炉",
+  "en": "LV Electric Furnace",
+  "icon": {
+   "shape": "machine",
+   "machine": "electric_furnace_lv"
+  },
+  "stack": 1,
+  "place_machine": "electric_furnace_lv"
+ },
+ {
+  "id": "compressor_lv",
+  "zh": "低压压缩机",
+  "en": "LV Compressor",
+  "icon": {
+   "shape": "machine",
+   "machine": "compressor_lv"
+  },
+  "stack": 1,
+  "place_machine": "compressor_lv"
+ },
+ {
+  "id": "alloy_smelter_lv",
+  "zh": "低压合金炉",
+  "en": "LV Alloy Smelter",
+  "icon": {
+   "shape": "machine",
+   "machine": "alloy_smelter_lv"
+  },
+  "stack": 1,
+  "place_machine": "alloy_smelter_lv"
+ },
+ {
+  "id": "wiremill_lv",
+  "zh": "低压线材轧机",
+  "en": "LV Wiremill",
+  "icon": {
+   "shape": "machine",
+   "machine": "wiremill_lv"
+  },
+  "stack": 1,
+  "place_machine": "wiremill_lv"
+ },
+ {
+  "id": "assembler_lv",
+  "zh": "低压组装机",
+  "en": "LV Assembler",
+  "icon": {
+   "shape": "machine",
+   "machine": "assembler_lv"
+  },
+  "stack": 1,
+  "place_machine": "assembler_lv"
+ },
+ {
+  "id": "electrolyzer_mv",
+  "zh": "中压电解机",
+  "en": "MV Electrolyzer",
+  "icon": {
+   "shape": "machine",
+   "machine": "electrolyzer_mv"
+  },
+  "stack": 1,
+  "place_machine": "electrolyzer_mv"
+ },
+ {
+  "id": "steam_boiler_lv",
+  "zh": "低压蒸汽锅炉",
+  "en": "LV Steam Boiler",
+  "icon": {
+   "shape": "machine",
+   "machine": "steam_boiler_lv"
+  },
+  "stack": 1,
+  "place_machine": "steam_boiler_lv"
+ },
+ {
+  "id": "steam_turbine_lv",
+  "zh": "低压蒸汽涡轮",
+  "en": "LV Steam Turbine",
+  "icon": {
+   "shape": "machine",
+   "machine": "steam_turbine_lv"
+  },
+  "stack": 1,
+  "place_machine": "steam_turbine_lv"
+ },
+ {
+  "id": "steam_turbine_mv",
+  "zh": "中压蒸汽涡轮",
+  "en": "MV Steam Turbine",
+  "icon": {
+   "shape": "machine",
+   "machine": "steam_turbine_mv"
+  },
+  "stack": 1,
+  "place_machine": "steam_turbine_mv"
+ },
+ {
+  "id": "primitive_blast_furnace",
+  "zh": "土高炉",
+  "en": "Primitive Blast Furnace",
+  "icon": {
+   "shape": "machine",
+   "machine": "primitive_blast_furnace"
+  },
+  "stack": 1,
+  "place_machine": "primitive_blast_furnace"
+ },
+ {
+  "id": "battery_buffer_lv",
+  "zh": "低压电池缓冲器",
+  "en": "LV Battery Buffer",
+  "icon": {
+   "shape": "machine",
+   "machine": "battery_buffer_lv"
+  },
+  "stack": 1,
+  "place_machine": "battery_buffer_lv"
+ },
+ {
+  "id": "annealed_copper_plate",
+  "zh": "退火铜板",
+  "en": "Annealed Copper Plate",
+  "icon": {
+   "shape": "plate",
+   "material": "annealed_copper"
+  },
+  "stack": 64
+ },
+ {
+  "id": "electrolyzer_lv",
+  "zh": "低压电解机",
+  "en": "LV Electrolyzer",
+  "icon": {
+   "shape": "machine",
+   "machine": "electrolyzer_lv"
+  },
+  "stack": 1,
+  "place_machine": "electrolyzer_lv"
+ }
+]

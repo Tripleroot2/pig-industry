@@ -1,0 +1,48 @@
+{
+  "width": 128,
+  "height": 128,
+  "seed": 20261128,
+  "veins": [
+    {
+      "ore": "copper",
+      "count": 26,
+      "min_size": 18,
+      "max_size": 34
+    },
+    {
+      "ore": "tin",
+      "count": 20,
+      "min_size": 16,
+      "max_size": 30
+    },
+    {
+      "ore": "iron",
+      "count": 22,
+      "min_size": 18,
+      "max_size": 34
+    },
+    {
+      "ore": "coal",
+      "count": 24,
+      "min_size": 20,
+      "max_size": 40
+    },
+    {
+      "ore": "bauxite",
+      "count": 12,
+      "min_size": 14,
+      "max_size": 26
+    },
+    {
+      "ore": "redstone",
+      "count": 10,
+      "min_size": 10,
+      "max_size": 18
+    }
+  ],
+  "ponds": 6,
+  "pond_min": 4,
+  "pond_max": 8,
+  "rubber_trees": 16,
+  "stone_patches": 40
+}

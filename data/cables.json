@@ -1,0 +1,23 @@
+{
+  "tin": {
+    "zh": "锡线缆",
+    "max_voltage": 32,
+    "max_amp": 1,
+    "loss": 1,
+    "color": "#cfd6dc"
+  },
+  "copper": {
+    "zh": "铜线缆",
+    "max_voltage": 32,
+    "max_amp": 1,
+    "loss": 2,
+    "color": "#e08a4f"
+  },
+  "annealed_copper": {
+    "zh": "退火铜线缆",
+    "max_voltage": 128,
+    "max_amp": 1,
+    "loss": 1,
+    "color": "#e6b07a"
+  }
+}

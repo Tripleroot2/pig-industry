@@ -1,0 +1,251 @@
+{
+  "grass": {
+    "zh": "草方块",
+    "solid": false,
+    "sprite": "tiles/grass.png",
+    "drops": [
+      {
+        "item": "dirt",
+        "n": 1
+      }
+    ],
+    "need": null
+  },
+  "dirt": {
+    "zh": "泥土",
+    "solid": false,
+    "sprite": "tiles/dirt.png",
+    "drops": [
+      {
+        "item": "dirt",
+        "n": 1
+      }
+    ],
+    "need": null
+  },
+  "stone": {
+    "zh": "石头",
+    "solid": true,
+    "sprite": "tiles/stone.png",
+    "drops": [
+      {
+        "item": "cobblestone",
+        "n": 1
+      }
+    ],
+    "need": "pickaxe"
+  },
+  "water": {
+    "zh": "水",
+    "solid": true,
+    "sprite": "tiles/water.png",
+    "drops": [],
+    "need": null,
+    "liquid": true
+  },
+  "log": {
+    "zh": "橡胶原木",
+    "solid": true,
+    "sprite": "tiles/log.png",
+    "drops": [
+      {
+        "item": "log",
+        "n": 1
+      }
+    ],
+    "need": null
+  },
+  "leaves": {
+    "zh": "橡胶树叶",
+    "solid": false,
+    "sprite": "tiles/leaves.png",
+    "drops": [
+      {
+        "item": "sticky_resin",
+        "n": 1,
+        "chance": 0.25
+      }
+    ],
+    "need": null
+  },
+  "planks": {
+    "zh": "木板",
+    "solid": false,
+    "sprite": "tiles/planks.png",
+    "drops": [
+      {
+        "item": "planks",
+        "n": 1
+      }
+    ],
+    "need": null
+  },
+  "crafting_table": {
+    "zh": "工作台",
+    "solid": true,
+    "sprite": "tiles/crafting_table.png",
+    "drops": [
+      {
+        "item": "crafting_table",
+        "n": 1
+      }
+    ],
+    "need": null,
+    "gui": "crafting"
+  },
+  "chest": {
+    "zh": "箱子",
+    "solid": true,
+    "sprite": "tiles/chest.png",
+    "drops": [
+      {
+        "item": "chest",
+        "n": 1
+      }
+    ],
+    "need": null,
+    "gui": "chest"
+  },
+  "furnace": {
+    "zh": "石炉",
+    "solid": true,
+    "sprite": "tiles/furnace.png",
+    "drops": [
+      {
+        "item": "furnace",
+        "n": 1
+      }
+    ],
+    "need": "pickaxe",
+    "gui": "furnace"
+  },
+  "torch": {
+    "zh": "火把",
+    "solid": false,
+    "sprite": "tiles/torch.png",
+    "drops": [
+      {
+        "item": "torch",
+        "n": 1
+      }
+    ],
+    "need": null
+  },
+  "cable_tin": {
+    "zh": "锡线缆",
+    "solid": false,
+    "sprite": null,
+    "drops": [
+      {
+        "item": "cable_tin",
+        "n": 1
+      }
+    ],
+    "need": null,
+    "cable": "tin"
+  },
+  "cable_copper": {
+    "zh": "铜线缆",
+    "solid": false,
+    "sprite": null,
+    "drops": [
+      {
+        "item": "cable_copper",
+        "n": 1
+      }
+    ],
+    "need": null,
+    "cable": "copper"
+  },
+  "cable_annealed_copper": {
+    "zh": "退火铜线缆",
+    "solid": false,
+    "sprite": null,
+    "drops": [
+      {
+        "item": "cable_annealed_copper",
+        "n": 1
+      }
+    ],
+    "need": null,
+    "cable": "annealed_copper"
+  },
+  "ore_copper": {
+    "zh": "铜矿石",
+    "solid": true,
+    "sprite": "tiles/ore_copper.png",
+    "drops": [
+      {
+        "item": "copper_ore",
+        "n": 1
+      }
+    ],
+    "need": "pickaxe",
+    "ore": "copper"
+  },
+  "ore_tin": {
+    "zh": "锡矿石",
+    "solid": true,
+    "sprite": "tiles/ore_tin.png",
+    "drops": [
+      {
+        "item": "tin_ore",
+        "n": 1
+      }
+    ],
+    "need": "pickaxe",
+    "ore": "tin"
+  },
+  "ore_iron": {
+    "zh": "铁矿石",
+    "solid": true,
+    "sprite": "tiles/ore_iron.png",
+    "drops": [
+      {
+        "item": "iron_ore",
+        "n": 1
+      }
+    ],
+    "need": "pickaxe",
+    "ore": "iron"
+  },
+  "ore_coal": {
+    "zh": "煤矿石",
+    "solid": true,
+    "sprite": "tiles/ore_coal.png",
+    "drops": [
+      {
+        "item": "coal_ore",
+        "n": 1
+      }
+    ],
+    "need": "pickaxe",
+    "ore": "coal"
+  },
+  "ore_bauxite": {
+    "zh": "铝土矿石",
+    "solid": true,
+    "sprite": "tiles/ore_bauxite.png",
+    "drops": [
+      {
+        "item": "bauxite_ore",
+        "n": 1
+      }
+    ],
+    "need": "pickaxe",
+    "ore": "bauxite"
+  },
+  "ore_redstone": {
+    "zh": "红石矿石",
+    "solid": true,
+    "sprite": "tiles/ore_redstone.png",
+    "drops": [
+      {
+        "item": "redstone_ore",
+        "n": 1
+      }
+    ],
+    "need": "pickaxe",
+    "ore": "redstone"
+  }
+}

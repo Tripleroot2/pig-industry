@@ -1,0 +1,47 @@
+{
+  "tiers": [
+    {
+      "id": "ULV",
+      "index": 0,
+      "voltage": 8,
+      "va": 7,
+      "zh": "超低压",
+      "color": "#8a8a90",
+      "locked": true
+    },
+    {
+      "id": "LV",
+      "index": 1,
+      "voltage": 32,
+      "va": 30,
+      "zh": "低压",
+      "color": "#c9a14a",
+      "locked": false
+    },
+    {
+      "id": "MV",
+      "index": 2,
+      "voltage": 128,
+      "va": 120,
+      "zh": "中压",
+      "color": "#7fb2e5",
+      "locked": false
+    },
+    {
+      "id": "HV",
+      "index": 3,
+      "voltage": 512,
+      "va": 480,
+      "zh": "高压",
+      "color": "#b06fd6",
+      "locked": true
+    }
+  ],
+  "buffer_multiplier": 64,
+  "amps_per_tick": 1,
+  "overclock": {
+    "eu_mult": 4,
+    "time_div": 2
+  },
+  "powerstall_ticks": 40
+}

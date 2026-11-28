@@ -1,0 +1,145 @@
+{
+ "macerator_lv": {
+  "zh": "低压研磨机",
+  "en": "LV Macerator",
+  "tier": "LV",
+  "role": "recipe",
+  "recipe_type": "macerator",
+  "glyph": "crusher",
+  "color": "#c9a14a",
+  "id": "macerator_lv",
+  "sprite": "machines/macerator_lv.png"
+ },
+ "electric_furnace_lv": {
+  "zh": "低压电炉",
+  "en": "LV Electric Furnace",
+  "tier": "LV",
+  "role": "recipe",
+  "recipe_type": "electric_furnace",
+  "glyph": "flame",
+  "color": "#c9a14a",
+  "id": "electric_furnace_lv",
+  "sprite": "machines/electric_furnace_lv.png"
+ },
+ "compressor_lv": {
+  "zh": "低压压缩机",
+  "en": "LV Compressor",
+  "tier": "LV",
+  "role": "recipe",
+  "recipe_type": "compressor",
+  "glyph": "piston",
+  "color": "#c9a14a",
+  "id": "compressor_lv",
+  "sprite": "machines/compressor_lv.png"
+ },
+ "alloy_smelter_lv": {
+  "zh": "低压合金炉",
+  "en": "LV Alloy Smelter",
+  "tier": "LV",
+  "role": "recipe",
+  "recipe_type": "alloy_smelter",
+  "glyph": "mixer",
+  "color": "#c9a14a",
+  "id": "alloy_smelter_lv",
+  "sprite": "machines/alloy_smelter_lv.png"
+ },
+ "wiremill_lv": {
+  "zh": "低压线材轧机",
+  "en": "LV Wiremill",
+  "tier": "LV",
+  "role": "recipe",
+  "recipe_type": "wiremill",
+  "glyph": "wire",
+  "color": "#c9a14a",
+  "id": "wiremill_lv",
+  "sprite": "machines/wiremill_lv.png"
+ },
+ "assembler_lv": {
+  "zh": "低压组装机",
+  "en": "LV Assembler",
+  "tier": "LV",
+  "role": "recipe",
+  "recipe_type": "assembler",
+  "glyph": "circuit",
+  "color": "#c9a14a",
+  "id": "assembler_lv",
+  "sprite": "machines/assembler_lv.png"
+ },
+ "electrolyzer_mv": {
+  "zh": "中压电解机",
+  "en": "MV Electrolyzer",
+  "tier": "MV",
+  "role": "recipe",
+  "recipe_type": "electrolyzer",
+  "glyph": "coil",
+  "color": "#7fb2e5",
+  "id": "electrolyzer_mv",
+  "sprite": "machines/electrolyzer_mv.png"
+ },
+ "steam_boiler_lv": {
+  "zh": "低压蒸汽锅炉",
+  "en": "LV Steam Boiler",
+  "tier": "LV",
+  "role": "boiler",
+  "glyph": "boiler",
+  "color": "#c9a14a",
+  "steam_per_tick": 20,
+  "id": "steam_boiler_lv",
+  "sprite": "machines/steam_boiler_lv.png"
+ },
+ "steam_turbine_lv": {
+  "zh": "低压蒸汽涡轮",
+  "en": "LV Steam Turbine",
+  "tier": "LV",
+  "role": "generator",
+  "glyph": "turbine",
+  "color": "#c9a14a",
+  "steam_per_tick": 20,
+  "id": "steam_turbine_lv",
+  "sprite": "machines/steam_turbine_lv.png"
+ },
+ "steam_turbine_mv": {
+  "zh": "中压蒸汽涡轮",
+  "en": "MV Steam Turbine",
+  "tier": "MV",
+  "role": "generator",
+  "glyph": "turbine",
+  "color": "#7fb2e5",
+  "steam_per_tick": 80,
+  "id": "steam_turbine_mv",
+  "sprite": "machines/steam_turbine_mv.png"
+ },
+ "primitive_blast_furnace": {
+  "zh": "土高炉",
+  "en": "Primitive Blast Furnace",
+  "tier": "ULV",
+  "role": "fueled_recipe",
+  "recipe_type": "blast_furnace",
+  "glyph": "brick",
+  "color": "#a06a4a",
+  "id": "primitive_blast_furnace",
+  "sprite": "machines/primitive_blast_furnace.png"
+ },
+ "battery_buffer_lv": {
+  "zh": "低压电池缓冲器",
+  "en": "LV Battery Buffer",
+  "tier": "LV",
+  "role": "storage",
+  "glyph": "battery",
+  "color": "#c9a14a",
+  "capacity": 100000,
+  "id": "battery_buffer_lv",
+  "sprite": "machines/battery_buffer_lv.png"
+ },
+ "electrolyzer_lv": {
+  "zh": "低压电解机",
+  "en": "LV Electrolyzer",
+  "tier": "LV",
+  "role": "recipe",
+  "recipe_type": "electrolyzer",
+  "glyph": "coil",
+  "color": "#7fb2e5",
+  "id": "electrolyzer_lv",
+  "sprite": "machines/electrolyzer_lv.png"
+ }
+}

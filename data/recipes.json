@@ -1,0 +1,1879 @@
+{
+ "macerator": [
+  {
+   "id": "copper_ore",
+   "in": {
+    "copper_ore": 1
+   },
+   "out": {
+    "copper_crushed": 2
+   },
+   "chance": {
+    "tin_dust": 0.14
+   },
+   "eu": 2,
+   "ticks": 400,
+   "tier": "LV"
+  },
+  {
+   "id": "tin_ore",
+   "in": {
+    "tin_ore": 1
+   },
+   "out": {
+    "tin_crushed": 2
+   },
+   "chance": {
+    "iron_dust": 0.14
+   },
+   "eu": 2,
+   "ticks": 400,
+   "tier": "LV"
+  },
+  {
+   "id": "iron_ore",
+   "in": {
+    "iron_ore": 1
+   },
+   "out": {
+    "iron_crushed": 2
+   },
+   "chance": {
+    "tin_dust": 0.14
+   },
+   "eu": 2,
+   "ticks": 400,
+   "tier": "LV"
+  },
+  {
+   "id": "bauxite_ore",
+   "in": {
+    "bauxite_ore": 1
+   },
+   "out": {
+    "bauxite_crushed": 2
+   },
+   "chance": {
+    "iron_dust": 0.14
+   },
+   "eu": 2,
+   "ticks": 400,
+   "tier": "LV"
+  },
+  {
+   "id": "coal_ore",
+   "in": {
+    "coal_ore": 1
+   },
+   "out": {
+    "coal_dust": 2
+   },
+   "chance": {},
+   "eu": 2,
+   "ticks": 400,
+   "tier": "LV"
+  },
+  {
+   "id": "redstone_ore",
+   "in": {
+    "redstone_ore": 1
+   },
+   "out": {
+    "redstone_dust": 4
+   },
+   "chance": {},
+   "eu": 2,
+   "ticks": 400,
+   "tier": "LV"
+  },
+  {
+   "id": "copper_ingot",
+   "in": {
+    "copper_ingot": 1
+   },
+   "out": {
+    "copper_dust": 1
+   },
+   "chance": {},
+   "eu": 2,
+   "ticks": 200,
+   "tier": "LV"
+  },
+  {
+   "id": "tin_ingot",
+   "in": {
+    "tin_ingot": 1
+   },
+   "out": {
+    "tin_dust": 1
+   },
+   "chance": {},
+   "eu": 2,
+   "ticks": 200,
+   "tier": "LV"
+  },
+  {
+   "id": "iron_ingot",
+   "in": {
+    "iron_ingot": 1
+   },
+   "out": {
+    "iron_dust": 1
+   },
+   "chance": {},
+   "eu": 2,
+   "ticks": 200,
+   "tier": "LV"
+  },
+  {
+   "id": "bronze_ingot",
+   "in": {
+    "bronze_ingot": 1
+   },
+   "out": {
+    "bronze_dust": 1
+   },
+   "chance": {},
+   "eu": 2,
+   "ticks": 200,
+   "tier": "LV"
+  },
+  {
+   "id": "steel_ingot",
+   "in": {
+    "steel_ingot": 1
+   },
+   "out": {
+    "steel_dust": 1
+   },
+   "chance": {},
+   "eu": 2,
+   "ticks": 200,
+   "tier": "LV"
+  },
+  {
+   "id": "aluminium_ingot",
+   "in": {
+    "aluminium_ingot": 1
+   },
+   "out": {
+    "aluminium_dust": 1
+   },
+   "chance": {},
+   "eu": 2,
+   "ticks": 200,
+   "tier": "LV"
+  },
+  {
+   "id": "coal_item_to_dust",
+   "in": {
+    "coal": 1
+   },
+   "out": {
+    "coal_dust": 2
+   },
+   "chance": {},
+   "eu": 2,
+   "ticks": 200,
+   "tier": "LV"
+  },
+  {
+   "id": "copper_crushed_to_dust",
+   "in": {
+    "copper_crushed": 1
+   },
+   "out": {
+    "copper_dust": 1
+   },
+   "eu": 2,
+   "ticks": 200,
+   "tier": "LV"
+  },
+  {
+   "id": "tin_crushed_to_dust",
+   "in": {
+    "tin_crushed": 1
+   },
+   "out": {
+    "tin_dust": 1
+   },
+   "eu": 2,
+   "ticks": 200,
+   "tier": "LV"
+  },
+  {
+   "id": "iron_crushed_to_dust",
+   "in": {
+    "iron_crushed": 1
+   },
+   "out": {
+    "iron_dust": 1
+   },
+   "eu": 2,
+   "ticks": 200,
+   "tier": "LV"
+  },
+  {
+   "id": "bauxite_crushed_to_dust",
+   "in": {
+    "bauxite_crushed": 1
+   },
+   "out": {
+    "bauxite_dust": 1
+   },
+   "eu": 2,
+   "ticks": 200,
+   "tier": "LV"
+  }
+ ],
+ "electric_furnace": [
+  {
+   "id": "copper_crushed_to_copper_ingot",
+   "in": {
+    "copper_crushed": 1
+   },
+   "out": {
+    "copper_ingot": 1
+   },
+   "eu": 4,
+   "ticks": 100,
+   "tier": "LV"
+  },
+  {
+   "id": "copper_dust_to_copper_ingot",
+   "in": {
+    "copper_dust": 1
+   },
+   "out": {
+    "copper_ingot": 1
+   },
+   "eu": 4,
+   "ticks": 100,
+   "tier": "LV"
+  },
+  {
+   "id": "tin_crushed_to_tin_ingot",
+   "in": {
+    "tin_crushed": 1
+   },
+   "out": {
+    "tin_ingot": 1
+   },
+   "eu": 4,
+   "ticks": 100,
+   "tier": "LV"
+  },
+  {
+   "id": "tin_dust_to_tin_ingot",
+   "in": {
+    "tin_dust": 1
+   },
+   "out": {
+    "tin_ingot": 1
+   },
+   "eu": 4,
+   "ticks": 100,
+   "tier": "LV"
+  },
+  {
+   "id": "iron_crushed_to_iron_ingot",
+   "in": {
+    "iron_crushed": 1
+   },
+   "out": {
+    "iron_ingot": 1
+   },
+   "eu": 4,
+   "ticks": 100,
+   "tier": "LV"
+  },
+  {
+   "id": "iron_dust_to_iron_ingot",
+   "in": {
+    "iron_dust": 1
+   },
+   "out": {
+    "iron_ingot": 1
+   },
+   "eu": 4,
+   "ticks": 100,
+   "tier": "LV"
+  },
+  {
+   "id": "bauxite_crushed_to_bauxite_dust",
+   "in": {
+    "bauxite_crushed": 1
+   },
+   "out": {
+    "bauxite_dust": 1
+   },
+   "eu": 4,
+   "ticks": 100,
+   "tier": "LV"
+  },
+  {
+   "id": "bauxite_dust_to_aluminium_dust",
+   "in": {
+    "bauxite_dust": 1
+   },
+   "out": {
+    "aluminium_dust": 1
+   },
+   "eu": 4,
+   "ticks": 200,
+   "tier": "LV"
+  },
+  {
+   "id": "aluminium_dust_to_aluminium_ingot",
+   "in": {
+    "aluminium_dust": 1
+   },
+   "out": {
+    "aluminium_ingot": 1
+   },
+   "eu": 4,
+   "ticks": 100,
+   "tier": "LV"
+  },
+  {
+   "id": "bronze_dust_to_bronze_ingot",
+   "in": {
+    "bronze_dust": 1
+   },
+   "out": {
+    "bronze_ingot": 1
+   },
+   "eu": 4,
+   "ticks": 100,
+   "tier": "LV"
+  },
+  {
+   "id": "steel_dust_to_steel_ingot",
+   "in": {
+    "steel_dust": 1
+   },
+   "out": {
+    "steel_ingot": 1
+   },
+   "eu": 4,
+   "ticks": 100,
+   "tier": "LV"
+  },
+  {
+   "id": "copper_ingot_to_annealed_copper_ingot",
+   "in": {
+    "copper_ingot": 1
+   },
+   "out": {
+    "annealed_copper_ingot": 1
+   },
+   "eu": 4,
+   "ticks": 100,
+   "tier": "LV"
+  },
+  {
+   "id": "sticky_resin_to_rubber_sheet",
+   "in": {
+    "sticky_resin": 1
+   },
+   "out": {
+    "rubber_sheet": 1
+   },
+   "eu": 4,
+   "ticks": 100,
+   "tier": "LV"
+  }
+ ],
+ "compressor": [
+  {
+   "id": "copper_ingotx9_to_copper_block",
+   "in": {
+    "copper_ingot": 9
+   },
+   "out": {
+    "copper_block": 1
+   },
+   "eu": 2,
+   "ticks": 300,
+   "tier": "LV"
+  },
+  {
+   "id": "tin_ingotx9_to_tin_block",
+   "in": {
+    "tin_ingot": 9
+   },
+   "out": {
+    "tin_block": 1
+   },
+   "eu": 2,
+   "ticks": 300,
+   "tier": "LV"
+  },
+  {
+   "id": "iron_ingotx9_to_iron_block",
+   "in": {
+    "iron_ingot": 9
+   },
+   "out": {
+    "iron_block": 1
+   },
+   "eu": 2,
+   "ticks": 300,
+   "tier": "LV"
+  },
+  {
+   "id": "bronze_ingotx9_to_bronze_block",
+   "in": {
+    "bronze_ingot": 9
+   },
+   "out": {
+    "bronze_block": 1
+   },
+   "eu": 2,
+   "ticks": 300,
+   "tier": "LV"
+  },
+  {
+   "id": "steel_ingotx9_to_steel_block",
+   "in": {
+    "steel_ingot": 9
+   },
+   "out": {
+    "steel_block": 1
+   },
+   "eu": 2,
+   "ticks": 300,
+   "tier": "LV"
+  },
+  {
+   "id": "aluminium_ingotx9_to_aluminium_block",
+   "in": {
+    "aluminium_ingot": 9
+   },
+   "out": {
+    "aluminium_block": 1
+   },
+   "eu": 2,
+   "ticks": 300,
+   "tier": "LV"
+  }
+ ],
+ "alloy_smelter": [
+  {
+   "id": "bronze_from_dusts",
+   "in": {
+    "copper_dust": 3,
+    "tin_dust": 1
+   },
+   "out": {
+    "bronze_ingot": 4
+   },
+   "eu": 30,
+   "ticks": 200,
+   "tier": "LV"
+  },
+  {
+   "id": "bronze_from_ingots",
+   "in": {
+    "copper_ingot": 3,
+    "tin_ingot": 1
+   },
+   "out": {
+    "bronze_ingot": 4
+   },
+   "eu": 30,
+   "ticks": 200,
+   "tier": "LV"
+  }
+ ],
+ "wiremill": [
+  {
+   "id": "copper_wire",
+   "in": {
+    "copper_ingot": 1
+   },
+   "out": {
+    "copper_wire": 2
+   },
+   "eu": 7,
+   "ticks": 63,
+   "tier": "LV"
+  },
+  {
+   "id": "tin_wire",
+   "in": {
+    "tin_ingot": 1
+   },
+   "out": {
+    "tin_wire": 2
+   },
+   "eu": 7,
+   "ticks": 118,
+   "tier": "LV"
+  },
+  {
+   "id": "iron_wire",
+   "in": {
+    "iron_ingot": 1
+   },
+   "out": {
+    "iron_wire": 2
+   },
+   "eu": 7,
+   "ticks": 55,
+   "tier": "LV"
+  },
+  {
+   "id": "steel_wire",
+   "in": {
+    "steel_ingot": 1
+   },
+   "out": {
+    "steel_wire": 2
+   },
+   "eu": 7,
+   "ticks": 55,
+   "tier": "LV"
+  },
+  {
+   "id": "aluminium_wire",
+   "in": {
+    "aluminium_ingot": 1
+   },
+   "out": {
+    "aluminium_wire": 2
+   },
+   "eu": 7,
+   "ticks": 26,
+   "tier": "LV"
+  },
+  {
+   "id": "annealed_copper_wire",
+   "in": {
+    "annealed_copper_ingot": 1
+   },
+   "out": {
+    "annealed_copper_wire": 2
+   },
+   "eu": 7,
+   "ticks": 63,
+   "tier": "LV"
+  }
+ ],
+ "assembler": [
+  {
+   "id": "asm_casing_lv",
+   "in": {
+    "steel_plate": 8
+   },
+   "out": {
+    "casing_lv": 1
+   },
+   "eu": 16,
+   "ticks": 50,
+   "tier": "LV"
+  },
+  {
+   "id": "asm_casing_mv",
+   "in": {
+    "aluminium_plate": 8
+   },
+   "out": {
+    "casing_mv": 1
+   },
+   "eu": 16,
+   "ticks": 50,
+   "tier": "LV"
+  },
+  {
+   "id": "asm_hull_lv",
+   "in": {
+    "casing_lv": 1,
+    "cable_tin": 2,
+    "rubber_sheet": 1
+   },
+   "out": {
+    "hull_lv": 1
+   },
+   "eu": 16,
+   "ticks": 50,
+   "tier": "LV"
+  },
+  {
+   "id": "asm_hull_mv",
+   "in": {
+    "casing_mv": 1,
+    "cable_annealed_copper": 2,
+    "rubber_sheet": 1
+   },
+   "out": {
+    "hull_mv": 1
+   },
+   "eu": 16,
+   "ticks": 50,
+   "tier": "LV"
+  },
+  {
+   "id": "asm_circuit_lv",
+   "in": {
+    "copper_wire": 2,
+    "redstone_dust": 1,
+    "rubber_sheet": 1
+   },
+   "out": {
+    "circuit_lv": 1
+   },
+   "eu": 16,
+   "ticks": 100,
+   "tier": "LV"
+  },
+  {
+   "id": "asm_circuit_mv",
+   "in": {
+    "circuit_lv": 2,
+    "aluminium_wire": 2,
+    "redstone_dust": 1
+   },
+   "out": {
+    "circuit_mv": 1
+   },
+   "eu": 16,
+   "ticks": 100,
+   "tier": "LV"
+  },
+  {
+   "id": "asm_motor_lv",
+   "in": {
+    "steel_rod": 2,
+    "copper_wire": 3
+   },
+   "out": {
+    "motor_lv": 1
+   },
+   "eu": 16,
+   "ticks": 100,
+   "tier": "LV"
+  },
+  {
+   "id": "asm_pump_lv",
+   "in": {
+    "bronze_plate": 2,
+    "rubber_sheet": 2,
+    "motor_lv": 1
+   },
+   "out": {
+    "pump_lv": 1
+   },
+   "eu": 16,
+   "ticks": 100,
+   "tier": "LV"
+  },
+  {
+   "id": "asm_conveyor_lv",
+   "in": {
+    "motor_lv": 1,
+    "rubber_sheet": 3
+   },
+   "out": {
+    "conveyor_lv": 1
+   },
+   "eu": 16,
+   "ticks": 100,
+   "tier": "LV"
+  },
+  {
+   "id": "asm_battery_lv",
+   "in": {
+    "tin_plate": 4,
+    "redstone_dust": 1,
+    "rubber_sheet": 2
+   },
+   "out": {
+    "battery_lv": 1
+   },
+   "eu": 16,
+   "ticks": 100,
+   "tier": "LV"
+  },
+  {
+   "id": "asm_macerator_lv",
+   "in": {
+    "hull_lv": 1,
+    "motor_lv": 2,
+    "iron_gear": 2
+   },
+   "out": {
+    "macerator_lv": 1
+   },
+   "eu": 16,
+   "ticks": 50,
+   "tier": "LV"
+  },
+  {
+   "id": "asm_electric_furnace_lv",
+   "in": {
+    "hull_lv": 1,
+    "circuit_lv": 1,
+    "copper_wire": 4
+   },
+   "out": {
+    "electric_furnace_lv": 1
+   },
+   "eu": 16,
+   "ticks": 50,
+   "tier": "LV"
+  },
+  {
+   "id": "asm_compressor_lv",
+   "in": {
+    "hull_lv": 1,
+    "motor_lv": 1,
+    "steel_plate": 2
+   },
+   "out": {
+    "compressor_lv": 1
+   },
+   "eu": 16,
+   "ticks": 50,
+   "tier": "LV"
+  },
+  {
+   "id": "asm_alloy_smelter_lv",
+   "in": {
+    "hull_lv": 1,
+    "circuit_lv": 1,
+    "copper_wire": 4
+   },
+   "out": {
+    "alloy_smelter_lv": 1
+   },
+   "eu": 16,
+   "ticks": 50,
+   "tier": "LV"
+  },
+  {
+   "id": "asm_wiremill_lv",
+   "in": {
+    "hull_lv": 1,
+    "motor_lv": 2,
+    "steel_plate": 1
+   },
+   "out": {
+    "wiremill_lv": 1
+   },
+   "eu": 16,
+   "ticks": 50,
+   "tier": "LV"
+  },
+  {
+   "id": "asm_assembler_lv",
+   "in": {
+    "hull_lv": 1,
+    "circuit_lv": 2,
+    "motor_lv": 1,
+    "pump_lv": 1
+   },
+   "out": {
+    "assembler_lv": 1
+   },
+   "eu": 16,
+   "ticks": 50,
+   "tier": "LV"
+  },
+  {
+   "id": "asm_electrolyzer_mv",
+   "in": {
+    "hull_mv": 1,
+    "circuit_mv": 2,
+    "aluminium_plate": 2
+   },
+   "out": {
+    "electrolyzer_mv": 1
+   },
+   "eu": 16,
+   "ticks": 50,
+   "tier": "LV"
+  },
+  {
+   "id": "asm_steam_boiler_lv",
+   "in": {
+    "bronze_plate": 4,
+    "cobblestone": 4
+   },
+   "out": {
+    "steam_boiler_lv": 1
+   },
+   "eu": 16,
+   "ticks": 50,
+   "tier": "LV"
+  },
+  {
+   "id": "asm_steam_turbine_lv",
+   "in": {
+    "hull_lv": 1,
+    "motor_lv": 2,
+    "steel_plate": 2
+   },
+   "out": {
+    "steam_turbine_lv": 1
+   },
+   "eu": 16,
+   "ticks": 50,
+   "tier": "LV"
+  },
+  {
+   "id": "asm_steam_turbine_mv",
+   "in": {
+    "hull_mv": 1,
+    "motor_lv": 2,
+    "aluminium_plate": 2
+   },
+   "out": {
+    "steam_turbine_mv": 1
+   },
+   "eu": 16,
+   "ticks": 50,
+   "tier": "LV"
+  },
+  {
+   "id": "asm_primitive_blast_furnace",
+   "in": {
+    "cobblestone": 8,
+    "coal_dust": 4
+   },
+   "out": {
+    "primitive_blast_furnace": 1
+   },
+   "eu": 16,
+   "ticks": 50,
+   "tier": "LV"
+  },
+  {
+   "id": "asm_battery_buffer_lv",
+   "in": {
+    "hull_lv": 1,
+    "battery_lv": 4,
+    "cable_tin": 2
+   },
+   "out": {
+    "battery_buffer_lv": 1
+   },
+   "eu": 16,
+   "ticks": 50,
+   "tier": "LV"
+  }
+ ],
+ "electrolyzer": [
+  {
+   "id": "aluminium_from_bauxite",
+   "in": {
+    "bauxite_dust": 2
+   },
+   "out": {
+    "aluminium_dust": 1
+   },
+   "chance": {
+    "iron_dust": 0.1
+   },
+   "eu": 20,
+   "ticks": 300,
+   "tier": "LV"
+  }
+ ],
+ "blast_furnace": [
+  {
+   "id": "steel_from_iron_coal",
+   "in": {
+    "iron_ingot": 1,
+    "coal": 2
+   },
+   "out": {
+    "steel_ingot": 1
+   },
+   "eu": 0,
+   "ticks": 1800,
+   "tier": "ULV"
+  }
+ ],
+ "crafting": [
+  {
+   "id": "craft_planks_0",
+   "inputs": {
+    "log": 1
+   },
+   "out": {
+    "planks": 4
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_stick_1",
+   "pattern": [
+    "P",
+    "P"
+   ],
+   "key": {
+    "P": "planks"
+   },
+   "out": {
+    "stick": 4
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_crafting_table_2",
+   "pattern": [
+    "PP",
+    "PP"
+   ],
+   "key": {
+    "P": "planks"
+   },
+   "out": {
+    "crafting_table": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_chest_3",
+   "pattern": [
+    "PPP",
+    "P P",
+    "PPP"
+   ],
+   "key": {
+    "P": "planks"
+   },
+   "out": {
+    "chest": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_furnace_4",
+   "pattern": [
+    "CCC",
+    "C C",
+    "CCC"
+   ],
+   "key": {
+    "C": "cobblestone"
+   },
+   "out": {
+    "furnace": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_torch_5",
+   "inputs": {
+    "stick": 1,
+    "coal": 1
+   },
+   "out": {
+    "torch": 4
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_pickaxe_stone_6",
+   "pattern": [
+    "MMM",
+    " S ",
+    " S "
+   ],
+   "key": {
+    "M": "cobblestone",
+    "S": "stick"
+   },
+   "out": {
+    "pickaxe_stone": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_pickaxe_iron_7",
+   "pattern": [
+    "MMM",
+    " S ",
+    " S "
+   ],
+   "key": {
+    "M": "iron_ingot",
+    "S": "stick"
+   },
+   "out": {
+    "pickaxe_iron": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_hammer_8",
+   "pattern": [
+    "MMM",
+    "MSM",
+    " S "
+   ],
+   "key": {
+    "M": "iron_ingot",
+    "S": "stick"
+   },
+   "out": {
+    "hammer": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_wire_cutters_9",
+   "pattern": [
+    "M M",
+    "MSM",
+    " S "
+   ],
+   "key": {
+    "M": "iron_ingot",
+    "S": "stick"
+   },
+   "out": {
+    "wire_cutters": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_wrench_10",
+   "pattern": [
+    " M ",
+    "MMM",
+    " S "
+   ],
+   "key": {
+    "M": "iron_ingot",
+    "S": "stick"
+   },
+   "out": {
+    "wrench": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_plate_copper",
+   "pattern": [
+    "H",
+    "I"
+   ],
+   "key": {
+    "H": "hammer",
+    "I": "copper_ingot"
+   },
+   "out": {
+    "copper_plate": 1
+   },
+   "keep": [
+    "hammer"
+   ]
+  },
+  {
+   "id": "craft_plate_tin",
+   "pattern": [
+    "H",
+    "I"
+   ],
+   "key": {
+    "H": "hammer",
+    "I": "tin_ingot"
+   },
+   "out": {
+    "tin_plate": 1
+   },
+   "keep": [
+    "hammer"
+   ]
+  },
+  {
+   "id": "craft_plate_iron",
+   "pattern": [
+    "H",
+    "I"
+   ],
+   "key": {
+    "H": "hammer",
+    "I": "iron_ingot"
+   },
+   "out": {
+    "iron_plate": 1
+   },
+   "keep": [
+    "hammer"
+   ]
+  },
+  {
+   "id": "craft_plate_bronze",
+   "pattern": [
+    "H",
+    "I"
+   ],
+   "key": {
+    "H": "hammer",
+    "I": "bronze_ingot"
+   },
+   "out": {
+    "bronze_plate": 1
+   },
+   "keep": [
+    "hammer"
+   ]
+  },
+  {
+   "id": "craft_plate_steel",
+   "pattern": [
+    "H",
+    "I"
+   ],
+   "key": {
+    "H": "hammer",
+    "I": "steel_ingot"
+   },
+   "out": {
+    "steel_plate": 1
+   },
+   "keep": [
+    "hammer"
+   ]
+  },
+  {
+   "id": "craft_plate_aluminium",
+   "pattern": [
+    "H",
+    "I"
+   ],
+   "key": {
+    "H": "hammer",
+    "I": "aluminium_ingot"
+   },
+   "out": {
+    "aluminium_plate": 1
+   },
+   "keep": [
+    "hammer"
+   ]
+  },
+  {
+   "id": "craft_plate_annealed_copper",
+   "pattern": [
+    "H",
+    "I"
+   ],
+   "key": {
+    "H": "hammer",
+    "I": "annealed_copper_ingot"
+   },
+   "out": {
+    "annealed_copper_plate": 1
+   },
+   "keep": [
+    "hammer"
+   ]
+  },
+  {
+   "id": "craft_cable_tin_18",
+   "inputs": {
+    "tin_wire": 1,
+    "rubber_sheet": 1
+   },
+   "out": {
+    "cable_tin": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_cable_copper_19",
+   "inputs": {
+    "copper_wire": 1,
+    "rubber_sheet": 1
+   },
+   "out": {
+    "cable_copper": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_cable_annealed_copper_20",
+   "inputs": {
+    "annealed_copper_wire": 1,
+    "rubber_sheet": 1
+   },
+   "out": {
+    "cable_annealed_copper": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_casing_lv_21",
+   "pattern": [
+    "PPP",
+    "P P",
+    "PPP"
+   ],
+   "key": {
+    "P": "steel_plate"
+   },
+   "out": {
+    "casing_lv": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_casing_mv_22",
+   "pattern": [
+    "PPP",
+    "P P",
+    "PPP"
+   ],
+   "key": {
+    "P": "aluminium_plate"
+   },
+   "out": {
+    "casing_mv": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_hull_lv_23",
+   "inputs": {
+    "casing_lv": 1,
+    "cable_tin": 2,
+    "rubber_sheet": 2
+   },
+   "out": {
+    "hull_lv": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_hull_mv_24",
+   "inputs": {
+    "casing_mv": 1,
+    "cable_copper": 2,
+    "rubber_sheet": 2
+   },
+   "out": {
+    "hull_mv": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_circuit_lv_25",
+   "inputs": {
+    "copper_wire": 2,
+    "redstone_dust": 1,
+    "rubber_sheet": 1
+   },
+   "out": {
+    "circuit_lv": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_circuit_mv_26",
+   "inputs": {
+    "circuit_lv": 2,
+    "aluminium_wire": 2,
+    "redstone_dust": 1
+   },
+   "out": {
+    "circuit_mv": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_motor_lv_27",
+   "inputs": {
+    "steel_rod": 2,
+    "copper_wire": 3
+   },
+   "out": {
+    "motor_lv": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_pump_lv_28",
+   "inputs": {
+    "bronze_plate": 2,
+    "rubber_sheet": 2,
+    "motor_lv": 1
+   },
+   "out": {
+    "pump_lv": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_conveyor_lv_29",
+   "inputs": {
+    "motor_lv": 1,
+    "rubber_sheet": 3
+   },
+   "out": {
+    "conveyor_lv": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_battery_lv_30",
+   "inputs": {
+    "tin_plate": 4,
+    "redstone_dust": 1,
+    "rubber_sheet": 2
+   },
+   "out": {
+    "battery_lv": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_macerator_lv_31",
+   "inputs": {
+    "hull_lv": 1,
+    "motor_lv": 2,
+    "iron_gear": 2
+   },
+   "out": {
+    "macerator_lv": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_electric_furnace_lv_32",
+   "inputs": {
+    "hull_lv": 1,
+    "circuit_lv": 1,
+    "copper_wire": 4
+   },
+   "out": {
+    "electric_furnace_lv": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_compressor_lv_33",
+   "inputs": {
+    "hull_lv": 1,
+    "motor_lv": 1,
+    "steel_plate": 2
+   },
+   "out": {
+    "compressor_lv": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_alloy_smelter_lv_34",
+   "inputs": {
+    "hull_lv": 1,
+    "circuit_lv": 1,
+    "copper_wire": 4
+   },
+   "out": {
+    "alloy_smelter_lv": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_wiremill_lv_35",
+   "inputs": {
+    "hull_lv": 1,
+    "motor_lv": 2,
+    "steel_plate": 1
+   },
+   "out": {
+    "wiremill_lv": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_assembler_lv_36",
+   "inputs": {
+    "hull_lv": 1,
+    "circuit_lv": 2,
+    "motor_lv": 1,
+    "pump_lv": 1
+   },
+   "out": {
+    "assembler_lv": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_electrolyzer_mv_37",
+   "inputs": {
+    "hull_mv": 1,
+    "circuit_mv": 2,
+    "aluminium_plate": 2
+   },
+   "out": {
+    "electrolyzer_mv": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_steam_boiler_lv_38",
+   "inputs": {
+    "bronze_plate": 4,
+    "cobblestone": 4
+   },
+   "out": {
+    "steam_boiler_lv": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_steam_turbine_lv_39",
+   "inputs": {
+    "hull_lv": 1,
+    "motor_lv": 2,
+    "steel_plate": 2
+   },
+   "out": {
+    "steam_turbine_lv": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_steam_turbine_mv_40",
+   "inputs": {
+    "hull_mv": 1,
+    "motor_lv": 2,
+    "aluminium_plate": 2
+   },
+   "out": {
+    "steam_turbine_mv": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_primitive_blast_furnace_41",
+   "inputs": {
+    "cobblestone": 8,
+    "coal": 4
+   },
+   "out": {
+    "primitive_blast_furnace": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_battery_buffer_lv_42",
+   "inputs": {
+    "hull_lv": 1,
+    "battery_lv": 4,
+    "cable_tin": 2
+   },
+   "out": {
+    "battery_buffer_lv": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_copper_ingot_43",
+   "inputs": {
+    "copper_block": 1
+   },
+   "out": {
+    "copper_ingot": 9
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_tin_ingot_44",
+   "inputs": {
+    "tin_block": 1
+   },
+   "out": {
+    "tin_ingot": 9
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_iron_ingot_45",
+   "inputs": {
+    "iron_block": 1
+   },
+   "out": {
+    "iron_ingot": 9
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_bronze_ingot_46",
+   "inputs": {
+    "bronze_block": 1
+   },
+   "out": {
+    "bronze_ingot": 9
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_steel_ingot_47",
+   "inputs": {
+    "steel_block": 1
+   },
+   "out": {
+    "steel_ingot": 9
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_aluminium_ingot_48",
+   "inputs": {
+    "aluminium_block": 1
+   },
+   "out": {
+    "aluminium_ingot": 9
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_wire_copper",
+   "pattern": [
+    "W",
+    "I"
+   ],
+   "key": {
+    "W": "wire_cutters",
+    "I": "copper_ingot"
+   },
+   "out": {
+    "copper_wire": 2
+   },
+   "keep": [
+    "wire_cutters"
+   ]
+  },
+  {
+   "id": "craft_wire_tin",
+   "pattern": [
+    "W",
+    "I"
+   ],
+   "key": {
+    "W": "wire_cutters",
+    "I": "tin_ingot"
+   },
+   "out": {
+    "tin_wire": 2
+   },
+   "keep": [
+    "wire_cutters"
+   ]
+  },
+  {
+   "id": "craft_wire_iron",
+   "pattern": [
+    "W",
+    "I"
+   ],
+   "key": {
+    "W": "wire_cutters",
+    "I": "iron_ingot"
+   },
+   "out": {
+    "iron_wire": 2
+   },
+   "keep": [
+    "wire_cutters"
+   ]
+  },
+  {
+   "id": "craft_wire_steel",
+   "pattern": [
+    "W",
+    "I"
+   ],
+   "key": {
+    "W": "wire_cutters",
+    "I": "steel_ingot"
+   },
+   "out": {
+    "steel_wire": 2
+   },
+   "keep": [
+    "wire_cutters"
+   ]
+  },
+  {
+   "id": "craft_gear_iron",
+   "pattern": [
+    "PP",
+    "PP"
+   ],
+   "key": {
+    "P": "iron_plate"
+   },
+   "out": {
+    "iron_gear": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_gear_steel",
+   "pattern": [
+    "PP",
+    "PP"
+   ],
+   "key": {
+    "P": "steel_plate"
+   },
+   "out": {
+    "steel_gear": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_gear_bronze",
+   "pattern": [
+    "PP",
+    "PP"
+   ],
+   "key": {
+    "P": "bronze_plate"
+   },
+   "out": {
+    "bronze_gear": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_rod_iron",
+   "pattern": [
+    "I",
+    "I"
+   ],
+   "key": {
+    "I": "iron_ingot"
+   },
+   "out": {
+    "iron_rod": 2
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_rod_steel",
+   "pattern": [
+    "I",
+    "I"
+   ],
+   "key": {
+    "I": "steel_ingot"
+   },
+   "out": {
+    "steel_rod": 2
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_electrolyzer_lv",
+   "inputs": {
+    "hull_lv": 1,
+    "circuit_lv": 2,
+    "copper_plate": 2,
+    "cable_copper": 2
+   },
+   "out": {
+    "electrolyzer_lv": 1
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_bronze_ingot",
+   "inputs": {
+    "copper_ingot": 3,
+    "tin_ingot": 1
+   },
+   "out": {
+    "bronze_ingot": 4
+   },
+   "keep": []
+  },
+  {
+   "id": "craft_wire_aluminium",
+   "pattern": [
+    "W",
+    "I"
+   ],
+   "key": {
+    "W": "wire_cutters",
+    "I": "aluminium_ingot"
+   },
+   "out": {
+    "aluminium_wire": 2
+   },
+   "keep": [
+    "wire_cutters"
+   ]
+  }
+ ],
+ "smelting": [
+  {
+   "id": "copper_crushed_smelt_to_copper_ingot",
+   "in": {
+    "copper_crushed": 1
+   },
+   "out": {
+    "copper_ingot": 1
+   },
+   "ticks": 200
+  },
+  {
+   "id": "copper_dust_smelt_to_copper_ingot",
+   "in": {
+    "copper_dust": 1
+   },
+   "out": {
+    "copper_ingot": 1
+   },
+   "ticks": 200
+  },
+  {
+   "id": "tin_crushed_smelt_to_tin_ingot",
+   "in": {
+    "tin_crushed": 1
+   },
+   "out": {
+    "tin_ingot": 1
+   },
+   "ticks": 200
+  },
+  {
+   "id": "tin_dust_smelt_to_tin_ingot",
+   "in": {
+    "tin_dust": 1
+   },
+   "out": {
+    "tin_ingot": 1
+   },
+   "ticks": 200
+  },
+  {
+   "id": "iron_crushed_smelt_to_iron_ingot",
+   "in": {
+    "iron_crushed": 1
+   },
+   "out": {
+    "iron_ingot": 1
+   },
+   "ticks": 200
+  },
+  {
+   "id": "iron_dust_smelt_to_iron_ingot",
+   "in": {
+    "iron_dust": 1
+   },
+   "out": {
+    "iron_ingot": 1
+   },
+   "ticks": 200
+  },
+  {
+   "id": "bauxite_crushed_smelt_to_bauxite_dust",
+   "in": {
+    "bauxite_crushed": 1
+   },
+   "out": {
+    "bauxite_dust": 1
+   },
+   "ticks": 200
+  },
+  {
+   "id": "aluminium_dust_smelt_to_aluminium_ingot",
+   "in": {
+    "aluminium_dust": 1
+   },
+   "out": {
+    "aluminium_ingot": 1
+   },
+   "ticks": 200
+  },
+  {
+   "id": "sticky_resin_smelt_to_rubber_sheet",
+   "in": {
+    "sticky_resin": 1
+   },
+   "out": {
+    "rubber_sheet": 1
+   },
+   "ticks": 200
+  },
+  {
+   "id": "copper_ore_smelt_to_copper_ingot",
+   "in": {
+    "copper_ore": 1
+   },
+   "out": {
+    "copper_ingot": 1
+   },
+   "ticks": 200
+  },
+  {
+   "id": "tin_ore_smelt_to_tin_ingot",
+   "in": {
+    "tin_ore": 1
+   },
+   "out": {
+    "tin_ingot": 1
+   },
+   "ticks": 200
+  },
+  {
+   "id": "iron_ore_smelt_to_iron_ingot",
+   "in": {
+    "iron_ore": 1
+   },
+   "out": {
+    "iron_ingot": 1
+   },
+   "ticks": 200
+  },
+  {
+   "id": "coal_ore_smelt_to_coal",
+   "in": {
+    "coal_ore": 1
+   },
+   "out": {
+    "coal": 1
+   },
+   "ticks": 200
+  },
+  {
+   "id": "redstone_ore_smelt_to_redstone_dust",
+   "in": {
+    "redstone_ore": 1
+   },
+   "out": {
+    "redstone_dust": 1
+   },
+   "ticks": 200
+  },
+  {
+   "id": "bauxite_ore_smelt_to_bauxite_dust",
+   "in": {
+    "bauxite_ore": 1
+   },
+   "out": {
+    "bauxite_dust": 1
+   },
+   "ticks": 200
+  },
+  {
+   "id": "annealed_copper_ingot",
+   "in": {
+    "copper_ingot": 1
+   },
+   "out": {
+    "annealed_copper_ingot": 1
+   },
+   "ticks": 200
+  }
+ ]
+}

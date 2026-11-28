@@ -1,0 +1,132 @@
+{
+  "copper": {
+    "zh": "铜",
+    "en": "Copper",
+    "colors": [
+      "#e08a4f",
+      "#b5602f",
+      "#7a3a1a"
+    ],
+    "mass": 63
+  },
+  "tin": {
+    "zh": "锡",
+    "en": "Tin",
+    "colors": [
+      "#cfd6dc",
+      "#9aa4ad",
+      "#66707a"
+    ],
+    "mass": 118
+  },
+  "iron": {
+    "zh": "铁",
+    "en": "Iron",
+    "colors": [
+      "#d8d8dc",
+      "#a8a8ae",
+      "#6f6f75"
+    ],
+    "mass": 55
+  },
+  "bronze": {
+    "zh": "青铜",
+    "en": "Bronze",
+    "colors": [
+      "#e2a35a",
+      "#b5722f",
+      "#7d4a17"
+    ],
+    "mass": 112
+  },
+  "steel": {
+    "zh": "钢",
+    "en": "Steel",
+    "colors": [
+      "#bfc7d1",
+      "#8b96a3",
+      "#5b6570"
+    ],
+    "mass": 55
+  },
+  "aluminium": {
+    "zh": "铝",
+    "en": "Aluminium",
+    "colors": [
+      "#e8eef5",
+      "#bcc8d4",
+      "#8a97a4"
+    ],
+    "mass": 26
+  },
+  "annealed_copper": {
+    "zh": "退火铜",
+    "en": "Annealed Copper",
+    "colors": [
+      "#e6b07a",
+      "#bd8447",
+      "#8a5a26"
+    ],
+    "mass": 63
+  },
+  "bauxite": {
+    "zh": "铝土",
+    "en": "Bauxite",
+    "colors": [
+      "#d9a066",
+      "#a97a45",
+      "#77522a"
+    ],
+    "mass": 60
+  },
+  "coal": {
+    "zh": "煤",
+    "en": "Coal",
+    "colors": [
+      "#4a4a52",
+      "#2f2f35",
+      "#1b1b20"
+    ],
+    "mass": 12
+  },
+  "redstone": {
+    "zh": "红石",
+    "en": "Redstone",
+    "colors": [
+      "#e5453f",
+      "#b02520",
+      "#7a1410"
+    ],
+    "mass": 12
+  },
+  "rubber": {
+    "zh": "橡胶",
+    "en": "Rubber",
+    "colors": [
+      "#4a4a50",
+      "#303036",
+      "#1c1c20"
+    ],
+    "mass": 24
+  },
+  "wood": {
+    "zh": "木头",
+    "en": "Wood",
+    "colors": [
+      "#a97a45",
+      "#7d5530",
+      "#56391d"
+    ],
+    "mass": 24
+  },
+  "stone": {
+    "zh": "石头",
+    "en": "Stone",
+    "colors": [
+      "#9a9a9f",
+      "#78787d",
+      "#565659"
+    ],
+    "mass": 24
+  }
+}
