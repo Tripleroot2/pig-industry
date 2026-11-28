@@ -32,6 +32,7 @@ class Machine:
         self.active = False
         self.burn_ticks = 0
         self.rng = random.Random((x * 7349 + y * 104729) ^ 0x5DEECE66D)
+        self.last_output: dict[str, int] = {}
 
     # ------------------------------------------------------------ helpers
     @property
@@ -95,6 +96,7 @@ class Machine:
                 room = self.outputs.add(item_id, 1)
                 if room > 0:
                     self.world_drop(item_id, room)
+        self.last_output = {k: v for k, v in r.outputs.items()}
         self.recipe, self.progress = None, 0
         self.status = "完成"
 
@@ -130,13 +132,19 @@ class Machine:
                 self.progress = 0
                 self.stall = self.reg.powerstall_ticks
                 self.status = "断电复位"
+                world.log(f"{self.defn.zh} 断电复位（缺少 {eu:g} EU/t）")
             self.recipe = None
             return
         self.buffer -= eu
         self.progress += 1
         _, ticks = self.effective_recipe(self.recipe)
         if self.progress >= ticks:
+            done = self.recipe
             self._finish_recipe()
+            names = "、".join(
+                f"{self.reg.items[i].zh}×{n}" if i in self.reg.items else f"{i}×{n}"
+                for i, n in self.last_output.items())
+            world.log(f"{self.defn.zh} 完成配方 {done.id}：{names}")
         else:
             self.active = True
             self.status = "运行中"

@@ -1,9 +1,7 @@
-"""Player entity: movement, collision, inventory, held item."""
+"""Player entity: grid steps, inventory, held item."""
 from __future__ import annotations
 
-import math
-
-from .config import PLAYER_SIZE, PLAYER_SPEED, TILE
+from .config import TILE
 from .items import Inventory, ItemStack
 
 
@@ -12,13 +10,11 @@ class Player:
         self.world = world
         self.x = (world.spawn[0] + 0.5) * TILE if x is None else x
         self.y = (world.spawn[1] + 0.5) * TILE if y is None else y
-        self.vx = 0.0
-        self.vy = 0.0
         self.facing = 1          # 1 right, -1 left
-        self.dir = 2             # 0 up 1 right 2 down 3 left (last movement)
+        self.dir = 2             # 0 up 1 right 2 down 3 left (last move)
         self.inv = Inventory(45)
         self.hotbar = 0
-        self.walk_anim = 0.0
+        self.step_anim = 0.0     # decaying bob pulse for the renderer
         self.moving = False
 
     # ---------------------------------------------------------- inventory
@@ -51,64 +47,51 @@ class Player:
             self.set_held(None)
 
     # ---------------------------------------------------------- movement
-    def update(self, dt: float, dx: float, dy: float) -> None:
-        self.world.pickup(self.x / TILE, self.y / TILE, self.inv, radius=1.2)
-        speed = PLAYER_SPEED * TILE
-        mag = math.hypot(dx, dy)
-        if mag > 0:
-            dx, dy = dx / mag, dy / mag
-            self.facing = 1 if dx > 0 else (-1 if dx < 0 else self.facing)
-            if abs(dy) > abs(dx):
-                self.dir = 2 if dy > 0 else 0
-            else:
-                self.dir = 1 if dx > 0 else 3
-            self.moving = True
-            self.walk_anim += dt * 9
-        else:
-            self.moving = False
-        self.vx = dx * speed * dt
-        self.vy = dy * speed * dt
-        self._move(self.vx, 0)
-        self._move(0, self.vy)
-
-    def _blocked(self, x: float, y: float) -> bool:
-        half = PLAYER_SIZE / 2
-        pts = [(x - half, y - half), (x + half, y - half), (x - half, y + half), (x + half, y + half)]
-        for px, py in pts:
-            if self.world.solid(int(px // TILE), int(py // TILE)):
-                return True
-        return False
-
-    def _move(self, dx: float, dy: float) -> None:
-        nx, ny = self.x + dx, self.y + dy
-        half = PLAYER_SIZE / 2
-        if dx != 0:
-            if not self._blocked(nx, self.y):
-                self.x = nx
-            else:
-                # try to slide a little to avoid getting stuck on corners
-                step = math.copysign(1, dx) * 0.5
-                for _ in range(int(abs(dx))):
-                    if not self._blocked(self.x + step, self.y):
-                        self.x += step
-                    else:
-                        break
-        if dy != 0:
-            if not self._blocked(self.x, ny):
-                self.y = ny
-            else:
-                step = math.copysign(1, dy) * 0.5
-                for _ in range(int(abs(dy))):
-                    if not self._blocked(self.x, self.y + step):
-                        self.y += step
-                    else:
-                        break
-        self.x = max(half, min(self.world.w * TILE - half, self.x))
-        self.y = max(half, min(self.world.h * TILE - half, self.y))
-
-    # ------------------------------------------------------------- target
     def tile_pos(self) -> tuple[int, int]:
         return int(self.x // TILE), int(self.y // TILE)
+
+    def snap_to_tile(self) -> None:
+        """Centre the player in the current tile (used after loading)."""
+        tx, ty = self.tile_pos()
+        self.x = (tx + 0.5) * TILE
+        self.y = (ty + 0.5) * TILE
+
+    def step(self, dx: int, dy: int) -> bool:
+        """Try to walk one tile. Returns True when the move happened.
+
+        Diagonal steps need both orthogonal neighbours free, so the player
+        never slips through a corner.
+        """
+        if dx == 0 and dy == 0:
+            return False
+        tx, ty = self.tile_pos()
+        nx, ny = tx + dx, ty + dy
+        if not self.world.inside(nx, ny):
+            return False
+        if self.world.solid(nx, ny):
+            return False
+        if dx and dy:
+            if self.world.solid(tx + dx, ty) or self.world.solid(tx, ty + dy):
+                return False
+        self.x = (nx + 0.5) * TILE
+        self.y = (ny + 0.5) * TILE
+        self.dir = 0 if dy < 0 else (2 if dy > 0 else (1 if dx > 0 else 3))
+        if dx > 0:
+            self.facing = 1
+        elif dx < 0:
+            self.facing = -1
+        self.walk_pulse()
+        return True
+
+    def walk_pulse(self) -> None:
+        self.step_anim = 1.0
+        self.moving = True
+
+    def update_anim(self, dt: float) -> None:
+        """Only cosmetic decay; world time advances on turns, not on frames."""
+        if self.step_anim > 0:
+            self.step_anim = max(0.0, self.step_anim - dt * 6.0)
+        self.moving = self.step_anim > 0.01
 
     def to_dict(self) -> dict:
         return {"x": self.x, "y": self.y, "facing": self.facing, "dir": self.dir,
@@ -121,4 +104,5 @@ class Player:
         p.dir = d.get("dir", 2)
         p.hotbar = d.get("hotbar", 0)
         p.inv = Inventory.from_list(d["inv"])
+        p.snap_to_tile()
         return p

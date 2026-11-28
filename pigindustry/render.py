@@ -5,9 +5,10 @@ import math
 
 import pygame
 
+from . import info
 from .assets import Assets, draw_panel, draw_slot
-from .config import (HOTBAR_SLOTS, SLOT, TILE, UI_ACCENT, UI_ACCENT_MV, UI_DARK, UI_TEXT,
-                     UI_TEXT_DIM, WINDOW_H, WINDOW_W, WORLD_VIEW_H, WORLD_VIEW_W)
+from .config import (HOTBAR_SLOTS, SLOT, TILE, UI_ACCENT, UI_DARK, UI_TEXT, UI_TEXT_DIM,
+                     WINDOW_H, WINDOW_W, WORLD_VIEW_H, WORLD_VIEW_W)
 
 
 class Renderer:
@@ -72,8 +73,7 @@ class Renderer:
             sx = int(mx * TILE - camx)
             sy = int(my * TILE - camy)
             frame = 1 if (m.active and (world.tick_count // 6) % 2 == 0) else 0
-            sprite = f"machines/{m.mid}_{frame}.png"
-            surf.blit(assets.image(sprite), (sx, sy))
+            surf.blit(assets.image(f"machines/{m.mid}_{frame}.png"), (sx, sy))
             self.draw_facing(surf, m, sx, sy)
 
         # drops
@@ -105,7 +105,7 @@ class Renderer:
             col = (120, 220, 130) if app.ghost_ok else (230, 90, 80)
             pygame.draw.rect(surf, col, (sx, sy, TILE, TILE), 1)
 
-        # mining progress
+        # mining progress (one hit per turn)
         if app.mining_target and app.mine_progress > 0:
             tx, ty = app.mining_target
             sx = int(tx * TILE - camx)
@@ -121,7 +121,7 @@ class Renderer:
         pig = assets.image("player/pig.png")
         if app.player.facing < 0:
             pig = pygame.transform.flip(pig, True, False)
-        bob = int(math.sin(app.player.walk_anim) * 1.5) if app.player.moving else 0
+        bob = int(math.sin(app.player.step_anim * math.pi * 2) * 2) if app.player.step_anim > 0 else 0
         surf.blit(pig, (px - 16, py - 16 + bob))
 
         # machine status dots (buffer level)
@@ -135,18 +135,16 @@ class Renderer:
             pygame.draw.rect(surf, (120, 210, 130), (sx, sy, int(10 * ratio), 4))
 
     def draw_cable(self, surf, tx, ty, sx, sy, t) -> None:
-        world = self.app.world
-        cable = self.reg.cable(t.cable)
-        col = cable.color
-        cx, cy = sx + TILE // 2, sy + TILE // 2
-        pygame.draw.rect(surf, (50, 42, 30), (sx, sy, TILE, TILE))
-        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-            if world.cable_at(tx + dx, ty + dy):
-                pygame.draw.line(surf, (30, 30, 34), (cx, cy), (cx + dx * 16, cy + dy * 16), 7)
-                pygame.draw.line(surf, col, (cx, cy), (cx + dx * 16, cy + dy * 16), 4)
-                pygame.draw.line(surf, (230, 230, 235), (cx, cy), (cx + dx * 10, cy + dy * 10), 1)
-        pygame.draw.circle(surf, col, (cx, cy), 5)
-        pygame.draw.circle(surf, (240, 240, 245), (cx, cy), 2)
+        """Blit a prebuilt 16-mask cable sprite; fall back to the flat tile."""
+        mask = info.cable_mask(self.app.world, tx, ty)
+        rel = f"tiles/{t.id}_{mask:02d}.png"
+        try:
+            surf.blit(self.assets.image(rel), (sx, sy))
+        except Exception:
+            if t.sprite:
+                surf.blit(self.assets.image(t.sprite), (sx, sy))
+            else:
+                pygame.draw.rect(surf, (60, 60, 64), (sx, sy, TILE, TILE))
 
     def draw_facing(self, surf, m, sx, sy) -> None:
         d = ((0, -1), (1, 0), (0, 1), (-1, 0))[m.facing % 4]
@@ -181,14 +179,14 @@ class Renderer:
         assets.text(screen, "目标：" + goal, (20, 16), 14, UI_ACCENT)
         assets.text(screen, f"电压 {app.voltage_summary()}", (20, 38), 12, UI_TEXT_DIM)
 
-        # debug / info
-        info = f"{app.clock.get_fps():4.0f} FPS  tick {app.world.tick_count}  ({int(app.player.x // TILE)},{int(app.player.y // TILE)})  zoom {app.zoom}x"
-        assets.text(screen, info, (WINDOW_W - 10, 12), 12, UI_TEXT_DIM, align="right")
+        self.draw_debug_button(screen)
+        self.draw_turn_info(screen)
+        self.draw_hover_panel(screen)
 
         # toasts
         for i, (msg, ttl) in enumerate(app.world.toasts):
             alpha = min(1.0, ttl / 40.0)
-            assets.text(screen, msg, (20, WINDOW_H - 120 - i * 20), 13,
+            assets.text(screen, msg, (20, WINDOW_H - 140 - i * 20), 13,
                         (255, int(180 + 60 * alpha), int(120 + 60 * alpha)))
 
         if app.hint:
@@ -197,6 +195,40 @@ class Renderer:
             overlay = pygame.Surface((WINDOW_W, WINDOW_H), pygame.SRCALPHA)
             overlay.fill((0, 0, 0, 120))
             screen.blit(overlay, (0, 0))
+
+    def draw_turn_info(self, screen: pygame.Surface) -> None:
+        app = self.app
+        world = app.world
+        text = (f"{app.clock.get_fps():4.0f} FPS  回合 {world.turn_count}  tick {world.tick_count}"
+                f"  ({app.player.tile_pos()[0]},{app.player.tile_pos()[1]})  zoom {app.zoom}x")
+        self.assets.text(screen, text, (10, WINDOW_H - 24), 12, UI_TEXT_DIM)
+
+    def draw_debug_button(self, screen: pygame.Surface) -> None:
+        app = self.app
+        rect = pygame.Rect(WINDOW_W // 2 - 52, 10, 104, 28)
+        app.debug_rect = rect
+        draw_panel(self.assets, screen, rect, (28, 31, 38, 240))
+        color = UI_ACCENT if app.window is not None and app.window.__class__.__name__ == "DebugWindow" else UI_TEXT
+        self.assets.text(screen, "DEBUG", (rect.centerx, rect.y + 6), 14, color,
+                         bold=True, align="center")
+
+    def draw_hover_panel(self, screen: pygame.Surface) -> None:
+        app = self.app
+        if app.window is not None or app.paused:
+            return
+        tx, ty = app.mouse_tile()
+        lines = info.describe_tile(self.reg, app.world, app.player, tx, ty)
+        if not lines:
+            return
+        w = 330
+        h = 14 + len(lines) * 18
+        rect = pygame.Rect(WINDOW_W - w - 12, 10, w, h)
+        draw_panel(self.assets, screen, rect, (24, 27, 34, 235))
+        self.assets.text(screen, "地块信息", (rect.x + 10, rect.y + 6), 12, UI_ACCENT)
+        for i, line in enumerate(lines):
+            if i >= 9:
+                break
+            self.assets.text(screen, line, (rect.x + 10, rect.y + 24 + i * 18), 12, UI_TEXT)
 
     def draw_tooltip(self, screen: pygame.Surface) -> None:
         app = self.app

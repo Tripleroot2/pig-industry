@@ -10,7 +10,8 @@ from .machines import Machine
 from .player import Player
 from .world import Drop, Furnace, World
 
-VERSION = 1
+VERSION = 2
+READABLE_VERSIONS = (1, 2)
 
 
 def default_path(slot: str = "slot1") -> pathlib.Path:
@@ -25,6 +26,7 @@ def save_game(world: World, player: Player, path: pathlib.Path | None = None) ->
         "version": VERSION,
         "seed": world.seed,
         "tick": world.tick_count,
+        "turns": world.turn_count,
         "world": {
             "w": world.w, "h": world.h,
             "tiles": [list(row) for row in world.tiles],
@@ -49,12 +51,14 @@ def load_game(reg, path: pathlib.Path | None = None) -> tuple[World, Player] | N
     if not path.exists():
         return None
     data = json.loads(path.read_text(encoding="utf-8"))
-    if data.get("version") != VERSION:
-        raise ValueError(f"unsupported save version {data.get('version')}")
+    version = data.get("version")
+    if version not in READABLE_VERSIONS:
+        raise ValueError(f"unsupported save version {version}")
     w = data["world"]
     tiles = [[str(t) for t in row] for row in w["tiles"]]
     world = World(reg, w["w"], w["h"], data["seed"], tiles=tiles, spawn=tuple(w["spawn"]))
     world.tick_count = int(data.get("tick", 0))
+    world.turn_count = int(data.get("turns", 0))
     for md in w["machines"]:
         m = Machine.from_dict(reg, md)
         m._drop_hook = lambda mx, my, iid, n, w=world: w.drop_item(mx, my, iid, n)

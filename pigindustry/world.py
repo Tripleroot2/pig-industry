@@ -1,9 +1,11 @@
 """World state: tiles, machines, containers, drops, ticking."""
 from __future__ import annotations
 
+import collections
 import math
 import random
 
+from .config import TICKS_PER_TURN
 from .energy import EnergyNet
 from .items import Inventory, ItemStack
 from .machines import Machine
@@ -91,6 +93,8 @@ class World:
         self.toasts: list[list] = []
         self.explosions: list[list] = []
         self.tick_count = 0
+        self.turn_count = 0
+        self.logs: collections.deque = collections.deque(maxlen=400)
         self.rng = random.Random(seed ^ 0x9E3779B9)
         self.energy = EnergyNet(self)
         self.stats = {"mined": 0, "crafted": 0, "placed": 0, "explosions": 0}
@@ -143,6 +147,10 @@ class World:
         self.tiles[y][x] = tid
         self.energy.invalidate()
 
+    def log(self, msg: str) -> None:
+        """Append to the in-game log ring buffer shown by the debug panel."""
+        self.logs.append((self.turn_count, str(msg)))
+
     def toast(self, msg: str) -> None:
         self.toasts.append([msg, 160])
         if len(self.toasts) > 6:
@@ -177,6 +185,7 @@ class World:
         self.explosions.append([m.x, m.y, 40])
         self.stats["explosions"] += 1
         self.toast(msg)
+        self.log(msg)
 
     def container_at(self, x: int, y: int) -> Inventory | None:
         t = self.tile_def(x, y)
@@ -244,6 +253,13 @@ class World:
         return True
 
     # -------------------------------------------------------------- ticks
+    def advance(self, turns: int = 1) -> None:
+        """Run whole turns: each turn is TICKS_PER_TURN logic ticks."""
+        for _ in range(turns):
+            self.turn_count += 1
+            for _ in range(TICKS_PER_TURN):
+                self.tick()
+
     def tick(self) -> None:
         self.tick_count += 1
         self.energy.tick()

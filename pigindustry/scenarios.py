@@ -5,9 +5,9 @@ import pathlib
 
 import pygame
 
-from .config import TILE, WINDOW_H, WINDOW_W
-from .items import ItemStack
-from .ui import MachineWindow
+from . import info
+from .config import TICKS_PER_TURN, TILE
+from .ui import DebugWindow, MachineWindow
 from .world import World
 
 
@@ -70,9 +70,16 @@ def build_lv_factory(app) -> dict:
 
 
 def run_ticks(app, n: int) -> None:
+    """Raw logic ticks (for machine timing checks)."""
     for _ in range(n):
         app.world.tick()
         app.update_seen()
+
+
+def run_turns(app, n: int) -> None:
+    """Play n full turns, each ending with the player's action."""
+    for _ in range(n):
+        app.end_turn()
 
 
 def ascii_frame(surface: pygame.Surface, step: int = 8) -> str:
@@ -127,7 +134,34 @@ def run_scenario(app, name: str, ticks: int, shots_dir: pathlib.Path) -> bool:
 
     if name in ("demo", "gui", "lv_chain"):
         state = build_lv_factory(app)
-        run_ticks(app, ticks)
+        turns = max(1, ticks // TICKS_PER_TURN)
+        run_turns(app, turns)
+        check("行动以回合推进", app.world.turn_count == turns,
+              f"turns={app.world.turn_count} ticks={app.world.tick_count}")
+        check("每回合 5 tick", app.world.tick_count == turns * TICKS_PER_TURN,
+              f"ticks={app.world.tick_count}")
+        before_turn = app.world.turn_count
+        before_tile = app.player.tile_pos()
+        app.handle_event(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_d, mod=0, unicode="d"))
+        check("按键走一格并消耗 1 回合",
+              app.player.tile_pos() == (before_tile[0] + 1, before_tile[1])
+              and app.world.turn_count == before_turn + 1,
+              f"{before_tile}->{app.player.tile_pos()} turns={app.world.turn_count}")
+        app.handle_event(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_SPACE, mod=0, unicode=" "))
+        check("空格等待 1 回合", app.world.turn_count == before_turn + 2,
+              f"turns={app.world.turn_count}")
+        mx, my = app.player.tile_pos()[0] + 1, app.player.tile_pos()[1]
+        app.world.set_tile(mx, my, "ore_copper")
+        m0 = app.world.turn_count
+        app.hit_tile(mx, my)
+        check("挖矿第一下只记进度", app.world.tile_at(mx, my) == "ore_copper"
+              and app.mine_hits.get((mx, my)) == 1 and app.world.turn_count == m0 + 1,
+              f"hits={app.mine_hits.get((mx, my))}")
+        app.hit_tile(mx, my)
+        app.hit_tile(mx, my)
+        check("矿石三下挖掉并耗 3 回合", app.world.tile_at(mx, my) != "ore_copper"
+              and app.world.turn_count == m0 + 3,
+              f"tile={app.world.tile_at(mx, my)} turns={app.world.turn_count}")
         check("涡轮给机器供电", state["macerator"].buffer > 0, f"buffer={state['macerator'].buffer:.0f}/{state['macerator'].capacity}")
         check("研磨机产出碎铜矿", state["macerator"].outputs.count("copper_crushed") > 0,
               f"out={state['macerator'].outputs.count('copper_crushed')}")
@@ -137,12 +171,50 @@ def run_scenario(app, name: str, ticks: int, shots_dir: pathlib.Path) -> bool:
               f"out={state['assembler'].outputs.count('casing_lv')}")
         check("MV 电解机运行", state["electrolyzer"].progress > 0 or state["electrolyzer"].outputs.total() > 0,
               f"progress={state['electrolyzer'].progress}")
+    elif name == "debug":
+        state = build_lv_factory(app)
+        run_turns(app, max(1, ticks // TICKS_PER_TURN))
+        app.world.log("调试场景：面板已打开")
+        win = DebugWindow(app)
+        app.open_window(win)
+        app.draw()
+        pygame.image.save(app.screen, str(shots_dir / "debug_panel.png"))
+        (shots_dir / "debug_panel.txt").write_text(ascii_frame(app.screen), encoding="utf-8")
+        check("调试面板打开", isinstance(app.window, DebugWindow))
+        app.close_window()
+        lines = info.describe_tile(app.reg, app.world, app.player, 16, 12)
+        check("悬停信息描述机器", "研磨机" in "\n".join(lines), lines[0])
+        app.draw()
+        pygame.image.save(app.screen, str(shots_dir / "debug_hover.png"))
+        (shots_dir / "debug_hover.txt").write_text(ascii_frame(app.screen), encoding="utf-8")
+        app.open_window(win)
+        win.tab = 1
+        win._layout()
+        win.activate("cable_copper")
+        check("调试选择地块", app.debug_place == "cable_copper", str(app.debug_place))
+        tx, ty = app.player.tile_pos()
+        app.debug_place_at(tx + 1, ty)
+        check("调试放置地块", app.world.tile_at(tx + 1, ty) == "cable_copper")
+        win.tab = 0
+        win._layout()
+        before = app.player.inv.count("coal")
+        win.activate("coal")
+        check("调试生成物品", app.player.inv.count("coal") == before + 64)
+        win.tab = 3
+        win._layout()
+        app.draw()
+        pygame.image.save(app.screen, str(shots_dir / "debug_log.png"))
+        (shots_dir / "debug_log.txt").write_text(ascii_frame(app.screen), encoding="utf-8")
+        check("运行日志有内容", len(app.world.logs) > 0 and any("调试" in m for _, m in app.world.logs),
+              f"logs={len(app.world.logs)}")
+        app.close_window()
+        check("世界生成可走", app.world.tile_def(*app.world.spawn).id in ("grass", "dirt"))
     else:
         from .player import Player
         app.world = World(app.reg, 64, 64, 1234)
         app.player = Player(app.world)
         app.give_starter_kit()
-        run_ticks(app, ticks)
+        run_turns(app, max(1, ticks // TICKS_PER_TURN))
         check("世界生成可走", app.world.tile_def(*app.world.spawn).id in ("grass", "dirt"))
 
     # screenshots
@@ -151,7 +223,7 @@ def run_scenario(app, name: str, ticks: int, shots_dir: pathlib.Path) -> bool:
     shot = shots_dir / f"{name}.png"
     pygame.image.save(frame_a, str(shot))
     (shots_dir / f"{name}.txt").write_text(ascii_frame(frame_a), encoding="utf-8")
-    run_ticks(app, 40)
+    run_ticks(app, 9)
     app.draw()
     frame_b = app.screen.copy()
     pygame.image.save(frame_b, str(shots_dir / f"{name}_b.png"))

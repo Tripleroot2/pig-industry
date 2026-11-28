@@ -177,6 +177,36 @@ class CraftingWindow(Window):
         else:
             self.result_inv.slots[0] = None
 
+    def craft_click(self) -> None:
+        """Consume one recipe from the grid, put the output in the inventory."""
+        r = self.matched
+        if r is None:
+            return
+        need: dict[str, int] = {}
+        for s in self.grid_inv.slots:
+            if s is None:
+                continue
+            if s.id in r.keep:
+                continue
+            need[s.id] = need.get(s.id, 0) + 1
+        if not all(self.grid_inv.count(i) >= n for i, n in need.items()):
+            self.refresh()
+            return
+        for s in self.grid_inv.slots:
+            if s is None or s.id in r.keep:
+                continue
+            s.count -= 1
+        self.grid_inv.compact()
+        for out_id, n in r.outputs.items():
+            left = self.app.player.inv.add(out_id, n)
+            if left:
+                tx, ty = self.app.player.tile_pos()
+                self.app.world.drop_item(tx, ty, out_id, left)
+        self.app.world.stats["crafted"] += 1
+        self.app.world.log(f"合成 {r.id}")
+        self.refresh()
+        self.app.end_turn()
+
     def draw_extra(self, surf, assets) -> None:
         assets.text(surf, "→", (self.rect.x + 3 * SLOT + 22, self.rect.y + 34 + SLOT + 8), 20, UI_TEXT_DIM)
 
@@ -227,17 +257,18 @@ class HelpWindow(Window):
 
     def draw_extra(self, surf, assets) -> None:
         lines = [
-            "WASD 移动    E 背包    1-9 快捷栏    滚轮 切换",
-            "左键 采矿 / 打机器    右键 交互 / 放置     R 旋转机器",
-            "Q 丢弃    Z 缩放    F1 帮助    F5 存档    F9 读档    Esc 暂停",
+            "回合制：移动/挖一下/放一块/合成一次/等待 各消耗 1 回合",
+            "WASD 或方向键 移动   小键盘 7/9/1/3 斜走   空格 等待",
+            "左键 挖一下（草1 石/木2 矿3）    右键 交互/放置    R 旋转",
+            "E 背包    1-9 快捷栏    Q 丢弃    Z 缩放    F1 帮助",
+            "F5 存档    F9 读档    Esc 暂停    左键点顶部 DEBUG 按钮",
+            "",
+            "右上角显示鼠标所指地块/机器/线缆的信息。",
+            "DEBUG 面板：物品生成、地块放置、机器生成、运行日志。",
             "",
             "目标：挖矿 → 石炉/工作台 → 蒸汽锅炉+涡轮发电",
             "→ LV 研磨机/电炉 → 青铜/钢 → LV 机器 → 铝 → MV 机器。",
-            "",
-            "机器需要电缆供电：发电机每 tick 输出 1A；",
-            "线缆每格有压降，电压超过线缆上限会熔断；",
-            "机器收到高于自身等级的电会爆炸。",
-            "机器能量不足会断电复位（进度清零，不吞原料）。",
+            "机器需要电缆供电，线缆有压降，过压熔断/爆炸，断电会复位。",
         ]
         for i, line in enumerate(lines):
             assets.text(surf, line, (self.rect.x + 18, self.rect.y + 34 + i * 22), 13,
@@ -253,3 +284,155 @@ class PauseWindow(Window):
         items = ["继续（Esc）", "F5 保存", "F9 读取", "F1 帮助"]
         for i, t in enumerate(items):
             assets.text(surf, t, (self.rect.centerx, self.rect.y + 60 + i * 34), 15, UI_TEXT, align="center")
+
+
+class DebugWindow(Window):
+    """Debug console: spawn items, place tiles, spawn machines, read the log."""
+
+    TABS = ("物品", "地块", "机器", "日志")
+
+    def __init__(self, app):
+        super().__init__(app, 720, 460)
+        self.title = "调试面板 v0.2"
+        self.tab = 0
+        self.tab_rects: list[pygame.Rect] = []
+        self.cells: list[pygame.Rect] = []
+        self.cell_ids: list[str] = []
+        self.hovered: str | None = None
+        self.hover_rect: pygame.Rect | None = None
+        self._layout()
+
+    # ----------------------------------------------------------- layout
+    def _layout(self) -> None:
+        r = self.rect
+        self.tab_rects = [pygame.Rect(r.x + 14 + i * 100, r.y + 32, 92, 26)
+                          for i in range(len(self.TABS))]
+        self.cells, self.cell_ids = [], []
+        entries = self.entries()
+        cols = 14 if self.tab == 0 else 10
+        cell = 46
+        x0, y0 = r.x + 14, r.y + 70
+        for i, entry in enumerate(entries):
+            cx = x0 + (i % cols) * cell
+            cy = y0 + (i // cols) * cell
+            self.cells.append(pygame.Rect(cx, cy, cell - 4, cell - 4))
+            self.cell_ids.append(entry)
+
+    def entries(self) -> list[str]:
+        app = self.app
+        if self.tab == 0:
+            return sorted(app.reg.items)
+        if self.tab == 1:
+            return sorted(app.reg.tiles)
+        if self.tab == 2:
+            return sorted(app.reg.machines)
+        return []
+
+    # ---------------------------------------------------------- drawing
+    def draw(self, surf, assets) -> None:
+        super().draw(surf, assets)
+        r = self.rect
+        for i, (label, rect) in enumerate(zip(self.TABS, self.tab_rects)):
+            chosen = i == self.tab
+            pygame.draw.rect(surf, UI_ACCENT if chosen else UI_DARK, rect, 0)
+            pygame.draw.rect(surf, UI_BORDER, rect, 1)
+            assets.text(surf, label, (rect.centerx, rect.y + 5), 13,
+                        (20, 20, 24) if chosen else UI_TEXT, align="center")
+        if self.tab == 3:
+            self.draw_logs(surf, assets)
+            return
+        for rect, entry in zip(self.cells, self.cell_ids):
+            hover = rect.collidepoint(pygame.mouse.get_pos())
+            if hover:
+                pygame.draw.rect(surf, UI_ACCENT, rect, 1)
+            self.draw_entry(surf, assets, rect, entry)
+        # footer
+        if self.tab == 0:
+            hint = "左键：获得 64 个"
+        elif self.tab == 1:
+            hint = "左键：选中地块，然后在地面左键放置"
+        elif self.tab == 2:
+            hint = "左键：获得 1 台机器（右键放置）"
+        else:
+            hint = ""
+        if hint:
+            assets.text(surf, hint, (r.x + 16, r.bottom - 24), 12, UI_TEXT_DIM)
+        if self.hovered:
+            item = self.app.reg.items.get(self.hovered) if self.tab == 0 else None
+            name = item.zh if item else self.hovered
+            assets.text(surf, name, (r.right - 16, r.bottom - 24), 13, UI_ACCENT, align="right")
+
+    def draw_entry(self, surf, assets, rect, entry) -> None:
+        app = self.app
+        if self.tab == 0:
+            item = app.reg.items.get(entry)
+            if item is not None:
+                surf.blit(assets.scaled(item.icon, (32, 32)),
+                          (rect.x + (rect.w - 32) // 2, rect.y + (rect.h - 32) // 2))
+            if rect.collidepoint(pygame.mouse.get_pos()):
+                self.hovered = entry
+                self.hover_rect = rect
+        elif self.tab == 1:
+            t = app.reg.tiles[entry]
+            if t.sprite:
+                surf.blit(assets.scaled(t.sprite, (32, 32)),
+                          (rect.x + (rect.w - 32) // 2, rect.y + 2))
+            assets.text(surf, t.zh[:4], (rect.centerx, rect.bottom - 12), 10, UI_TEXT,
+                        align="center")
+        elif self.tab == 2:
+            m = app.reg.machines[entry]
+            surf.blit(assets.image(f"machines/{entry}_0.png"), rect.topleft)
+            assets.text(surf, m.zh[:4], (rect.centerx, rect.bottom - 12), 10, UI_TEXT,
+                        align="center")
+
+    def draw_logs(self, surf, assets) -> None:
+        world = self.app.world
+        logs = list(world.logs)[-16:]
+        if not logs:
+            assets.text(surf, "（还没有日志）", (self.rect.x + 18, self.rect.y + 74), 12, UI_TEXT_DIM)
+            return
+        for i, (turn, msg) in enumerate(logs):
+            color = UI_ACCENT if "爆炸" in msg or "断电" in msg else UI_TEXT
+            assets.text(surf, f"T{turn:<4} {msg}", (self.rect.x + 18, self.rect.y + 70 + i * 21),
+                        12, color)
+
+    # ------------------------------------------------------ interaction
+    def on_click(self, pos, button: int) -> bool:
+        for i, rect in enumerate(self.tab_rects):
+            if rect.collidepoint(pos):
+                self.tab = i
+                self.hovered = None
+                self._layout()
+                return True
+        if button != 1:
+            return self.rect.collidepoint(pos)
+        for rect, entry in zip(self.cells, self.cell_ids):
+            if rect.collidepoint(pos):
+                self.activate(entry)
+                return True
+        return self.rect.collidepoint(pos)
+
+    def activate(self, entry: str) -> None:
+        app = self.app
+        if self.tab == 0:
+            item = app.reg.items.get(entry)
+            if item is None:
+                return
+            left = app.player.inv.add(entry, 64)
+            app.world.log(f"调试生成 {item.zh}×{64 - left}")
+            app.toast(f"生成 {item.zh}×{64 - left}")
+        elif self.tab == 1:
+            app.debug_place = entry
+            app.toast(f"点击地面放置 {app.reg.tiles[entry].zh}")
+            app.world.log(f"调试选择地块 {app.reg.tiles[entry].zh}")
+            app.close_window()
+        elif self.tab == 2:
+            machine = app.reg.machines.get(entry)
+            if machine is None:
+                return
+            left = app.player.inv.add(entry, 1)
+            app.world.log(f"调试生成机器 {machine.zh}")
+            app.toast(f"生成机器 {machine.zh}")
+
+    def update(self, dt) -> None:
+        pass

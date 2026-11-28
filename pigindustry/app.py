@@ -10,17 +10,33 @@ import sys
 import pygame
 
 from .assets import Assets
-from .config import FPS, PLAYER_SIZE, TICK_DT, TILE, WINDOW_H, WINDOW_W
+from .config import (DEFAULT_MINING_HITS, FPS, MINING_HITS, TILE, TURN_REPEAT,
+                     WINDOW_H, WINDOW_W)
 from .items import MAX_STACK, ItemStack
 from .player import Player
 from .registry import Registry
 from .render import Renderer
 from .save import default_path, load_game, save_game
-from .ui import (ChestWindow, CraftingWindow, FurnaceWindow, HelpWindow, InventoryWindow,
-                 MachineWindow, PauseWindow, Window)
+from .ui import (ChestWindow, CraftingWindow, DebugWindow, FurnaceWindow, HelpWindow,
+                 InventoryWindow, MachineWindow, PauseWindow, Window)
 from .world import World
 
 REACH = 5.0
+
+MOVE_KEYS = {
+    pygame.K_w: (0, -1), pygame.K_UP: (0, -1),
+    pygame.K_s: (0, 1), pygame.K_DOWN: (0, 1),
+    pygame.K_a: (-1, 0), pygame.K_LEFT: (-1, 0),
+    pygame.K_d: (1, 0), pygame.K_RIGHT: (1, 0),
+    pygame.K_KP8: (0, -1), pygame.K_KP2: (0, 1),
+    pygame.K_KP4: (-1, 0), pygame.K_KP6: (1, 0),
+    pygame.K_KP7: (-1, -1), pygame.K_KP9: (1, -1),
+    pygame.K_KP1: (-1, 1), pygame.K_KP3: (1, 1),
+}
+
+
+def move_delta(key) -> tuple[int, int] | None:
+    return MOVE_KEYS.get(key)
 
 
 def parse_args(argv=None) -> argparse.Namespace:
@@ -43,9 +59,10 @@ class App:
             os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
             os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
         pygame.init()
-        pygame.display.set_caption("猪工业 Pig Industry v0.1")
+        pygame.display.set_caption("猪工业 Pig Industry v0.2")
         self.screen = pygame.display.set_mode((WINDOW_W, WINDOW_H))
         self.clock = pygame.time.Clock()
+        pygame.key.set_repeat(*TURN_REPEAT)
         self.reg = Registry()
         self.assets = Assets()
         self.renderer = Renderer(self, self.assets)
@@ -53,9 +70,12 @@ class App:
         self.cursor: ItemStack | None = None
         self.window: Window | None = None
         self.running = True
-        self.tick_acc = 0.0
         self.mine_progress = 0.0
+        self.mine_hits: dict[tuple[int, int], int] = {}
         self.mining_target = None
+        self.debug_rect = pygame.Rect(0, 0, 0, 0)
+        self.debug_place: str | None = None
+        self.last_turn = 0
         self.ghost = None
         self.ghost_sprite = None
         self.ghost_ok = False
@@ -89,11 +109,13 @@ class App:
 
     # ---------------------------------------------------------- helpers
     def give_starter_kit(self) -> None:
-        for item_id, n in (
+        """Start with tools already in the hotbar so mining works immediately."""
+        kit = (
             ("pickaxe_stone", 1), ("hammer", 1), ("wrench", 1), ("wire_cutters", 1),
             ("planks", 16), ("cobblestone", 16), ("torch", 8), ("coal", 16),
-        ):
-            self.player.give(item_id, n)
+        )
+        for i, (item_id, n) in enumerate(kit):
+            self.player.inv.slots[36 + i] = ItemStack(item_id, min(n, self.reg.items[item_id].stack))
 
     def toast(self, msg: str) -> None:
         self.hint, self.hint_timer = msg, 2.4
@@ -247,6 +269,9 @@ class App:
             if e.button in (4, 5):
                 self.player.hotbar = (self.player.hotbar + (1 if e.button == 5 else -1)) % 9
                 return
+            if e.button == 1 and self.debug_rect.collidepoint(e.pos):
+                self.toggle_debug()
+                return
             if self.window is not None:
                 self.window.on_click(e.pos, e.button)
                 if isinstance(self.window, CraftingWindow):
@@ -256,10 +281,6 @@ class App:
                 self.left_click(e.pos)
             elif e.button == 3:
                 self.right_click(e.pos)
-            return
-        if e.type == pygame.MOUSEBUTTONUP and e.button == 1:
-            self.mining_target = None
-            self.mine_progress = 0.0
             return
         if e.type == pygame.MOUSEWHEEL:
             self.player.hotbar = (self.player.hotbar + (1 if e.y < 0 else -1)) % 9
@@ -308,6 +329,19 @@ class App:
             return
         if pygame.K_1 <= key <= pygame.K_9:
             self.player.hotbar = key - pygame.K_1
+            return
+        if self.window is not None:
+            return
+        if key == pygame.K_SPACE:
+            self.wait_turn()
+            return
+        delta = move_delta(key)
+        if delta is not None:
+            if self.player.step(*delta):
+                if self.mining_target is not None:
+                    self.mine_progress = 0.0
+                self.end_turn()
+            return
 
     # --------------------------------------------------------- interaction
     def mouse_tile(self) -> tuple[int, int]:
@@ -326,22 +360,67 @@ class App:
         tx, ty = self.mouse_tile()
         if not self.reachable(tx, ty):
             return
-        self.mining_target = (tx, ty)
-        self.mine_progress = 0.0
+        if self.debug_place is not None:
+            self.debug_place_at(tx, ty)
+            return
+        self.hit_tile(tx, ty)
 
-    def _hardness(self, tile_id: str) -> float:
-        t = self.reg.tiles[tile_id]
-        if t.id in ("grass", "leaves", "torch"):
-            return 0.25
-        if t.id in ("dirt", "planks"):
-            return 0.3
-        if t.ore:
-            return 0.9
-        if t.id == "stone":
-            return 0.7
-        if t.id == "log":
-            return 0.6
-        return 0.5
+    def hit_tile(self, tx: int, ty: int) -> None:
+        """One mining hit; every hit costs a turn."""
+        if not self.world.inside(tx, ty):
+            return
+        if self.world.machine_at(tx, ty) is not None:
+            self.world.break_tile(tx, ty, self.player.held_tool(), self.player.inv)
+            self.world.log(f"拆掉机器 ({tx},{ty})")
+            self.mine_hits.clear()
+            self.mining_target = None
+            self.mine_progress = 0.0
+            self.end_turn()
+            return
+        t = self.world.tile_def(tx, ty)
+        if t.liquid:
+            return
+        tool = self.player.held_tool()
+        if t.need and tool != t.need:
+            self.toast(f"需要{t.need}")
+            return
+        key = (tx, ty)
+        need = DEFAULT_MINING_HITS if t.ore else MINING_HITS.get(t.id, DEFAULT_MINING_HITS)
+        hits = self.mine_hits.get(key, 0) + 1
+        if hits >= need:
+            ok = self.world.break_tile(tx, ty, tool, self.player.inv)
+            self.mine_hits.pop(key, None)
+            self.mining_target = None
+            self.mine_progress = 0.0
+            if ok:
+                self.world.log(f"挖掉 {t.zh} ({tx},{ty})")
+            else:
+                self.toast(f"挖不动 {t.zh}")
+                return
+        else:
+            self.mine_hits[key] = hits
+            self.mining_target = key
+            self.mine_progress = hits / float(need)
+        self.end_turn()
+
+    def mining_needed(self, tid: str) -> int:
+        t = self.reg.tiles.get(tid)
+        if t is None:
+            return DEFAULT_MINING_HITS
+        return DEFAULT_MINING_HITS if t.ore else MINING_HITS.get(tid, DEFAULT_MINING_HITS)
+
+    def debug_place_at(self, tx: int, ty: int) -> None:
+        tid = self.debug_place
+        if tid is None:
+            return
+        if not self.world.can_place(tid, tx, ty):
+            self.toast("这里放不下")
+            return
+        self.world.set_tile(tx, ty, tid)
+        self.world.stats["placed"] += 1
+        self.world.log(f"调试放置 {self.reg.tiles[tid].zh} ({tx},{ty})")
+        self.debug_place = None
+        self.end_turn()
 
     def right_click(self, pos) -> None:
         tx, ty = self.mouse_tile()
@@ -376,7 +455,9 @@ class App:
             self.world.spawn_machine(item.place_machine, tx, ty, self.place_facing)
             self.player.consume_held(1)
             self.world.stats["placed"] += 1
+            self.world.log(f"放置机器 {self.reg.machines[item.place_machine].zh} ({tx},{ty})")
             self.toast(f"放置了 {self.reg.machines[item.place_machine].zh}")
+            self.end_turn()
             return
         if item.place_tile:
             tid = item.place_tile
@@ -386,6 +467,8 @@ class App:
             self.world.set_tile(tx, ty, tid)
             self.player.consume_held(1)
             self.world.stats["placed"] += 1
+            self.world.log(f"放置 {self.reg.tiles[tid].zh} ({tx},{ty})")
+            self.end_turn()
             return
 
     def update_ghost(self) -> None:
@@ -401,58 +484,43 @@ class App:
             return
         self.ghost = (tx, ty)
         if item.place_machine:
-            self.ghost_sprite = f"machines/{item.place_machine}.png"
+            self.ghost_sprite = f"machines/{item.place_machine}_0.png"
         elif item.place_tile:
             self.ghost_sprite = self.reg.tiles[item.place_tile].sprite
         else:
             self.ghost_sprite = None
         self.ghost_ok = self.world.can_place("stone", tx, ty)
 
+    # ------------------------------------------------------------- turns
+    def end_turn(self, turns: int = 1) -> None:
+        """Player action finished: advance the world and pick up drops."""
+        self.world.advance(turns)
+        self.last_turn = self.world.turn_count
+        self.world.pickup(self.player.x / TILE, self.player.y / TILE, self.player.inv, radius=1.8)
+        self.update_seen()
+        self.update_ghost()
+
+    def wait_turn(self) -> None:
+        self.world.log("等待一回合")
+        self.end_turn()
+
+    def toggle_debug(self) -> None:
+        if isinstance(self.window, DebugWindow):
+            self.close_window()
+        else:
+            self.open_window(DebugWindow(self))
+
     # ------------------------------------------------------------- update
     def update(self, dt: float) -> None:
         self.frame += 1
-        keys = pygame.key.get_pressed()
-        if self.window is not None:
-            dx = dy = 0.0
-        else:
-            dx = (keys[pygame.K_d] or keys[pygame.K_RIGHT]) - (keys[pygame.K_a] or keys[pygame.K_LEFT])
-            dy = (keys[pygame.K_s] or keys[pygame.K_DOWN]) - (keys[pygame.K_w] or keys[pygame.K_UP])
-        self.player.update(dt, float(dx), float(dy))
-        self.tick_acc += dt
-        while self.tick_acc >= TICK_DT:
-            self.tick_acc -= TICK_DT
-            self.world.tick()
-            self.update_seen()
-        # mining
-        if self.mining_target is not None and self.window is None:
-            mouse = pygame.mouse.get_pressed(num_buttons=3)
-            if mouse[0]:
-                tx, ty = self.mining_target
-                if self.world.inside(tx, ty):
-                    t = self.world.tile_def(tx, ty)
-                    tool = self.player.held_tool()
-                    if t.need and tool != t.need:
-                        self.toast(f"需要{t.need}")
-                        self.mining_target = None
-                    else:
-                        self.mine_progress += dt / self._hardness(t.id)
-                        if self.mine_progress >= 1.0:
-                            ok = self.world.break_tile(tx, ty, tool, self.player.inv)
-                            if not ok and t.need:
-                                self.toast(f"需要{t.need}")
-                            self.mine_progress = 0.0
-                            self.mining_target = None
-                else:
-                    self.mining_target = None
-            else:
-                self.mining_target = None
-                self.mine_progress = 0.0
+        self.player.update_anim(dt)
         if self.hint_timer > 0:
             self.hint_timer -= dt
             if self.hint_timer <= 0:
                 self.hint = ""
         self.update_ghost()
-        pygame.display.set_caption(f"猪工业 Pig Industry v0.1 | {self.current_goal()}")
+        pygame.display.set_caption(
+            f"猪工业 Pig Industry v0.2 | 回合 {self.world.turn_count} | {self.current_goal()}")
 
     def update_seen(self) -> None:
         for s in self.player.inv.slots:

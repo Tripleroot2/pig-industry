@@ -116,7 +116,10 @@ def draw_panel(assets: Assets, surf: pygame.Surface, rect: pygame.Rect, fill=(28
     # centre
     centre = pygame.transform.scale(panel.subsurface((border, border, 1, 1)), (w - 2 * border, h - 2 * border))
     surf.blit(centre, (rect.left + border, rect.top + border))
-    pygame.draw.rect(surf, fill, rect, 0)
+    if fill and len(fill) == 4 and fill[3] < 255:
+        tint = pygame.Surface(rect.size, pygame.SRCALPHA)
+        tint.fill(fill)
+        surf.blit(tint, rect.topleft)
 
 
 def draw_slot(assets: Assets, surf: pygame.Surface, rect: pygame.Rect, selected: bool = False) -> None:

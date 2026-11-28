@@ -15,8 +15,17 @@ FPS = 60
 TICK_HZ = 20
 TICK_DT = 1.0 / TICK_HZ
 
-PLAYER_SPEED = 4.6
-PLAYER_SIZE = 26
+# Turn engine: one player action ends a turn, and a turn is this many logic ticks.
+TICKS_PER_TURN = 5
+TURN_REPEAT = (240, 130)      # pygame key repeat delay/interval (ms)
+
+
+# Mining is per-hit (one hit = one turn); these tiles need more than one hit.
+MINING_HITS = {
+    "grass": 1, "dirt": 1, "planks": 1, "torch": 1, "leaves": 1,
+    "stone": 2, "log": 2, "crafting_table": 2, "chest": 2, "furnace": 2,
+}
+DEFAULT_MINING_HITS = 3          # ores and anything unknown
 
 UI_FONT_CANDIDATES = [
     r"C:\Windows\Fonts\msyh.ttc",
