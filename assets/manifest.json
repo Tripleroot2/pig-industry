@@ -1,726 +1,854 @@
 {
-  "images": {
-    "items/alloy_smelter_lv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/aluminium_block.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/aluminium_dust.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/aluminium_ingot.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/aluminium_plate.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/aluminium_wire.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/annealed_copper_ingot.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/annealed_copper_plate.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/annealed_copper_wire.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/assembler_lv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/battery_buffer_lv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/battery_lv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/bauxite_crushed.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/bauxite_dust.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/bauxite_ore.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/bronze_block.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/bronze_dust.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/bronze_gear.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/bronze_ingot.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/bronze_plate.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/cable_annealed_copper.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/cable_copper.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/cable_tin.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/casing_lv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/casing_mv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/chest.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/circuit_lv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/circuit_mv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/coal.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/coal_dust.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/coal_ore.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/cobblestone.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/compressor_lv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/conveyor_lv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/copper_block.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/copper_crushed.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/copper_dust.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/copper_ingot.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/copper_ore.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/copper_plate.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/copper_wire.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/crafting_table.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/electric_furnace_lv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/electrolyzer_lv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/electrolyzer_mv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/furnace.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/hammer.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/hull_lv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/hull_mv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/iron_block.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/iron_crushed.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/iron_dust.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/iron_gear.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/iron_ingot.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/iron_ore.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/iron_plate.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/iron_rod.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/iron_wire.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/log.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/macerator_lv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/motor_lv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/pickaxe_iron.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/pickaxe_stone.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/planks.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/primitive_blast_furnace.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/pump_lv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/redstone_dust.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/redstone_ore.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/rubber_sheet.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/steam_boiler_lv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/steam_turbine_lv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/steam_turbine_mv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/steel_block.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/steel_dust.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/steel_gear.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/steel_ingot.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/steel_plate.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/steel_rod.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/steel_wire.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/stick.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/sticky_resin.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/tin_block.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/tin_crushed.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/tin_dust.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/tin_ingot.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/tin_ore.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/tin_plate.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/tin_wire.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/torch.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/wire_cutters.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/wiremill_lv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "items/wrench.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/alloy_smelter_lv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/alloy_smelter_lv_0.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/alloy_smelter_lv_1.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/assembler_lv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/assembler_lv_0.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/assembler_lv_1.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/battery_buffer_lv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/battery_buffer_lv_0.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/battery_buffer_lv_1.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/compressor_lv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/compressor_lv_0.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/compressor_lv_1.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/electric_furnace_lv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/electric_furnace_lv_0.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/electric_furnace_lv_1.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/electrolyzer_lv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/electrolyzer_lv_0.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/electrolyzer_lv_1.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/electrolyzer_mv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/electrolyzer_mv_0.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/electrolyzer_mv_1.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/macerator_lv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/macerator_lv_0.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/macerator_lv_1.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/primitive_blast_furnace.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/primitive_blast_furnace_0.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/primitive_blast_furnace_1.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/steam_boiler_lv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/steam_boiler_lv_0.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/steam_boiler_lv_1.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/steam_turbine_lv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/steam_turbine_lv_0.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/steam_turbine_lv_1.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/steam_turbine_mv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/steam_turbine_mv_0.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/steam_turbine_mv_1.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/wiremill_lv.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/wiremill_lv_0.png": {
-      "h": 32,
-      "w": 32
-    },
-    "machines/wiremill_lv_1.png": {
-      "h": 32,
-      "w": 32
-    },
-    "player/pig.png": {
-      "h": 32,
-      "w": 32
-    },
-    "tiles/chest.png": {
-      "h": 32,
-      "w": 32
-    },
-    "tiles/crafting_table.png": {
-      "h": 32,
-      "w": 32
-    },
-    "tiles/dirt.png": {
-      "h": 32,
-      "w": 32
-    },
-    "tiles/dirt2.png": {
-      "h": 32,
-      "w": 32
-    },
-    "tiles/furnace.png": {
-      "h": 32,
-      "w": 32
-    },
-    "tiles/grass.png": {
-      "h": 32,
-      "w": 32
-    },
-    "tiles/grass2.png": {
-      "h": 32,
-      "w": 32
-    },
-    "tiles/leaves.png": {
-      "h": 32,
-      "w": 32
-    },
-    "tiles/log.png": {
-      "h": 32,
-      "w": 32
-    },
-    "tiles/ore_bauxite.png": {
-      "h": 32,
-      "w": 32
-    },
-    "tiles/ore_coal.png": {
-      "h": 32,
-      "w": 32
-    },
-    "tiles/ore_copper.png": {
-      "h": 32,
-      "w": 32
-    },
-    "tiles/ore_iron.png": {
-      "h": 32,
-      "w": 32
-    },
-    "tiles/ore_redstone.png": {
-      "h": 32,
-      "w": 32
-    },
-    "tiles/ore_tin.png": {
-      "h": 32,
-      "w": 32
-    },
-    "tiles/planks.png": {
-      "h": 32,
-      "w": 32
-    },
-    "tiles/stone.png": {
-      "h": 32,
-      "w": 32
-    },
-    "tiles/stone2.png": {
-      "h": 32,
-      "w": 32
-    },
-    "tiles/torch.png": {
-      "h": 32,
-      "w": 32
-    },
-    "tiles/water.png": {
-      "h": 32,
-      "w": 32
-    },
-    "tiles/water2.png": {
-      "h": 32,
-      "w": 32
-    },
-    "ui/blank.png": {
-      "h": 32,
-      "w": 32
-    },
-    "ui/button.png": {
-      "h": 32,
-      "w": 32
-    },
-    "ui/panel.png": {
-      "h": 32,
-      "w": 32
-    },
-    "ui/slot.png": {
-      "h": 32,
-      "w": 32
-    }
+ "images": {
+  "tiles/grass.png": {
+   "w": 32,
+   "h": 32
   },
-  "item_icons": {
-    "alloy_smelter_lv": "items/alloy_smelter_lv.png",
-    "aluminium_block": "items/aluminium_block.png",
-    "aluminium_dust": "items/aluminium_dust.png",
-    "aluminium_ingot": "items/aluminium_ingot.png",
-    "aluminium_plate": "items/aluminium_plate.png",
-    "aluminium_wire": "items/aluminium_wire.png",
-    "annealed_copper_ingot": "items/annealed_copper_ingot.png",
-    "annealed_copper_plate": "items/annealed_copper_plate.png",
-    "annealed_copper_wire": "items/annealed_copper_wire.png",
-    "assembler_lv": "items/assembler_lv.png",
-    "battery_buffer_lv": "items/battery_buffer_lv.png",
-    "battery_lv": "items/battery_lv.png",
-    "bauxite_crushed": "items/bauxite_crushed.png",
-    "bauxite_dust": "items/bauxite_dust.png",
-    "bauxite_ore": "items/bauxite_ore.png",
-    "bronze_block": "items/bronze_block.png",
-    "bronze_dust": "items/bronze_dust.png",
-    "bronze_gear": "items/bronze_gear.png",
-    "bronze_ingot": "items/bronze_ingot.png",
-    "bronze_plate": "items/bronze_plate.png",
-    "cable_annealed_copper": "items/cable_annealed_copper.png",
-    "cable_copper": "items/cable_copper.png",
-    "cable_tin": "items/cable_tin.png",
-    "casing_lv": "items/casing_lv.png",
-    "casing_mv": "items/casing_mv.png",
-    "chest": "items/chest.png",
-    "circuit_lv": "items/circuit_lv.png",
-    "circuit_mv": "items/circuit_mv.png",
-    "coal": "items/coal.png",
-    "coal_dust": "items/coal_dust.png",
-    "coal_ore": "items/coal_ore.png",
-    "cobblestone": "items/cobblestone.png",
-    "compressor_lv": "items/compressor_lv.png",
-    "conveyor_lv": "items/conveyor_lv.png",
-    "copper_block": "items/copper_block.png",
-    "copper_crushed": "items/copper_crushed.png",
-    "copper_dust": "items/copper_dust.png",
-    "copper_ingot": "items/copper_ingot.png",
-    "copper_ore": "items/copper_ore.png",
-    "copper_plate": "items/copper_plate.png",
-    "copper_wire": "items/copper_wire.png",
-    "crafting_table": "items/crafting_table.png",
-    "electric_furnace_lv": "items/electric_furnace_lv.png",
-    "electrolyzer_lv": "items/electrolyzer_lv.png",
-    "electrolyzer_mv": "items/electrolyzer_mv.png",
-    "furnace": "items/furnace.png",
-    "hammer": "items/hammer.png",
-    "hull_lv": "items/hull_lv.png",
-    "hull_mv": "items/hull_mv.png",
-    "iron_block": "items/iron_block.png",
-    "iron_crushed": "items/iron_crushed.png",
-    "iron_dust": "items/iron_dust.png",
-    "iron_gear": "items/iron_gear.png",
-    "iron_ingot": "items/iron_ingot.png",
-    "iron_ore": "items/iron_ore.png",
-    "iron_plate": "items/iron_plate.png",
-    "iron_rod": "items/iron_rod.png",
-    "iron_wire": "items/iron_wire.png",
-    "log": "items/log.png",
-    "macerator_lv": "items/macerator_lv.png",
-    "motor_lv": "items/motor_lv.png",
-    "pickaxe_iron": "items/pickaxe_iron.png",
-    "pickaxe_stone": "items/pickaxe_stone.png",
-    "planks": "items/planks.png",
-    "primitive_blast_furnace": "items/primitive_blast_furnace.png",
-    "pump_lv": "items/pump_lv.png",
-    "redstone_dust": "items/redstone_dust.png",
-    "redstone_ore": "items/redstone_ore.png",
-    "rubber_sheet": "items/rubber_sheet.png",
-    "steam_boiler_lv": "items/steam_boiler_lv.png",
-    "steam_turbine_lv": "items/steam_turbine_lv.png",
-    "steam_turbine_mv": "items/steam_turbine_mv.png",
-    "steel_block": "items/steel_block.png",
-    "steel_dust": "items/steel_dust.png",
-    "steel_gear": "items/steel_gear.png",
-    "steel_ingot": "items/steel_ingot.png",
-    "steel_plate": "items/steel_plate.png",
-    "steel_rod": "items/steel_rod.png",
-    "steel_wire": "items/steel_wire.png",
-    "stick": "items/stick.png",
-    "sticky_resin": "items/sticky_resin.png",
-    "tin_block": "items/tin_block.png",
-    "tin_crushed": "items/tin_crushed.png",
-    "tin_dust": "items/tin_dust.png",
-    "tin_ingot": "items/tin_ingot.png",
-    "tin_ore": "items/tin_ore.png",
-    "tin_plate": "items/tin_plate.png",
-    "tin_wire": "items/tin_wire.png",
-    "torch": "items/torch.png",
-    "wire_cutters": "items/wire_cutters.png",
-    "wiremill_lv": "items/wiremill_lv.png",
-    "wrench": "items/wrench.png"
+  "tiles/dirt.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/stone.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/water.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/log.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/leaves.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/planks.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/crafting_table.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/chest.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/furnace.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/torch.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_tin_00.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_tin_01.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_tin_02.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_tin_03.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_tin_04.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_tin_05.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_tin_06.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_tin_07.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_tin_08.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_tin_09.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_tin_10.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_tin_11.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_tin_12.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_tin_13.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_tin_14.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_tin_15.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_tin.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_copper_00.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_copper_01.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_copper_02.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_copper_03.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_copper_04.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_copper_05.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_copper_06.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_copper_07.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_copper_08.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_copper_09.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_copper_10.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_copper_11.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_copper_12.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_copper_13.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_copper_14.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_copper_15.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_copper.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_annealed_copper_00.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_annealed_copper_01.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_annealed_copper_02.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_annealed_copper_03.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_annealed_copper_04.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_annealed_copper_05.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_annealed_copper_06.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_annealed_copper_07.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_annealed_copper_08.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_annealed_copper_09.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_annealed_copper_10.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_annealed_copper_11.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_annealed_copper_12.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_annealed_copper_13.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_annealed_copper_14.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_annealed_copper_15.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/cable_annealed_copper.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/ore_copper.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/ore_tin.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/ore_iron.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/ore_coal.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/ore_bauxite.png": {
+   "w": 32,
+   "h": 32
+  },
+  "tiles/ore_redstone.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/copper_ore.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/tin_ore.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/iron_ore.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/coal_ore.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/bauxite_ore.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/redstone_ore.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/copper_crushed.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/copper_dust.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/copper_ingot.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/copper_plate.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/copper_wire.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/copper_block.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/tin_crushed.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/tin_dust.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/tin_ingot.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/tin_plate.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/tin_wire.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/tin_block.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/iron_crushed.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/iron_dust.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/iron_ingot.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/iron_plate.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/iron_wire.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/iron_rod.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/iron_gear.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/iron_block.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/bronze_dust.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/bronze_ingot.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/bronze_plate.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/bronze_gear.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/bronze_block.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/steel_dust.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/steel_ingot.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/steel_plate.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/steel_wire.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/steel_rod.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/steel_gear.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/steel_block.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/aluminium_dust.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/aluminium_ingot.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/aluminium_plate.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/aluminium_wire.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/aluminium_block.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/annealed_copper_ingot.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/annealed_copper_wire.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/bauxite_crushed.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/bauxite_dust.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/coal_dust.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/coal.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/redstone_dust.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/log.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/planks.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/stick.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/cobblestone.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/sticky_resin.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/rubber_sheet.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/casing_lv.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/casing_mv.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/hull_lv.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/hull_mv.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/circuit_lv.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/circuit_mv.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/motor_lv.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/pump_lv.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/conveyor_lv.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/battery_lv.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/pickaxe_stone.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/pickaxe_iron.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/hammer.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/wrench.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/wire_cutters.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/crafting_table.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/chest.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/furnace.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/torch.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/cable_tin.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/cable_copper.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/cable_annealed_copper.png": {
+   "w": 32,
+   "h": 32
+  },
+  "machines/macerator_lv_0.png": {
+   "w": 32,
+   "h": 32
+  },
+  "machines/macerator_lv_1.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/macerator_lv.png": {
+   "w": 32,
+   "h": 32
+  },
+  "machines/electric_furnace_lv_0.png": {
+   "w": 32,
+   "h": 32
+  },
+  "machines/electric_furnace_lv_1.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/electric_furnace_lv.png": {
+   "w": 32,
+   "h": 32
+  },
+  "machines/compressor_lv_0.png": {
+   "w": 32,
+   "h": 32
+  },
+  "machines/compressor_lv_1.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/compressor_lv.png": {
+   "w": 32,
+   "h": 32
+  },
+  "machines/alloy_smelter_lv_0.png": {
+   "w": 32,
+   "h": 32
+  },
+  "machines/alloy_smelter_lv_1.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/alloy_smelter_lv.png": {
+   "w": 32,
+   "h": 32
+  },
+  "machines/wiremill_lv_0.png": {
+   "w": 32,
+   "h": 32
+  },
+  "machines/wiremill_lv_1.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/wiremill_lv.png": {
+   "w": 32,
+   "h": 32
+  },
+  "machines/assembler_lv_0.png": {
+   "w": 32,
+   "h": 32
+  },
+  "machines/assembler_lv_1.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/assembler_lv.png": {
+   "w": 32,
+   "h": 32
+  },
+  "machines/electrolyzer_mv_0.png": {
+   "w": 32,
+   "h": 32
+  },
+  "machines/electrolyzer_mv_1.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/electrolyzer_mv.png": {
+   "w": 32,
+   "h": 32
+  },
+  "machines/steam_boiler_lv_0.png": {
+   "w": 32,
+   "h": 32
+  },
+  "machines/steam_boiler_lv_1.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/steam_boiler_lv.png": {
+   "w": 32,
+   "h": 32
+  },
+  "machines/steam_turbine_lv_0.png": {
+   "w": 32,
+   "h": 32
+  },
+  "machines/steam_turbine_lv_1.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/steam_turbine_lv.png": {
+   "w": 32,
+   "h": 32
+  },
+  "machines/steam_turbine_mv_0.png": {
+   "w": 32,
+   "h": 32
+  },
+  "machines/steam_turbine_mv_1.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/steam_turbine_mv.png": {
+   "w": 32,
+   "h": 32
+  },
+  "machines/primitive_blast_furnace_0.png": {
+   "w": 32,
+   "h": 32
+  },
+  "machines/primitive_blast_furnace_1.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/primitive_blast_furnace.png": {
+   "w": 32,
+   "h": 32
+  },
+  "machines/battery_buffer_lv_0.png": {
+   "w": 32,
+   "h": 32
+  },
+  "machines/battery_buffer_lv_1.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/battery_buffer_lv.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/annealed_copper_plate.png": {
+   "w": 32,
+   "h": 32
+  },
+  "machines/electrolyzer_lv_0.png": {
+   "w": 32,
+   "h": 32
+  },
+  "machines/electrolyzer_lv_1.png": {
+   "w": 32,
+   "h": 32
+  },
+  "items/electrolyzer_lv.png": {
+   "w": 32,
+   "h": 32
+  },
+  "ui/panel.png": {
+   "w": 32,
+   "h": 32
+  },
+  "ui/slot.png": {
+   "w": 32,
+   "h": 32
+  },
+  "player/pig.png": {
+   "w": 32,
+   "h": 32
   }
+ },
+ "item_icons": {
+  "copper_ore": "items/copper_ore.png",
+  "tin_ore": "items/tin_ore.png",
+  "iron_ore": "items/iron_ore.png",
+  "coal_ore": "items/coal_ore.png",
+  "bauxite_ore": "items/bauxite_ore.png",
+  "redstone_ore": "items/redstone_ore.png",
+  "copper_crushed": "items/copper_crushed.png",
+  "copper_dust": "items/copper_dust.png",
+  "copper_ingot": "items/copper_ingot.png",
+  "copper_plate": "items/copper_plate.png",
+  "copper_wire": "items/copper_wire.png",
+  "copper_block": "items/copper_block.png",
+  "tin_crushed": "items/tin_crushed.png",
+  "tin_dust": "items/tin_dust.png",
+  "tin_ingot": "items/tin_ingot.png",
+  "tin_plate": "items/tin_plate.png",
+  "tin_wire": "items/tin_wire.png",
+  "tin_block": "items/tin_block.png",
+  "iron_crushed": "items/iron_crushed.png",
+  "iron_dust": "items/iron_dust.png",
+  "iron_ingot": "items/iron_ingot.png",
+  "iron_plate": "items/iron_plate.png",
+  "iron_wire": "items/iron_wire.png",
+  "iron_rod": "items/iron_rod.png",
+  "iron_gear": "items/iron_gear.png",
+  "iron_block": "items/iron_block.png",
+  "bronze_dust": "items/bronze_dust.png",
+  "bronze_ingot": "items/bronze_ingot.png",
+  "bronze_plate": "items/bronze_plate.png",
+  "bronze_gear": "items/bronze_gear.png",
+  "bronze_block": "items/bronze_block.png",
+  "steel_dust": "items/steel_dust.png",
+  "steel_ingot": "items/steel_ingot.png",
+  "steel_plate": "items/steel_plate.png",
+  "steel_wire": "items/steel_wire.png",
+  "steel_rod": "items/steel_rod.png",
+  "steel_gear": "items/steel_gear.png",
+  "steel_block": "items/steel_block.png",
+  "aluminium_dust": "items/aluminium_dust.png",
+  "aluminium_ingot": "items/aluminium_ingot.png",
+  "aluminium_plate": "items/aluminium_plate.png",
+  "aluminium_wire": "items/aluminium_wire.png",
+  "aluminium_block": "items/aluminium_block.png",
+  "annealed_copper_ingot": "items/annealed_copper_ingot.png",
+  "annealed_copper_wire": "items/annealed_copper_wire.png",
+  "bauxite_crushed": "items/bauxite_crushed.png",
+  "bauxite_dust": "items/bauxite_dust.png",
+  "coal_dust": "items/coal_dust.png",
+  "coal": "items/coal.png",
+  "redstone_dust": "items/redstone_dust.png",
+  "log": "items/log.png",
+  "planks": "items/planks.png",
+  "stick": "items/stick.png",
+  "cobblestone": "items/cobblestone.png",
+  "sticky_resin": "items/sticky_resin.png",
+  "rubber_sheet": "items/rubber_sheet.png",
+  "casing_lv": "items/casing_lv.png",
+  "casing_mv": "items/casing_mv.png",
+  "hull_lv": "items/hull_lv.png",
+  "hull_mv": "items/hull_mv.png",
+  "circuit_lv": "items/circuit_lv.png",
+  "circuit_mv": "items/circuit_mv.png",
+  "motor_lv": "items/motor_lv.png",
+  "pump_lv": "items/pump_lv.png",
+  "conveyor_lv": "items/conveyor_lv.png",
+  "battery_lv": "items/battery_lv.png",
+  "pickaxe_stone": "items/pickaxe_stone.png",
+  "pickaxe_iron": "items/pickaxe_iron.png",
+  "hammer": "items/hammer.png",
+  "wrench": "items/wrench.png",
+  "wire_cutters": "items/wire_cutters.png",
+  "crafting_table": "items/crafting_table.png",
+  "chest": "items/chest.png",
+  "furnace": "items/furnace.png",
+  "torch": "items/torch.png",
+  "cable_tin": "items/cable_tin.png",
+  "cable_copper": "items/cable_copper.png",
+  "cable_annealed_copper": "items/cable_annealed_copper.png",
+  "macerator_lv": "items/macerator_lv.png",
+  "electric_furnace_lv": "items/electric_furnace_lv.png",
+  "compressor_lv": "items/compressor_lv.png",
+  "alloy_smelter_lv": "items/alloy_smelter_lv.png",
+  "wiremill_lv": "items/wiremill_lv.png",
+  "assembler_lv": "items/assembler_lv.png",
+  "electrolyzer_mv": "items/electrolyzer_mv.png",
+  "steam_boiler_lv": "items/steam_boiler_lv.png",
+  "steam_turbine_lv": "items/steam_turbine_lv.png",
+  "steam_turbine_mv": "items/steam_turbine_mv.png",
+  "primitive_blast_furnace": "items/primitive_blast_furnace.png",
+  "battery_buffer_lv": "items/battery_buffer_lv.png",
+  "annealed_copper_plate": "items/annealed_copper_plate.png",
+  "electrolyzer_lv": "items/electrolyzer_lv.png"
+ }
 }

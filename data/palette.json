@@ -1,0 +1,116 @@
+{
+ "player": {
+  "source": "pig"
+ },
+ "ui": {
+  "panel_bg": "#14161b",
+  "panel_border": "#3b414c",
+  "slot_bg": "#1f232b",
+  "accent": "#c9a14a"
+ },
+ "terrain": {
+  "grass": {
+   "base": "#5b8a3e",
+   "accent": "#3f6429"
+  },
+  "dirt": {
+   "base": "#7a5a3c",
+   "accent": "#5a3f2a"
+  },
+  "stone": {
+   "base": "#6f7378",
+   "accent": "#4c4f55"
+  },
+  "water": {
+   "base": "#2f6fa8",
+   "accent": "#1d4c78"
+  },
+  "log": {
+   "base": "#6b4a2f",
+   "accent": "#4a3320"
+  },
+  "leaves": {
+   "base": "#3f6b32",
+   "accent": "#2b4a22"
+  },
+  "planks": {
+   "base": "#a07a4c",
+   "accent": "#7a5733"
+  },
+  "crafting_table": {
+   "base": "#8a6238",
+   "accent": "#5f4225"
+  },
+  "chest": {
+   "base": "#b07a3a",
+   "accent": "#7a5224"
+  },
+  "furnace": {
+   "base": "#5a5c60",
+   "accent": "#3a3c40"
+  },
+  "torch": {
+   "base": "#d8a24a",
+   "accent": "#8a6220"
+  },
+  "cable_tin": {
+   "base": "#b9c2cc",
+   "accent": "#7d8794"
+  },
+  "cable_copper": {
+   "base": "#d08a4f",
+   "accent": "#8f5627"
+  },
+  "cable_annealed_copper": {
+   "base": "#e0a86a",
+   "accent": "#a5713c"
+  },
+  "ore_copper": {
+   "base": "#6f7378",
+   "accent": "#e08a4f"
+  },
+  "ore_tin": {
+   "base": "#6f7378",
+   "accent": "#cfd6dd"
+  },
+  "ore_iron": {
+   "base": "#6f7378",
+   "accent": "#b9a89a"
+  },
+  "ore_coal": {
+   "base": "#6f7378",
+   "accent": "#2b2b2f"
+  },
+  "ore_bauxite": {
+   "base": "#6f7378",
+   "accent": "#c9a06a"
+  },
+  "ore_redstone": {
+   "base": "#6f7378",
+   "accent": "#d0342c"
+  }
+ },
+ "shapes": {
+  "pickaxe": "#a8b0ba",
+  "hammer": "#9aa3ad",
+  "wrench": "#c0c8d2",
+  "cutters": "#c9a35a",
+  "torch": "#e0a24a",
+  "coal": "#2f2f34",
+  "log": "#6b4a2f",
+  "planks": "#a07a4c",
+  "stick": "#8a6a44",
+  "resin": "#c98a3a",
+  "sheet": "#3f3f46",
+  "crafting_table": "#8a6238",
+  "chest": "#b07a3a",
+  "furnace": "#6a6c70",
+  "battery": "#7f9ec9",
+  "motor": "#9aa3ad",
+  "pump": "#7f8fa0",
+  "conveyor": "#8a8f96",
+  "circuit": "#4fae6a",
+  "ore": "#9aa0a6",
+  "block": "#9aa0a6"
+ }
+}

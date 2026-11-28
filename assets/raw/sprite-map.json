@@ -1,0 +1,2181 @@
+{
+ "sheets": {
+  "colored": "kenney_1-bit-pack/Tilesheet/colored.png",
+  "transparent": "kenney_1-bit-pack/Tilesheet/colored-transparent.png"
+ },
+ "grid": {
+  "cols": 49,
+  "rows": 22,
+  "src": 16,
+  "step": 17
+ },
+ "background_recoloured": "#472d3c",
+ "entries": {
+  "tiles/grass.png": {
+   "kind": "tile",
+   "base": {
+    "sheet": "colored",
+    "slice": 1073,
+    "tint": "#5b8a3e"
+   },
+   "overlay": [
+    {
+     "sheet": "transparent",
+     "slice": 1020,
+     "tint": "#3f6429",
+     "offset": [
+      4,
+      9
+     ]
+    }
+   ]
+  },
+  "tiles/dirt.png": {
+   "kind": "tile",
+   "base": {
+    "sheet": "colored",
+    "slice": 787,
+    "tint": "#7a5a3c"
+   },
+   "overlay": [
+    {
+     "sheet": "transparent",
+     "slice": 529,
+     "tint": "#5a3f2a",
+     "offset": [
+      5,
+      0
+     ]
+    }
+   ]
+  },
+  "tiles/stone.png": {
+   "kind": "tile",
+   "base": {
+    "sheet": "colored",
+    "slice": 251,
+    "tint": "#6f7378"
+   },
+   "overlay": [
+    {
+     "sheet": "transparent",
+     "slice": 258,
+     "tint": "#4c4f55",
+     "offset": [
+      7,
+      3
+     ]
+    }
+   ]
+  },
+  "tiles/water.png": {
+   "kind": "tile",
+   "base": {
+    "sheet": "colored",
+    "slice": 837,
+    "tint": "#2f6fa8"
+   },
+   "overlay": [
+    {
+     "sheet": "transparent",
+     "slice": 1050,
+     "tint": "#5c8ebb",
+     "offset": [
+      7,
+      5
+     ]
+    }
+   ]
+  },
+  "tiles/log.png": {
+   "kind": "tile",
+   "base": {
+    "sheet": "colored",
+    "slice": 566,
+    "tint": "#6b4a2f"
+   },
+   "overlay": [
+    {
+     "sheet": "transparent",
+     "slice": 162,
+     "tint": "#4a3320",
+     "offset": [
+      4,
+      4
+     ]
+    }
+   ]
+  },
+  "tiles/leaves.png": {
+   "kind": "tile",
+   "base": {
+    "sheet": "colored",
+    "slice": 943,
+    "tint": "#3f6b32"
+   },
+   "overlay": [
+    {
+     "sheet": "transparent",
+     "slice": 1050,
+     "tint": "#2b4a22",
+     "offset": [
+      7,
+      2
+     ]
+    }
+   ]
+  },
+  "tiles/planks.png": {
+   "kind": "tile",
+   "base": {
+    "sheet": "colored",
+    "slice": 917,
+    "tint": "#a07a4c"
+   },
+   "overlay": [
+    {
+     "sheet": "transparent",
+     "slice": 921,
+     "tint": "#7a5733",
+     "offset": [
+      9,
+      4
+     ]
+    }
+   ]
+  },
+  "tiles/crafting_table.png": {
+   "kind": "tile",
+   "base": {
+    "sheet": "colored",
+    "slice": 516,
+    "tint": "#8a6238"
+   },
+   "overlay": [
+    {
+     "sheet": "transparent",
+     "slice": 871,
+     "tint": "#5f4225",
+     "offset": [
+      3,
+      9
+     ]
+    }
+   ]
+  },
+  "tiles/chest.png": {
+   "kind": "tile",
+   "base": {
+    "sheet": "colored",
+    "slice": 361,
+    "tint": "#b07a3a"
+   },
+   "overlay": [
+    {
+     "sheet": "transparent",
+     "slice": 923,
+     "tint": "#7a5224",
+     "offset": [
+      0,
+      4
+     ]
+    }
+   ]
+  },
+  "tiles/furnace.png": {
+   "kind": "tile",
+   "base": {
+    "sheet": "colored",
+    "slice": 165,
+    "tint": "#5a5c60"
+   },
+   "overlay": [
+    {
+     "sheet": "transparent",
+     "slice": 488,
+     "tint": "#3a3c40",
+     "offset": [
+      9,
+      4
+     ]
+    }
+   ]
+  },
+  "tiles/torch.png": {
+   "kind": "tile",
+   "base": {
+    "sheet": "colored",
+    "slice": 1070,
+    "tint": "#d8a24a"
+   },
+   "overlay": [
+    {
+     "sheet": "transparent",
+     "slice": 870,
+     "tint": "#8a6220",
+     "offset": [
+      7,
+      3
+     ]
+    }
+   ]
+  },
+  "tiles/cable_tin_00.png": {
+   "kind": "cable",
+   "mask": 0,
+   "base_sheet": "colored",
+   "tint": "#b9c2cc",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 1004
+   }
+  },
+  "tiles/cable_tin_01.png": {
+   "kind": "cable",
+   "mask": 1,
+   "base_sheet": "colored",
+   "tint": "#b9c2cc",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 1004
+   }
+  },
+  "tiles/cable_tin_02.png": {
+   "kind": "cable",
+   "mask": 2,
+   "base_sheet": "colored",
+   "tint": "#b9c2cc",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 1004
+   }
+  },
+  "tiles/cable_tin_03.png": {
+   "kind": "cable",
+   "mask": 3,
+   "base_sheet": "colored",
+   "tint": "#b9c2cc",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 1004
+   }
+  },
+  "tiles/cable_tin_04.png": {
+   "kind": "cable",
+   "mask": 4,
+   "base_sheet": "colored",
+   "tint": "#b9c2cc",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 1004
+   }
+  },
+  "tiles/cable_tin_05.png": {
+   "kind": "cable",
+   "mask": 5,
+   "base_sheet": "colored",
+   "tint": "#b9c2cc",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 1004
+   }
+  },
+  "tiles/cable_tin_06.png": {
+   "kind": "cable",
+   "mask": 6,
+   "base_sheet": "colored",
+   "tint": "#b9c2cc",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 1004
+   }
+  },
+  "tiles/cable_tin_07.png": {
+   "kind": "cable",
+   "mask": 7,
+   "base_sheet": "colored",
+   "tint": "#b9c2cc",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 1004
+   }
+  },
+  "tiles/cable_tin_08.png": {
+   "kind": "cable",
+   "mask": 8,
+   "base_sheet": "colored",
+   "tint": "#b9c2cc",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 1004
+   }
+  },
+  "tiles/cable_tin_09.png": {
+   "kind": "cable",
+   "mask": 9,
+   "base_sheet": "colored",
+   "tint": "#b9c2cc",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 1004
+   }
+  },
+  "tiles/cable_tin_10.png": {
+   "kind": "cable",
+   "mask": 10,
+   "base_sheet": "colored",
+   "tint": "#b9c2cc",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 1004
+   }
+  },
+  "tiles/cable_tin_11.png": {
+   "kind": "cable",
+   "mask": 11,
+   "base_sheet": "colored",
+   "tint": "#b9c2cc",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 1004
+   }
+  },
+  "tiles/cable_tin_12.png": {
+   "kind": "cable",
+   "mask": 12,
+   "base_sheet": "colored",
+   "tint": "#b9c2cc",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 1004
+   }
+  },
+  "tiles/cable_tin_13.png": {
+   "kind": "cable",
+   "mask": 13,
+   "base_sheet": "colored",
+   "tint": "#b9c2cc",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 1004
+   }
+  },
+  "tiles/cable_tin_14.png": {
+   "kind": "cable",
+   "mask": 14,
+   "base_sheet": "colored",
+   "tint": "#b9c2cc",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 1004
+   }
+  },
+  "tiles/cable_tin_15.png": {
+   "kind": "cable",
+   "mask": 15,
+   "base_sheet": "colored",
+   "tint": "#b9c2cc",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 1004
+   }
+  },
+  "tiles/cable_tin.png": {
+   "kind": "tile_default_cable",
+   "source": "tiles/cable_tin_15.png",
+   "base": {
+    "sheet": "colored",
+    "tint": "#b9c2cc"
+   }
+  },
+  "tiles/cable_copper_00.png": {
+   "kind": "cable",
+   "mask": 0,
+   "base_sheet": "colored",
+   "tint": "#d08a4f",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 707
+   }
+  },
+  "tiles/cable_copper_01.png": {
+   "kind": "cable",
+   "mask": 1,
+   "base_sheet": "colored",
+   "tint": "#d08a4f",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 707
+   }
+  },
+  "tiles/cable_copper_02.png": {
+   "kind": "cable",
+   "mask": 2,
+   "base_sheet": "colored",
+   "tint": "#d08a4f",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 707
+   }
+  },
+  "tiles/cable_copper_03.png": {
+   "kind": "cable",
+   "mask": 3,
+   "base_sheet": "colored",
+   "tint": "#d08a4f",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 707
+   }
+  },
+  "tiles/cable_copper_04.png": {
+   "kind": "cable",
+   "mask": 4,
+   "base_sheet": "colored",
+   "tint": "#d08a4f",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 707
+   }
+  },
+  "tiles/cable_copper_05.png": {
+   "kind": "cable",
+   "mask": 5,
+   "base_sheet": "colored",
+   "tint": "#d08a4f",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 707
+   }
+  },
+  "tiles/cable_copper_06.png": {
+   "kind": "cable",
+   "mask": 6,
+   "base_sheet": "colored",
+   "tint": "#d08a4f",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 707
+   }
+  },
+  "tiles/cable_copper_07.png": {
+   "kind": "cable",
+   "mask": 7,
+   "base_sheet": "colored",
+   "tint": "#d08a4f",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 707
+   }
+  },
+  "tiles/cable_copper_08.png": {
+   "kind": "cable",
+   "mask": 8,
+   "base_sheet": "colored",
+   "tint": "#d08a4f",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 707
+   }
+  },
+  "tiles/cable_copper_09.png": {
+   "kind": "cable",
+   "mask": 9,
+   "base_sheet": "colored",
+   "tint": "#d08a4f",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 707
+   }
+  },
+  "tiles/cable_copper_10.png": {
+   "kind": "cable",
+   "mask": 10,
+   "base_sheet": "colored",
+   "tint": "#d08a4f",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 707
+   }
+  },
+  "tiles/cable_copper_11.png": {
+   "kind": "cable",
+   "mask": 11,
+   "base_sheet": "colored",
+   "tint": "#d08a4f",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 707
+   }
+  },
+  "tiles/cable_copper_12.png": {
+   "kind": "cable",
+   "mask": 12,
+   "base_sheet": "colored",
+   "tint": "#d08a4f",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 707
+   }
+  },
+  "tiles/cable_copper_13.png": {
+   "kind": "cable",
+   "mask": 13,
+   "base_sheet": "colored",
+   "tint": "#d08a4f",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 707
+   }
+  },
+  "tiles/cable_copper_14.png": {
+   "kind": "cable",
+   "mask": 14,
+   "base_sheet": "colored",
+   "tint": "#d08a4f",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 707
+   }
+  },
+  "tiles/cable_copper_15.png": {
+   "kind": "cable",
+   "mask": 15,
+   "base_sheet": "colored",
+   "tint": "#d08a4f",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 707
+   }
+  },
+  "tiles/cable_copper.png": {
+   "kind": "tile_default_cable",
+   "source": "tiles/cable_copper_15.png",
+   "base": {
+    "sheet": "colored",
+    "tint": "#d08a4f"
+   }
+  },
+  "tiles/cable_annealed_copper_00.png": {
+   "kind": "cable",
+   "mask": 0,
+   "base_sheet": "colored",
+   "tint": "#e0a86a",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 923
+   }
+  },
+  "tiles/cable_annealed_copper_01.png": {
+   "kind": "cable",
+   "mask": 1,
+   "base_sheet": "colored",
+   "tint": "#e0a86a",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 923
+   }
+  },
+  "tiles/cable_annealed_copper_02.png": {
+   "kind": "cable",
+   "mask": 2,
+   "base_sheet": "colored",
+   "tint": "#e0a86a",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 923
+   }
+  },
+  "tiles/cable_annealed_copper_03.png": {
+   "kind": "cable",
+   "mask": 3,
+   "base_sheet": "colored",
+   "tint": "#e0a86a",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 923
+   }
+  },
+  "tiles/cable_annealed_copper_04.png": {
+   "kind": "cable",
+   "mask": 4,
+   "base_sheet": "colored",
+   "tint": "#e0a86a",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 923
+   }
+  },
+  "tiles/cable_annealed_copper_05.png": {
+   "kind": "cable",
+   "mask": 5,
+   "base_sheet": "colored",
+   "tint": "#e0a86a",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 923
+   }
+  },
+  "tiles/cable_annealed_copper_06.png": {
+   "kind": "cable",
+   "mask": 6,
+   "base_sheet": "colored",
+   "tint": "#e0a86a",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 923
+   }
+  },
+  "tiles/cable_annealed_copper_07.png": {
+   "kind": "cable",
+   "mask": 7,
+   "base_sheet": "colored",
+   "tint": "#e0a86a",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 923
+   }
+  },
+  "tiles/cable_annealed_copper_08.png": {
+   "kind": "cable",
+   "mask": 8,
+   "base_sheet": "colored",
+   "tint": "#e0a86a",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 923
+   }
+  },
+  "tiles/cable_annealed_copper_09.png": {
+   "kind": "cable",
+   "mask": 9,
+   "base_sheet": "colored",
+   "tint": "#e0a86a",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 923
+   }
+  },
+  "tiles/cable_annealed_copper_10.png": {
+   "kind": "cable",
+   "mask": 10,
+   "base_sheet": "colored",
+   "tint": "#e0a86a",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 923
+   }
+  },
+  "tiles/cable_annealed_copper_11.png": {
+   "kind": "cable",
+   "mask": 11,
+   "base_sheet": "colored",
+   "tint": "#e0a86a",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 923
+   }
+  },
+  "tiles/cable_annealed_copper_12.png": {
+   "kind": "cable",
+   "mask": 12,
+   "base_sheet": "colored",
+   "tint": "#e0a86a",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 923
+   }
+  },
+  "tiles/cable_annealed_copper_13.png": {
+   "kind": "cable",
+   "mask": 13,
+   "base_sheet": "colored",
+   "tint": "#e0a86a",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 923
+   }
+  },
+  "tiles/cable_annealed_copper_14.png": {
+   "kind": "cable",
+   "mask": 14,
+   "base_sheet": "colored",
+   "tint": "#e0a86a",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 923
+   }
+  },
+  "tiles/cable_annealed_copper_15.png": {
+   "kind": "cable",
+   "mask": 15,
+   "base_sheet": "colored",
+   "tint": "#e0a86a",
+   "node_slice": {
+    "sheet": "transparent",
+    "slice": 923
+   }
+  },
+  "tiles/cable_annealed_copper.png": {
+   "kind": "tile_default_cable",
+   "source": "tiles/cable_annealed_copper_15.png",
+   "base": {
+    "sheet": "colored",
+    "tint": "#e0a86a"
+   }
+  },
+  "tiles/ore_copper.png": {
+   "kind": "ore",
+   "base": {
+    "sheet": "colored",
+    "slice": 852,
+    "tint": "#6f7378"
+   },
+   "overlay": [
+    {
+     "sheet": "transparent",
+     "slice": 166,
+     "tint": "#e08a4f",
+     "offset": [
+      11,
+      3
+     ]
+    },
+    {
+     "sheet": "transparent",
+     "slice": 869,
+     "tint": "#e08a4f",
+     "offset": [
+      7,
+      2
+     ]
+    },
+    {
+     "sheet": "transparent",
+     "slice": 156,
+     "tint": "#e08a4f",
+     "offset": [
+      16,
+      13
+     ]
+    },
+    {
+     "sheet": "transparent",
+     "slice": 209,
+     "tint": "#e08a4f",
+     "offset": [
+      17,
+      6
+     ]
+    }
+   ]
+  },
+  "tiles/ore_tin.png": {
+   "kind": "ore",
+   "base": {
+    "sheet": "colored",
+    "slice": 637,
+    "tint": "#6f7378"
+   },
+   "overlay": [
+    {
+     "sheet": "transparent",
+     "slice": 156,
+     "tint": "#cfd6dd",
+     "offset": [
+      2,
+      15
+     ]
+    },
+    {
+     "sheet": "transparent",
+     "slice": 218,
+     "tint": "#cfd6dd",
+     "offset": [
+      12,
+      10
+     ]
+    },
+    {
+     "sheet": "transparent",
+     "slice": 219,
+     "tint": "#cfd6dd",
+     "offset": [
+      4,
+      9
+     ]
+    },
+    {
+     "sheet": "transparent",
+     "slice": 672,
+     "tint": "#cfd6dd",
+     "offset": [
+      4,
+      9
+     ]
+    }
+   ]
+  },
+  "tiles/ore_iron.png": {
+   "kind": "ore",
+   "base": {
+    "sheet": "colored",
+    "slice": 325,
+    "tint": "#6f7378"
+   },
+   "overlay": [
+    {
+     "sheet": "transparent",
+     "slice": 166,
+     "tint": "#b9a89a",
+     "offset": [
+      3,
+      4
+     ]
+    },
+    {
+     "sheet": "transparent",
+     "slice": 156,
+     "tint": "#b9a89a",
+     "offset": [
+      17,
+      6
+     ]
+    },
+    {
+     "sheet": "transparent",
+     "slice": 672,
+     "tint": "#b9a89a",
+     "offset": [
+      13,
+      17
+     ]
+    },
+    {
+     "sheet": "transparent",
+     "slice": 1007,
+     "tint": "#b9a89a",
+     "offset": [
+      6,
+      16
+     ]
+    }
+   ]
+  },
+  "tiles/ore_coal.png": {
+   "kind": "ore",
+   "base": {
+    "sheet": "colored",
+    "slice": 962,
+    "tint": "#6f7378"
+   },
+   "overlay": [
+    {
+     "sheet": "transparent",
+     "slice": 209,
+     "tint": "#2b2b2f",
+     "offset": [
+      12,
+      8
+     ]
+    },
+    {
+     "sheet": "transparent",
+     "slice": 166,
+     "tint": "#2b2b2f",
+     "offset": [
+      2,
+      13
+     ]
+    },
+    {
+     "sheet": "transparent",
+     "slice": 219,
+     "tint": "#2b2b2f",
+     "offset": [
+      4,
+      16
+     ]
+    },
+    {
+     "sheet": "transparent",
+     "slice": 156,
+     "tint": "#2b2b2f",
+     "offset": [
+      7,
+      11
+     ]
+    }
+   ]
+  },
+  "tiles/ore_bauxite.png": {
+   "kind": "ore",
+   "base": {
+    "sheet": "colored",
+    "slice": 853,
+    "tint": "#6f7378"
+   },
+   "overlay": [
+    {
+     "sheet": "transparent",
+     "slice": 1007,
+     "tint": "#c9a06a",
+     "offset": [
+      17,
+      8
+     ]
+    },
+    {
+     "sheet": "transparent",
+     "slice": 1007,
+     "tint": "#c9a06a",
+     "offset": [
+      8,
+      16
+     ]
+    },
+    {
+     "sheet": "transparent",
+     "slice": 156,
+     "tint": "#c9a06a",
+     "offset": [
+      8,
+      12
+     ]
+    },
+    {
+     "sheet": "transparent",
+     "slice": 1007,
+     "tint": "#c9a06a",
+     "offset": [
+      14,
+      17
+     ]
+    }
+   ]
+  },
+  "tiles/ore_redstone.png": {
+   "kind": "ore",
+   "base": {
+    "sheet": "colored",
+    "slice": 381,
+    "tint": "#6f7378"
+   },
+   "overlay": [
+    {
+     "sheet": "transparent",
+     "slice": 156,
+     "tint": "#d0342c",
+     "offset": [
+      2,
+      4
+     ]
+    },
+    {
+     "sheet": "transparent",
+     "slice": 218,
+     "tint": "#d0342c",
+     "offset": [
+      12,
+      12
+     ]
+    },
+    {
+     "sheet": "transparent",
+     "slice": 1007,
+     "tint": "#d0342c",
+     "offset": [
+      15,
+      8
+     ]
+    },
+    {
+     "sheet": "transparent",
+     "slice": 1007,
+     "tint": "#d0342c",
+     "offset": [
+      6,
+      14
+     ]
+    }
+   ]
+  },
+  "items/copper_ore.png": {
+   "kind": "item",
+   "shape": "ore",
+   "sheet": "transparent",
+   "slice": 255,
+   "tint": "#e08a4f"
+  },
+  "items/tin_ore.png": {
+   "kind": "item",
+   "shape": "ore",
+   "sheet": "transparent",
+   "slice": 255,
+   "tint": "#cfd6dc"
+  },
+  "items/iron_ore.png": {
+   "kind": "item",
+   "shape": "ore",
+   "sheet": "transparent",
+   "slice": 255,
+   "tint": "#d8d8dc"
+  },
+  "items/coal_ore.png": {
+   "kind": "item",
+   "shape": "ore",
+   "sheet": "transparent",
+   "slice": 255,
+   "tint": "#4a4a52"
+  },
+  "items/bauxite_ore.png": {
+   "kind": "item",
+   "shape": "ore",
+   "sheet": "transparent",
+   "slice": 255,
+   "tint": "#d9a066"
+  },
+  "items/redstone_ore.png": {
+   "kind": "item",
+   "shape": "ore",
+   "sheet": "transparent",
+   "slice": 255,
+   "tint": "#e5453f"
+  },
+  "items/copper_crushed.png": {
+   "kind": "item",
+   "shape": "crushed",
+   "sheet": "transparent",
+   "slices": [
+    156,
+    218,
+    1007,
+    156
+   ],
+   "tint": "#e08a4f"
+  },
+  "items/copper_dust.png": {
+   "kind": "item",
+   "shape": "dust",
+   "sheet": "transparent",
+   "slices": [
+    218,
+    1007,
+    156,
+    218
+   ],
+   "tint": "#e08a4f"
+  },
+  "items/copper_ingot.png": {
+   "kind": "item",
+   "shape": "ingot",
+   "sheet": "transparent",
+   "slice": 59,
+   "tint": "#e08a4f"
+  },
+  "items/copper_plate.png": {
+   "kind": "item",
+   "shape": "plate",
+   "sheet": "transparent",
+   "slice": 205,
+   "tint": "#e08a4f"
+  },
+  "items/copper_wire.png": {
+   "kind": "item",
+   "shape": "wire",
+   "sheet": "transparent",
+   "slice": 876,
+   "tint": "#e08a4f"
+  },
+  "items/copper_block.png": {
+   "kind": "item",
+   "shape": "block",
+   "sheet": "transparent",
+   "slice": 253,
+   "tint": "#e08a4f"
+  },
+  "items/tin_crushed.png": {
+   "kind": "item",
+   "shape": "crushed",
+   "sheet": "transparent",
+   "slices": [
+    156,
+    218,
+    1007,
+    156
+   ],
+   "tint": "#cfd6dc"
+  },
+  "items/tin_dust.png": {
+   "kind": "item",
+   "shape": "dust",
+   "sheet": "transparent",
+   "slices": [
+    218,
+    1007,
+    156,
+    218
+   ],
+   "tint": "#cfd6dc"
+  },
+  "items/tin_ingot.png": {
+   "kind": "item",
+   "shape": "ingot",
+   "sheet": "transparent",
+   "slice": 59,
+   "tint": "#cfd6dc"
+  },
+  "items/tin_plate.png": {
+   "kind": "item",
+   "shape": "plate",
+   "sheet": "transparent",
+   "slice": 205,
+   "tint": "#cfd6dc"
+  },
+  "items/tin_wire.png": {
+   "kind": "item",
+   "shape": "wire",
+   "sheet": "transparent",
+   "slice": 876,
+   "tint": "#cfd6dc"
+  },
+  "items/tin_block.png": {
+   "kind": "item",
+   "shape": "block",
+   "sheet": "transparent",
+   "slice": 253,
+   "tint": "#cfd6dc"
+  },
+  "items/iron_crushed.png": {
+   "kind": "item",
+   "shape": "crushed",
+   "sheet": "transparent",
+   "slices": [
+    156,
+    218,
+    1007,
+    156
+   ],
+   "tint": "#d8d8dc"
+  },
+  "items/iron_dust.png": {
+   "kind": "item",
+   "shape": "dust",
+   "sheet": "transparent",
+   "slices": [
+    218,
+    1007,
+    156,
+    218
+   ],
+   "tint": "#d8d8dc"
+  },
+  "items/iron_ingot.png": {
+   "kind": "item",
+   "shape": "ingot",
+   "sheet": "transparent",
+   "slice": 59,
+   "tint": "#d8d8dc"
+  },
+  "items/iron_plate.png": {
+   "kind": "item",
+   "shape": "plate",
+   "sheet": "transparent",
+   "slice": 205,
+   "tint": "#d8d8dc"
+  },
+  "items/iron_wire.png": {
+   "kind": "item",
+   "shape": "wire",
+   "sheet": "transparent",
+   "slice": 876,
+   "tint": "#d8d8dc"
+  },
+  "items/iron_rod.png": {
+   "kind": "item",
+   "shape": "rod",
+   "sheet": "transparent",
+   "slice": 241,
+   "tint": "#d8d8dc"
+  },
+  "items/iron_gear.png": {
+   "kind": "item",
+   "shape": "gear",
+   "sheet": "transparent",
+   "slice": 347,
+   "tint": "#d8d8dc"
+  },
+  "items/iron_block.png": {
+   "kind": "item",
+   "shape": "block",
+   "sheet": "transparent",
+   "slice": 253,
+   "tint": "#d8d8dc"
+  },
+  "items/bronze_dust.png": {
+   "kind": "item",
+   "shape": "dust",
+   "sheet": "transparent",
+   "slices": [
+    218,
+    1007,
+    156,
+    218
+   ],
+   "tint": "#e2a35a"
+  },
+  "items/bronze_ingot.png": {
+   "kind": "item",
+   "shape": "ingot",
+   "sheet": "transparent",
+   "slice": 59,
+   "tint": "#e2a35a"
+  },
+  "items/bronze_plate.png": {
+   "kind": "item",
+   "shape": "plate",
+   "sheet": "transparent",
+   "slice": 205,
+   "tint": "#e2a35a"
+  },
+  "items/bronze_gear.png": {
+   "kind": "item",
+   "shape": "gear",
+   "sheet": "transparent",
+   "slice": 347,
+   "tint": "#e2a35a"
+  },
+  "items/bronze_block.png": {
+   "kind": "item",
+   "shape": "block",
+   "sheet": "transparent",
+   "slice": 253,
+   "tint": "#e2a35a"
+  },
+  "items/steel_dust.png": {
+   "kind": "item",
+   "shape": "dust",
+   "sheet": "transparent",
+   "slices": [
+    218,
+    1007,
+    156,
+    218
+   ],
+   "tint": "#bfc7d1"
+  },
+  "items/steel_ingot.png": {
+   "kind": "item",
+   "shape": "ingot",
+   "sheet": "transparent",
+   "slice": 59,
+   "tint": "#bfc7d1"
+  },
+  "items/steel_plate.png": {
+   "kind": "item",
+   "shape": "plate",
+   "sheet": "transparent",
+   "slice": 205,
+   "tint": "#bfc7d1"
+  },
+  "items/steel_wire.png": {
+   "kind": "item",
+   "shape": "wire",
+   "sheet": "transparent",
+   "slice": 876,
+   "tint": "#bfc7d1"
+  },
+  "items/steel_rod.png": {
+   "kind": "item",
+   "shape": "rod",
+   "sheet": "transparent",
+   "slice": 241,
+   "tint": "#bfc7d1"
+  },
+  "items/steel_gear.png": {
+   "kind": "item",
+   "shape": "gear",
+   "sheet": "transparent",
+   "slice": 347,
+   "tint": "#bfc7d1"
+  },
+  "items/steel_block.png": {
+   "kind": "item",
+   "shape": "block",
+   "sheet": "transparent",
+   "slice": 253,
+   "tint": "#bfc7d1"
+  },
+  "items/aluminium_dust.png": {
+   "kind": "item",
+   "shape": "dust",
+   "sheet": "transparent",
+   "slices": [
+    218,
+    1007,
+    156,
+    218
+   ],
+   "tint": "#e8eef5"
+  },
+  "items/aluminium_ingot.png": {
+   "kind": "item",
+   "shape": "ingot",
+   "sheet": "transparent",
+   "slice": 59,
+   "tint": "#e8eef5"
+  },
+  "items/aluminium_plate.png": {
+   "kind": "item",
+   "shape": "plate",
+   "sheet": "transparent",
+   "slice": 205,
+   "tint": "#e8eef5"
+  },
+  "items/aluminium_wire.png": {
+   "kind": "item",
+   "shape": "wire",
+   "sheet": "transparent",
+   "slice": 876,
+   "tint": "#e8eef5"
+  },
+  "items/aluminium_block.png": {
+   "kind": "item",
+   "shape": "block",
+   "sheet": "transparent",
+   "slice": 253,
+   "tint": "#e8eef5"
+  },
+  "items/annealed_copper_ingot.png": {
+   "kind": "item",
+   "shape": "ingot",
+   "sheet": "transparent",
+   "slice": 59,
+   "tint": "#e6b07a"
+  },
+  "items/annealed_copper_wire.png": {
+   "kind": "item",
+   "shape": "wire",
+   "sheet": "transparent",
+   "slice": 876,
+   "tint": "#e6b07a"
+  },
+  "items/bauxite_crushed.png": {
+   "kind": "item",
+   "shape": "crushed",
+   "sheet": "transparent",
+   "slices": [
+    156,
+    218,
+    1007,
+    156
+   ],
+   "tint": "#d9a066"
+  },
+  "items/bauxite_dust.png": {
+   "kind": "item",
+   "shape": "dust",
+   "sheet": "transparent",
+   "slices": [
+    218,
+    1007,
+    156,
+    218
+   ],
+   "tint": "#d9a066"
+  },
+  "items/coal_dust.png": {
+   "kind": "item",
+   "shape": "dust",
+   "sheet": "transparent",
+   "slices": [
+    218,
+    1007,
+    156,
+    218
+   ],
+   "tint": "#4a4a52"
+  },
+  "items/coal.png": {
+   "kind": "item",
+   "shape": "coal",
+   "sheet": "transparent",
+   "slices": [
+    156,
+    218,
+    1007,
+    156
+   ],
+   "tint": "#2f2f34"
+  },
+  "items/redstone_dust.png": {
+   "kind": "item",
+   "shape": "dust",
+   "sheet": "transparent",
+   "slices": [
+    218,
+    1007,
+    156,
+    218
+   ],
+   "tint": "#e5453f"
+  },
+  "items/log.png": {
+   "kind": "item",
+   "shape": "log",
+   "sheet": "transparent",
+   "slice": 544,
+   "tint": "#6b4a2f"
+  },
+  "items/planks.png": {
+   "kind": "item",
+   "shape": "planks",
+   "sheet": "transparent",
+   "slice": 558,
+   "tint": "#a07a4c"
+  },
+  "items/stick.png": {
+   "kind": "item",
+   "shape": "stick",
+   "sheet": "transparent",
+   "slice": 973,
+   "tint": "#8a6a44"
+  },
+  "items/cobblestone.png": {
+   "kind": "item",
+   "shape": "block",
+   "sheet": "transparent",
+   "slice": 253,
+   "tint": "#9a9a9f"
+  },
+  "items/sticky_resin.png": {
+   "kind": "item",
+   "shape": "resin",
+   "sheet": "transparent",
+   "slices": [
+    218,
+    1007,
+    156,
+    218
+   ],
+   "tint": "#c98a3a"
+  },
+  "items/rubber_sheet.png": {
+   "kind": "item",
+   "shape": "sheet",
+   "sheet": "transparent",
+   "slice": 750,
+   "tint": "#4a4a50"
+  },
+  "items/casing_lv.png": {
+   "kind": "item",
+   "shape": "casing",
+   "sheet": "transparent",
+   "slice": 239,
+   "tint": "#b9c2cc"
+  },
+  "items/casing_mv.png": {
+   "kind": "item",
+   "shape": "casing",
+   "sheet": "transparent",
+   "slice": 239,
+   "tint": "#b9c2cc"
+  },
+  "items/hull_lv.png": {
+   "kind": "item",
+   "shape": "hull",
+   "sheet": "transparent",
+   "slice": 344,
+   "tint": "#b9c2cc"
+  },
+  "items/hull_mv.png": {
+   "kind": "item",
+   "shape": "hull",
+   "sheet": "transparent",
+   "slice": 344,
+   "tint": "#b9c2cc"
+  },
+  "items/circuit_lv.png": {
+   "kind": "item",
+   "shape": "circuit",
+   "sheet": "transparent",
+   "slice": 882,
+   "tint": "#4fae6a"
+  },
+  "items/circuit_mv.png": {
+   "kind": "item",
+   "shape": "circuit",
+   "sheet": "transparent",
+   "slice": 882,
+   "tint": "#4fae6a"
+  },
+  "items/motor_lv.png": {
+   "kind": "item",
+   "shape": "motor",
+   "sheet": "transparent",
+   "slice": 874,
+   "tint": "#9aa3ad"
+  },
+  "items/pump_lv.png": {
+   "kind": "item",
+   "shape": "pump",
+   "sheet": "transparent",
+   "slice": 969,
+   "tint": "#7f8fa0"
+  },
+  "items/conveyor_lv.png": {
+   "kind": "item",
+   "shape": "conveyor",
+   "sheet": "transparent",
+   "slice": 921,
+   "tint": "#8a8f96"
+  },
+  "items/battery_lv.png": {
+   "kind": "item",
+   "shape": "battery",
+   "sheet": "transparent",
+   "slice": 262,
+   "tint": "#7f9ec9"
+  },
+  "items/pickaxe_stone.png": {
+   "kind": "item",
+   "shape": "pickaxe",
+   "sheet": "transparent",
+   "slice": 414,
+   "tint": "#a8b0ba"
+  },
+  "items/pickaxe_iron.png": {
+   "kind": "item",
+   "shape": "pickaxe",
+   "sheet": "transparent",
+   "slice": 414,
+   "tint": "#a8b0ba"
+  },
+  "items/hammer.png": {
+   "kind": "item",
+   "shape": "hammer",
+   "sheet": "transparent",
+   "slice": 511,
+   "tint": "#9aa3ad"
+  },
+  "items/wrench.png": {
+   "kind": "item",
+   "shape": "wrench",
+   "sheet": "transparent",
+   "slice": 141,
+   "tint": "#c0c8d2"
+  },
+  "items/wire_cutters.png": {
+   "kind": "item",
+   "shape": "cutters",
+   "sheet": "transparent",
+   "slice": 919,
+   "tint": "#c9a35a"
+  },
+  "items/crafting_table.png": {
+   "kind": "item",
+   "shape": "crafting_table",
+   "sheet": "transparent",
+   "slice": 204,
+   "tint": "#8a6238"
+  },
+  "items/chest.png": {
+   "kind": "item",
+   "shape": "chest",
+   "sheet": "transparent",
+   "slice": 699,
+   "tint": "#b07a3a"
+  },
+  "items/furnace.png": {
+   "kind": "item",
+   "shape": "furnace",
+   "sheet": "transparent",
+   "slice": 489,
+   "tint": "#6a6c70"
+  },
+  "items/torch.png": {
+   "kind": "item",
+   "shape": "torch",
+   "sheet": "transparent",
+   "slice": 622,
+   "tint": "#e0a24a"
+  },
+  "items/cable_tin.png": {
+   "kind": "item",
+   "shape": "cable",
+   "sheet": "transparent",
+   "slice": 55,
+   "tint": "#cfd6dc"
+  },
+  "items/cable_copper.png": {
+   "kind": "item",
+   "shape": "cable",
+   "sheet": "transparent",
+   "slice": 55,
+   "tint": "#e08a4f"
+  },
+  "items/cable_annealed_copper.png": {
+   "kind": "item",
+   "shape": "cable",
+   "sheet": "transparent",
+   "slice": 55,
+   "tint": "#e6b07a"
+  },
+  "machines/macerator_lv_0.png": {
+   "kind": "machine",
+   "frame": 0,
+   "base": {
+    "sheet": "colored",
+    "slice": 815,
+    "tint": "#c9a14a"
+   },
+   "body": {
+    "sheet": "transparent",
+    "slice": 673
+   },
+   "overlay": {
+    "sheet": "transparent",
+    "slice": 967
+   }
+  },
+  "machines/macerator_lv_1.png": {
+   "kind": "machine",
+   "frame": 1,
+   "base": {
+    "sheet": "colored",
+    "slice": 815,
+    "tint": "#c9a14a"
+   },
+   "body": {
+    "sheet": "transparent",
+    "slice": 673
+   },
+   "overlay": {
+    "sheet": "transparent",
+    "slice": 967
+   }
+  },
+  "items/macerator_lv.png": {
+   "kind": "machine_icon",
+   "machine": "macerator_lv",
+   "source": "machines/macerator_lv_0.png"
+  },
+  "machines/electric_furnace_lv_0.png": {
+   "kind": "machine",
+   "frame": 0,
+   "base": {
+    "sheet": "colored",
+    "slice": 667,
+    "tint": "#c9a14a"
+   },
+   "body": {
+    "sheet": "transparent",
+    "slice": 673
+   },
+   "overlay": {
+    "sheet": "transparent",
+    "slice": 1020
+   }
+  },
+  "machines/electric_furnace_lv_1.png": {
+   "kind": "machine",
+   "frame": 1,
+   "base": {
+    "sheet": "colored",
+    "slice": 667,
+    "tint": "#c9a14a"
+   },
+   "body": {
+    "sheet": "transparent",
+    "slice": 673
+   },
+   "overlay": {
+    "sheet": "transparent",
+    "slice": 1020
+   }
+  },
+  "items/electric_furnace_lv.png": {
+   "kind": "machine_icon",
+   "machine": "electric_furnace_lv",
+   "source": "machines/electric_furnace_lv_0.png"
+  },
+  "machines/compressor_lv_0.png": {
+   "kind": "machine",
+   "frame": 0,
+   "base": {
+    "sheet": "colored",
+    "slice": 61,
+    "tint": "#c9a14a"
+   },
+   "body": {
+    "sheet": "transparent",
+    "slice": 673
+   },
+   "overlay": {
+    "sheet": "transparent",
+    "slice": 263
+   }
+  },
+  "machines/compressor_lv_1.png": {
+   "kind": "machine",
+   "frame": 1,
+   "base": {
+    "sheet": "colored",
+    "slice": 61,
+    "tint": "#c9a14a"
+   },
+   "body": {
+    "sheet": "transparent",
+    "slice": 673
+   },
+   "overlay": {
+    "sheet": "transparent",
+    "slice": 263
+   }
+  },
+  "items/compressor_lv.png": {
+   "kind": "machine_icon",
+   "machine": "compressor_lv",
+   "source": "machines/compressor_lv_0.png"
+  },
+  "machines/alloy_smelter_lv_0.png": {
+   "kind": "machine",
+   "frame": 0,
+   "base": {
+    "sheet": "colored",
+    "slice": 4,
+    "tint": "#c9a14a"
+   },
+   "body": {
+    "sheet": "transparent",
+    "slice": 673
+   },
+   "overlay": {
+    "sheet": "transparent",
+    "slice": 1056
+   }
+  },
+  "machines/alloy_smelter_lv_1.png": {
+   "kind": "machine",
+   "frame": 1,
+   "base": {
+    "sheet": "colored",
+    "slice": 4,
+    "tint": "#c9a14a"
+   },
+   "body": {
+    "sheet": "transparent",
+    "slice": 673
+   },
+   "overlay": {
+    "sheet": "transparent",
+    "slice": 1056
+   }
+  },
+  "items/alloy_smelter_lv.png": {
+   "kind": "machine_icon",
+   "machine": "alloy_smelter_lv",
+   "source": "machines/alloy_smelter_lv_0.png"
+  },
+  "machines/wiremill_lv_0.png": {
+   "kind": "machine",
+   "frame": 0,
+   "base": {
+    "sheet": "colored",
+    "slice": 356,
+    "tint": "#c9a14a"
+   },
+   "body": {
+    "sheet": "transparent",
+    "slice": 673
+   },
+   "overlay": {
+    "sheet": "transparent",
+    "slice": 1002
+   }
+  },
+  "machines/wiremill_lv_1.png": {
+   "kind": "machine",
+   "frame": 1,
+   "base": {
+    "sheet": "colored",
+    "slice": 356,
+    "tint": "#c9a14a"
+   },
+   "body": {
+    "sheet": "transparent",
+    "slice": 673
+   },
+   "overlay": {
+    "sheet": "transparent",
+    "slice": 1002
+   }
+  },
+  "items/wiremill_lv.png": {
+   "kind": "machine_icon",
+   "machine": "wiremill_lv",
+   "source": "machines/wiremill_lv_0.png"
+  },
+  "machines/assembler_lv_0.png": {
+   "kind": "machine",
+   "frame": 0,
+   "base": {
+    "sheet": "colored",
+    "slice": 76,
+    "tint": "#c9a14a"
+   },
+   "body": {
+    "sheet": "transparent",
+    "slice": 673
+   },
+   "overlay": {
+    "sheet": "transparent",
+    "slice": 671
+   }
+  },
+  "machines/assembler_lv_1.png": {
+   "kind": "machine",
+   "frame": 1,
+   "base": {
+    "sheet": "colored",
+    "slice": 76,
+    "tint": "#c9a14a"
+   },
+   "body": {
+    "sheet": "transparent",
+    "slice": 673
+   },
+   "overlay": {
+    "sheet": "transparent",
+    "slice": 671
+   }
+  },
+  "items/assembler_lv.png": {
+   "kind": "machine_icon",
+   "machine": "assembler_lv",
+   "source": "machines/assembler_lv_0.png"
+  },
+  "machines/electrolyzer_mv_0.png": {
+   "kind": "machine",
+   "frame": 0,
+   "base": {
+    "sheet": "colored",
+    "slice": 347,
+    "tint": "#7fb2e5"
+   },
+   "body": {
+    "sheet": "transparent",
+    "slice": 673
+   },
+   "overlay": {
+    "sheet": "transparent",
+    "slice": 967
+   }
+  },
+  "machines/electrolyzer_mv_1.png": {
+   "kind": "machine",
+   "frame": 1,
+   "base": {
+    "sheet": "colored",
+    "slice": 347,
+    "tint": "#7fb2e5"
+   },
+   "body": {
+    "sheet": "transparent",
+    "slice": 673
+   },
+   "overlay": {
+    "sheet": "transparent",
+    "slice": 967
+   }
+  },
+  "items/electrolyzer_mv.png": {
+   "kind": "machine_icon",
+   "machine": "electrolyzer_mv",
+   "source": "machines/electrolyzer_mv_0.png"
+  },
+  "machines/steam_boiler_lv_0.png": {
+   "kind": "machine",
+   "frame": 0,
+   "base": {
+    "sheet": "colored",
+    "slice": 1071,
+    "tint": "#c9a14a"
+   },
+   "body": {
+    "sheet": "transparent",
+    "slice": 673
+   },
+   "overlay": {
+    "sheet": "transparent",
+    "slice": 925
+   }
+  },
+  "machines/steam_boiler_lv_1.png": {
+   "kind": "machine",
+   "frame": 1,
+   "base": {
+    "sheet": "colored",
+    "slice": 1071,
+    "tint": "#c9a14a"
+   },
+   "body": {
+    "sheet": "transparent",
+    "slice": 673
+   },
+   "overlay": {
+    "sheet": "transparent",
+    "slice": 925
+   }
+  },
+  "items/steam_boiler_lv.png": {
+   "kind": "machine_icon",
+   "machine": "steam_boiler_lv",
+   "source": "machines/steam_boiler_lv_0.png"
+  },
+  "machines/steam_turbine_lv_0.png": {
+   "kind": "machine",
+   "frame": 0,
+   "base": {
+    "sheet": "colored",
+    "slice": 44,
+    "tint": "#c9a14a"
+   },
+   "body": {
+    "sheet": "transparent",
+    "slice": 673
+   },
+   "overlay": {
+    "sheet": "transparent",
+    "slice": 263
+   }
+  },
+  "machines/steam_turbine_lv_1.png": {
+   "kind": "machine",
+   "frame": 1,
+   "base": {
+    "sheet": "colored",
+    "slice": 44,
+    "tint": "#c9a14a"
+   },
+   "body": {
+    "sheet": "transparent",
+    "slice": 673
+   },
+   "overlay": {
+    "sheet": "transparent",
+    "slice": 263
+   }
+  },
+  "items/steam_turbine_lv.png": {
+   "kind": "machine_icon",
+   "machine": "steam_turbine_lv",
+   "source": "machines/steam_turbine_lv_0.png"
+  },
+  "machines/steam_turbine_mv_0.png": {
+   "kind": "machine",
+   "frame": 0,
+   "base": {
+    "sheet": "colored",
+    "slice": 851,
+    "tint": "#7fb2e5"
+   },
+   "body": {
+    "sheet": "transparent",
+    "slice": 673
+   },
+   "overlay": {
+    "sheet": "transparent",
+    "slice": 263
+   }
+  },
+  "machines/steam_turbine_mv_1.png": {
+   "kind": "machine",
+   "frame": 1,
+   "base": {
+    "sheet": "colored",
+    "slice": 851,
+    "tint": "#7fb2e5"
+   },
+   "body": {
+    "sheet": "transparent",
+    "slice": 673
+   },
+   "overlay": {
+    "sheet": "transparent",
+    "slice": 263
+   }
+  },
+  "items/steam_turbine_mv.png": {
+   "kind": "machine_icon",
+   "machine": "steam_turbine_mv",
+   "source": "machines/steam_turbine_mv_0.png"
+  },
+  "machines/primitive_blast_furnace_0.png": {
+   "kind": "machine",
+   "frame": 0,
+   "base": {
+    "sheet": "colored",
+    "slice": 14,
+    "tint": "#a06a4a"
+   },
+   "body": {
+    "sheet": "transparent",
+    "slice": 673
+   },
+   "overlay": {
+    "sheet": "transparent",
+    "slice": 649
+   }
+  },
+  "machines/primitive_blast_furnace_1.png": {
+   "kind": "machine",
+   "frame": 1,
+   "base": {
+    "sheet": "colored",
+    "slice": 14,
+    "tint": "#a06a4a"
+   },
+   "body": {
+    "sheet": "transparent",
+    "slice": 673
+   },
+   "overlay": {
+    "sheet": "transparent",
+    "slice": 649
+   }
+  },
+  "items/primitive_blast_furnace.png": {
+   "kind": "machine_icon",
+   "machine": "primitive_blast_furnace",
+   "source": "machines/primitive_blast_furnace_0.png"
+  },
+  "machines/battery_buffer_lv_0.png": {
+   "kind": "machine",
+   "frame": 0,
+   "base": {
+    "sheet": "colored",
+    "slice": 390,
+    "tint": "#c9a14a"
+   },
+   "body": {
+    "sheet": "transparent",
+    "slice": 673
+   },
+   "overlay": {
+    "sheet": "transparent",
+    "slice": 481
+   }
+  },
+  "machines/battery_buffer_lv_1.png": {
+   "kind": "machine",
+   "frame": 1,
+   "base": {
+    "sheet": "colored",
+    "slice": 390,
+    "tint": "#c9a14a"
+   },
+   "body": {
+    "sheet": "transparent",
+    "slice": 673
+   },
+   "overlay": {
+    "sheet": "transparent",
+    "slice": 481
+   }
+  },
+  "items/battery_buffer_lv.png": {
+   "kind": "machine_icon",
+   "machine": "battery_buffer_lv",
+   "source": "machines/battery_buffer_lv_0.png"
+  },
+  "items/annealed_copper_plate.png": {
+   "kind": "item",
+   "shape": "plate",
+   "sheet": "transparent",
+   "slice": 205,
+   "tint": "#e6b07a"
+  },
+  "machines/electrolyzer_lv_0.png": {
+   "kind": "machine",
+   "frame": 0,
+   "base": {
+    "sheet": "colored",
+    "slice": 240,
+    "tint": "#7fb2e5"
+   },
+   "body": {
+    "sheet": "transparent",
+    "slice": 673
+   },
+   "overlay": {
+    "sheet": "transparent",
+    "slice": 967
+   }
+  },
+  "machines/electrolyzer_lv_1.png": {
+   "kind": "machine",
+   "frame": 1,
+   "base": {
+    "sheet": "colored",
+    "slice": 240,
+    "tint": "#7fb2e5"
+   },
+   "body": {
+    "sheet": "transparent",
+    "slice": 673
+   },
+   "overlay": {
+    "sheet": "transparent",
+    "slice": 967
+   }
+  },
+  "items/electrolyzer_lv.png": {
+   "kind": "machine_icon",
+   "machine": "electrolyzer_lv",
+   "source": "machines/electrolyzer_lv_0.png"
+  },
+  "ui/panel.png": {
+   "kind": "ui",
+   "base": {
+    "sheet": "colored",
+    "slice": 659,
+    "tint": "#3b414c"
+   },
+   "overlay": [
+    {
+     "sheet": "colored",
+     "slice": 523,
+     "tint": "#14161b",
+     "offset": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  "ui/slot.png": {
+   "kind": "ui",
+   "base": {
+    "sheet": "colored",
+    "slice": 127,
+    "tint": "#1f232b"
+   },
+   "overlay": [
+    {
+     "sheet": "colored",
+     "slice": 468,
+     "tint": "#15181e",
+     "offset": [
+      4,
+      4
+     ]
+    }
+   ]
+  },
+  "player/pig.png": {
+   "kind": "player",
+   "source": "user drawing (pig.png)"
+  }
+ }
+}
