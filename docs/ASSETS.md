@@ -1,77 +1,120 @@
-# 素材管线（16px → 32px）
+# 素材管线：全 Kenney 1-Bit 切片 → 32px（v0.2）
 
-本作所有可见像素都是 **32×32**。没有任何运行期缩放——16px 源素材在构建阶段就放大好了。
+本作所有可见像素都是 **32×32**，并且**全部由 Kenney 1-Bit Pack 的切片拼出来**：
+没有 `ImageDraw`、没有程序化描边、没有运行期缩放。16px 源切片在构建阶段染色、叠加、最近邻放大 2×。
 
-## 1. 来源
+## 1. 来源与许可
 
-| 素材 | 来源 | 许可 | 处理 |
+| 文件 | 用途 | 许可 |
+| --- | --- | --- |
+| `kenney_1-bit-pack/Tilesheet/colored-transparent.png` | 剪影（透明底）：物品图标、地形覆盖层、电缆接头、机器面板、UI 内层 | CC0-1.0 |
+| `kenney_1-bit-pack/Tilesheet/colored.png` | 实心块：地形底图、面板/槽位底图（其暗色背景会被整体替换成目标色） | CC0-1.0 |
+| `assets/player/pig.png` | 主角（用户手绘原图，未改色/未重绘） | 用户所有 |
+
+两张图都是 **832×373**：49 列 × 22 行，单格 16px，格间 1px 间隔，步进 17px（共 1078 格）。
+`colored.png` 的背景色是 `#472d3c`；底图构建时背景像素 → 目标主色，其余像素 → 目标主色的暗色版本。
+
+## 2. 切片分类（数据驱动）
+
+`tools/build_assets.py` 启动时扫描全部切片，为每格计算：
+
+- `coverage`：不透明像素占比；
+- `solidity`：coverage ÷ 包围盒面积（判断是实心块还是镂空图形）；
+- `aspect`：包围盒宽高比；
+- 主色。
+
+物品形状按表选片（同一 **形状** 的所有材料共用一张剪影，只换颜色）：
+
+| 形状 | coverage | solidity | 宽高比 |
 | --- | --- | --- | --- |
-| 地形装饰 | Kenney 1-Bit Pack 的 `Tilesheet/colored-transparent.png` | CC0-1.0 | 16px 剪影 → 最近邻 2× → 32px 覆盖层 |
-| 地形底图、物品图标、机器、电缆、粒子 | 本仓库 `tools/build_assets.py` 程序化绘制 | 本项目 | 直接 32×32 |
-| 主角小猪 | 用户手绘 `C:\Users\Oalwl\Downloads\猪.png` | 用户所有 | 原样复制为 `assets/player/pig.png`（未改色、未重绘） |
-| 中文字体 | 系统 `C:\Windows\Fonts\msyh.ttc` | 随系统 | 运行时加载，**不随仓库分发** |
+| ingot / plate | 0.45–0.75 / 0.40–0.72 | ≥0.82 / ≥0.72 | 0.7–1.8 / 0.9–1.6 |
+| block | 0.90–1.01 | ≥0.85 | 0.8–1.3 |
+| gear | 0.35–0.72 | ≥0.45 | 0.7–1.4 |
+| dust / crushed | 0.03–0.18 / 0.08–0.30 | ≥0.55 | 0.5–2.0 |
+| ore / circuit / rod / wire / cable | 见 `SHAPE_RULES` | | |
+| machine 物品图标 | 直接复用 `machines/<id>_0.png` | | |
 
-Kenney 原始包保存在仓库根目录 `kenney_1-bit-pack/`（未改动，见第 1 轮提交）。
+粉末类（dust / crushed / resin / coal）不是一张图，而是 **4 个小切片拼成一小堆**。
+每个切片都会先裁掉透明边、居中、再放到 32×32 画布上，保证图标不偏。
 
-## 2. 为什么是 1-bit 剪影 + 程序化
+## 3. 颜色来源：`data/palette.json`
 
-Kenney 的 1-Bit Pack 每个格子其实是**单色剪影**（透明底 + 一种颜色的实心形状），不是多色贴图。
-直接拿来当方块会显得很空，所以本项目：
+- `terrain`：20 种地形的 `base` 主色 + `accent` 覆盖色（矿石用 `accent` 表示金属色）；
+- `ui`：`panel_bg`、`panel_border`、`slot_bg`、`accent`；
+- `shapes`：非材料物品（工具、机器物品等）的默认染色；
+- `player.source`：目前是 `pig`（用户手绘小猪），想换回 Kenney 角色只改这里即可（后续版本实现）。
 
-1. 用程序化底图（草地/泥土/石头/水/矿石）保证 20 种地形瓦片有稳定可读的纹理；
-2. 用 Kenney 剪影作为**装饰覆盖层**（草簇、石斑、水波纹），统一染成地形主色；
-3. 物品/机器全部程序化绘制，风格与剪影一致（2–3 个色阶 + 1px 深色描边）。
+物品颜色仍优先取 `data/materials.json` 的 `colors[0]`，所以同一形状的铜锭/钢锭自动同形不同色。
+机器同理：**所有机器共用同一个机身剪影**，只用 `machines.json` 的 `color` 染色；
+同配方类型的机器共用同一块面板剪影（`recipe:<recipe_type>` 选取键）。
 
-这样 32px 下既保留了 Kenney 的形状语言，又不会出现"一格一个色块"的廉价感。
+## 4. 地形、矿石与电缆
 
-## 3. 切片映射
+- 地形：`colored.png` 的实心块当底（背景整体替换成 `base`），再叠 1 个稀疏剪影当纹理（`accent`）；
+- 矿石：石质底 + 4 个小金属色点缀；
+- 电缆：3 种电缆 × **16 个连线掩码**。掩码位序 **N=1, E=2, S=4, W=8**，文件为
+  `assets/tiles/<tile_id>_<00..15>.png`；渲染层按四邻是否有电缆拼出掩码，找不到时回退到 `tiles.json` 的 `sprite`（掩码 15）。
 
-`assets/raw/kenney-slice-map.json` 由 `tools/slice_map.py` 生成，记录了：
+## 5. UI
 
-- 网格参数：49 列 × 22 行、源格 16px、步进 17px（含 1px 间隔）；
-- 1077 个非空切片的 `rect`（源坐标）、主色 `color`、覆盖率 `coverage`；
-- 许可与上游链接。
+- `ui/panel.png`：`colored.png` 边框色底 + 内层 `panel_bg`，运行时 9-slice；
+- `ui/slot.png`：`slot_bg` 底 + 更暗的内层；
+- 两个文件同样是 32×32（九宫格按 8px 边框切）。
 
-覆盖率用来筛选"够小、适合当点缀"的切片（构建脚本取 3%–40%），避免整块实心图形糊住地形。
+## 6. 构建、校验、人工确认
 
-## 4. 构建与校验
+需要 **Pillow**（DSH 自带运行时已含；系统 Python 没有）：
 
-需要 **Pillow**。DSH 自带运行时已含 Pillow（系统 Python 没有）：
+````powershell
+$py = "C:\Users\Oalwl\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe"
+& $py tools/build_assets.py     # 生成 assets/（189 张图 + manifest + sprite-map）
+& $py tools/check_assets.py     # 尺寸/存在性/掩码/palette/映射自检
+& $py tools/contact_sheet.py    # docs/screenshots/contact_sheet.png（带标签与 #切片号）
+& $py tools/preview_assets.py   # 终端 ASCII 抽查单张图
+````
 
-```powershell
-# 生成全部 157 张图 + manifest
-& "C:\Users\Oalwl\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe" tools/build_assets.py
+`check_assets.py` 现在的输出：
 
-# 校验尺寸/存在性/物品图标/机器帧
-& "...\python.exe" tools/check_assets.py
-# asset check ok: 157 images, 92 items, 20 tiles, 13 machines
-```
+````text
+asset check ok: 189 images, 92 items, 20 tiles (48 cable masks), 13 machines, 189 slice-mapped
+````
 
-输出：
+## 7. 切片映射与“换一张”
 
-- `assets/manifest.json`：每张图的宽高、物品 id → 图标路径映射；
-- `assets/items/*.png`：92 个物品图标（含 13 台机器）；
-- `assets/machines/*_0.png` / `*_1.png`：每台机器两帧（运行中交替，做动画）；
-- `assets/tiles/*.png`：20 种地形；
-- `assets/ui/panel.png`：UI 面板九宫格底图。
+- `assets/raw/sprite-map.json` 记录 **每张生成图** 用到的：`sheet`（colored / transparent）、`slice` 序号、
+  染色、叠加偏移、掩码、帧号。它是构建产物，但可以用来追溯“这张图到底是哪一格”；
+- `docs/screenshots/contact_sheet.png` 的标签形如 `copper_ingot #421`，`#` 后就是切片序号；
+- `data/sprite_overrides.json` 支持**不改代码**换片：键是构建脚本的选取键，值是切片序号：
 
-## 5. 命名约定
+````json
+{
+  "overrides": {
+    "shape:ingot": 123,
+    "tile:grass:ov": 45,
+    "machine:body": 88,
+    "recipe:macerator": 21,
+    "cable:tin:node": 6,
+    "ui:panel:bg": 300
+  }
+}
+````
 
-- 文件名 **全部 ASCII**（工作区路径含中文，避免编码问题）；
-- 机器 = `assets/machines/<machine_id>_0.png`、`_1.png`；
-- 物品 = `assets/items/<item_id>.png`；
-- 地形 = `assets/tiles/<tile_id>.png`。
+常用键：`shape:<形状>`、`tile:<地形 id>:ov`、`tile:<地形 id>:ore0..3`、`tile:<地形 id>:stone`、
+`cable:<电缆 id>:node|dark|main`、`machine:body`、`recipe:<配方类型>`、`machine:<机器 id>:ov`、`ui:*`。
+值也可以是 `{"slice": 123}`。留空 `{}` 表示全部用哈希自动选片（确定性：同一个键永远同一张）。
 
-## 6. 视觉验收
+## 8. 视觉验收
 
-模型无法直接看图，因此用两种方式验证：
+模型无法直接看图，因此：
 
-1. `tools/contact_sheet.py` 生成带标签的拼图 `docs/screenshots/contact_sheet.png`，**需要人类肉眼确认**；
-2. `tools/preview_ascii.py` 把截图转成 ASCII，供自动化断言颜色/亮度/非空（见 `tests/test_assets.py` 与无头场景）。
+1. `tools/contact_sheet.py` 输出带分类、标签、切片号的拼图，**需要人类肉眼确认**；
+2. `tools/preview_assets.py` 把任意图转 ASCII，用于检查不透明占比/明暗层次是否合理；
+3. `tools/check_assets.py` + `tests/test_assets.py` 保证：每张图 32×32、每张图都有 Kenney 切片来源、
+   三种电缆 16 掩码齐全、palette 覆盖全部地形、构建脚本里不出现 `ImageDraw`。
 
-## 7. 扩展新素材
+## 9. 命名约定
 
-1. 在 `data/items.json` / `data/tiles.json` / `data/machines.json` 里加条目；
-2. 在 `tools/build_assets.py` 的图形组合里补对应 shape（物品形状：`ingot/plate/dust/crushed/wire/cable/gear/rod/machine/...`）；
-3. 跑 `build_assets.py` + `check_assets.py`；
-4. 跑 `tests/test_assets.py` 与 `python -m pigindustry --headless --scenario demo`。
+- 文件名全部 ASCII（工作区路径含中文，避免编码问题）；
+- 物品 `assets/items/<item_id>.png`，地形 `assets/tiles/<tile_id>.png`，
+  电缆 `assets/tiles/<tile_id>_<mask>.png`，机器 `assets/machines/<machine_id>_<frame>.png`；
+- `assets/manifest.json` 是唯一的图片尺寸与物品图标映射来源，构建脚本会删除旧管线遗留的图片。

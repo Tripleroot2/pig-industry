@@ -89,3 +89,70 @@
 - 配置 GCM 凭据、`init.defaultBranch=main`、`http.sslBackend=schannel`（解决本机证书链问题）。
 - 用 `gh` 的 OAuth 设备码登录，创建公开仓库 `Tripleroot2/pig-industry` 并推送首个提交
   `bd93927 chore: 初始化项目，纳入 kenney 1-bit pack 素材`。
+
+## 第 3 轮 · 2026-11-29（v0.2.0：网格同步回合制 + 全 Kenney 素材 + 悬停/DEBUG）
+
+### 本次目标
+按新要求把玩法从"实时移动"改成 **2D 走格子 + 同步回合制**（参考 Roguelike 教程的模型：玩家行动结束，
+世界前进一步）；素材不再程序化绘制，**全部用 Kenney 1-Bit Pack 的 colored / colored-transparent 切片**，
+同形状不同颜色表示不同机器；鼠标指向的地块在右上角用文字描述；顶部加 DEBUG 按钮，
+支持生成物品、放置地块、查看运行日志。
+
+### 新增
+
+**代码**
+- `pigindustry/info.py`：纯函数悬停描述（地形/机器/电缆/掉落物/手持物/坐标），可脱离 pygame 测试；
+- `ui.DebugWindow`：720×460、物品/地块/机器/日志四页签；`app.debug_place` 地块放置模式；
+- `world.logs` 环形缓冲（400 条，带回合号）、`world.advance(turns)`、`world.log()`；
+- `Player.step(dx,dy)` 网格步进（斜走要求两侧正交格可通行）、`update_anim()` 视觉缓动；
+- `App.end_turn()`、`hit_tile()`（按 `MINING_HITS` 每下 1 回合）、`move_delta()`、`wait_turn()`；
+- `Renderer.draw_hover_panel()`、`draw_debug_button()`、`draw_turn_info()`、16 掩码电缆贴图绘制；
+- `config.TICKS_PER_TURN = 5`、`MINING_HITS`、`TURN_REPEAT`；
+- 无头场景 `debug`（面板/悬停/生成物品/放置地块/日志全链路断言），`demo` 增加按键走格、
+  空格等待、矿石三下挖掉等撤回合检查；
+- 测试 `test_turns.py`（7）、`test_info.py`（8）、`test_debug.py`（4）、`test_crafting_ui.py`（2）。
+
+**素材/数据**
+- `data/palette.json`：20 种地形的主色/覆盖色、UI 配色、非材料物品形状色、`player.source=pig`；
+- `data/sprite_overrides.json`：不改代码换 Kenney 切片（键 → 切片序号）；
+- `tools/build_assets.py` 重写为**全 Kenney 切片**管线（扫描 coverage/solidity/aspect → 染色 → 叠加 → 2×）；
+- 电缆每格 3 种 × 16 掩码（N=1/E=2/S=4/W=8）共 48 张，另有 3 张默认掩码图；
+- `assets/raw/sprite-map.json`：189 张生成图逐一记录 sheet/切片号/染色/偏移/掩码/帧；
+- `tools/preview_assets.py`（终端 ASCII 抽查）、`tools/contact_sheet.py` 重写为分类+标签+切片号。
+
+### 修改
+- `player.py` 去掉像素级移动/碰撞，改为格子步进；`world.py` 增加回合与日志；`save.py` 升到 **v2**（存 `turns`，可读 v1）；
+- `app.py` 输入全部改为回合驱动（长按 `set_repeat(240,130)` 连走），去掉 `tick_acc` 与按住左键连续挖矿；
+  `give_starter_kit()` 把工具直接放进快捷栏；
+- `render.py` 电缆改用掩码贴图、玩家用步进脉冲、右上角悬停面板、顶部 DEBUG 按钮、底部回合/tick；
+- `ui.py` 帮助文案改成回合制；`CraftingWindow` 补上结果点击合成；`assets.draw_panel()` 不再用不透明填充盖住面板；
+- `machines.py` 完成配方/断电复位写日志；`scenarios.py` 机器推进改走回合，截图第二帧推进 9 tick；
+- `tests/test_save.py` 适配 v2 与"读档吸附到格中心"；`tests/test_assets.py` 增加映射/掩码/palette/无绘制断言；
+- `README.md`、`docs/ASSETS.md` 重写，`docs/DESIGN.md` 加第 7、8 节，`__init__.py` → 0.2.0。
+
+### 删除
+- 旧程序化素材：`build_assets.py` 里的 `ImageDraw`/描边/阴影/装饰函数全部删除，189 张图重新生成，
+  构建脚本会清理旧管线遗留的 19 张图；
+- 实时移动相关：`Player.update()` 像素碰撞、`App.tick_acc` 时间累积、按住左键连续挖掘、`_hardness()`。
+
+### 本轮踩过的坑
+1. **镐子工具类不一致**：地形 `need` 是 `pickaxe`，而物品 `tool` 写成了 `pickaxe_stone`/`pickaxe_iron`，
+   结果 v0.1 里其实挖不动石头/矿石；把两种镐的 `tool` 统一成 `pickaxe` 并加矿脉场景断言。
+2. **开局快捷栏是空的**：`give_starter_kit()` 把工具塞进背包前 8 格，而 `held()` 只看快捷栏 36–44；
+   现在直接把工具放进快捷栏 0–7。
+3. **合成台点结果没反应**：`CraftingWindow.craft_click()` 从 v0.1 起就是 `pass`（UI 合成一直是坏的），
+   本轮按"每个占用格消耗 1 个、保留工具"实现，并加 `test_crafting_ui.py`。
+4. **面板九宫格被盖住**：`assets.draw_panel()` 最后画了一个不透明填充矩形，把 `ui/panel.png` 全遮了；
+   改成只画半透明叠色。
+5. **Kenney 图标偏心/被裁**：切片在 16px 格内位置随机，直接 32px 贴会偏；增加 `fit()` 裁透明边+居中+限宽。
+6. **粉末类图标太小**：改成 4 个小切片拼成一小堆，避免 32px 下看不见。
+7. **电缆接头不对称**：手臂裁剪坐标写错，重新按暗边 10px + 主线 6px 居中叠；掩码 16 张逐一断言。
+8. **contact sheet 高度 17670px**：行数按"图片数"而不是"行数"算，修正为按分组向上取整。
+9. **pytest 环境消失**：本机 Store Python 里 pytest 没了，重新 `pip install pytest`（9.2.0）后 74 项全绿。
+
+### 验收
+- `python -m unittest discover -s tests -t tests` → **74 项通过**（约 43 秒，含 LV→MV 端到端）；
+- `--headless --scenario demo/gui/debug` 全 PASS，截图写入 `docs/screenshots/`；
+- 真窗口 `--autoquit 240` 退出码 0；`tools/check_assets.py` → 189 图 / 48 电缆掩码 / 189 条映射；
+- 已知：Kenney 1-bit 切片本身是抽象图形，机器是"同一机身 + 不同染色"，需要人类看
+  `docs/screenshots/contact_sheet.png` 后再点名单张换片（用 `#切片号` + `sprite_overrides.json`）。
