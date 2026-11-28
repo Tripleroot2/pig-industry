@@ -1,0 +1,25 @@
+     0123456789012345678901234567890123456789012345678
+  0  kmmmmgggmmmmmmmmmmwwwowwwwwwwwwwwwwwwwwwwwwwwwwww
+  1  ggggggggmmmmmmmmmmwwwomwwwwwwwwwwwwwwoooooowwwwww
+  2  gggggwogmmmmmwwwwwwwwmmwwwwwwwwwwwwwwowowwwyyooow
+  3  ooooowwmmmmmmwwwwwwwwwwwwwwwwwwwwwwwwowwoyoooowww
+  4  wwwwwwwwcccccwwwwwwwwwycwwwwwwwwwwwwwwwwwywwwoooo
+  5  wwwwwwooCccCcccooowggbbbwwwwwwwwwwwwwooooowwwoooo
+  6  oooooooooowwmgggggooowwwwwwwwwwwwwwwwooooooowycoo
+  7  ooooooooooowwwooobccccccwwwwwwwwwwwwwwwwwwwowycoo
+  8  oooooooowwowwwooobyyyyyywwwwwwwwwwwwwwwwwwwowycow
+  9  cccoooooooowwwwwobggggggwwwwwwwwwwwwwwwwwwwwwwbgw
+ 10  cccccwwwwwwwwwbbooggbbwywwwwwwwwycbwwwwbbbbcccccw
+ 11  cwwwcbbbwwwwwwwwoogggbbywwwwwwwwycbwwwwccccbbbbbw
+ 12  wwwwwbbbbbbbwbwwwwooooowwwwwwwwwwwwwwwwwwwwyyyyyw
+ 13  wwwwwbbbwwbwwbbwwwwwwwwwwwwwwwwwcwowwwwwwwwwybgcw
+ 14  wwwwwwbbwwwwwwoowwwwwwwwwwwwwwwwcwowwwwwwwwwwwwww
+ 15  wwwoyybbwwoooowwwwwwwwwwwwwwwwwwooowwwwwwwwwwwwww
+ 16  wwwwwwwwwwoooooowwwwbbbbbbbbbbbbboywwwwwwwwwwwwww
+ 17  wwwwwwwwwwwwwwbbwwwwbbbbbbbbbbbbbwwwwwwwwwwwwwwww
+ 18  wwwwwwwwwwwwbbccwwwwwwwwwwwwwwwwwbgwwwwwwwwwwwwww
+ 19  bbwwwwwwwooowwwcwwwwwwwwwwwwwwwwwgbwwwwwwwwwwwwww
+ 20  bbwwwwwoowwwwwwwwwwwwwwwwwwyyyyyggbwwwwwwwwwwwwww
+ 21  wwwwwwwwoooowwwwwwwwwwwwwwwgggggwwwybbybywwwwwwww
+
+legend: uppercase=full tile(>95% covered); g=green y=yellow o=orange b=brown s=gray w=white k=black u=blue c=cyan m=magenta
