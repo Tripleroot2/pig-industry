@@ -18,3 +18,12 @@ dist/
 build/
 tmp/
 out/
+
+# 本地参考源码（GregTech-Modern 浅克隆，约 125MB，不入库）
+reference/
+
+# 运行时数据与缓存
+saves/
+__pycache__/
+*.pyc
+.pytest_cache/
