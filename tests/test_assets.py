@@ -64,12 +64,58 @@ class TestAssets(unittest.TestCase):
         self.assertEqual(png_size(path), (32, 32))
         self.assertGreater(path.stat().st_size, 100)
 
+    def test_every_generated_image_is_mapped_to_kenney_slices(self):
+        path = ASSETS / "raw" / "sprite-map.json"
+        self.assertTrue(path.exists())
+        smap = json.loads(path.read_text(encoding="utf-8"))
+        entries = smap["entries"]
+        for rel in self.manifest["images"]:
+            if rel == "player/pig.png":
+                continue
+            self.assertIn(rel, entries, rel)
+            entry = entries[rel]
+            text = json.dumps(entry)
+            self.assertTrue("sheet" in text or "source" in text, rel)
+
+    def test_cable_tiles_have_all_sixteen_masks(self):
+        for tid, t in self.tiles.items():
+            if not t.get("cable"):
+                continue
+            for mask in range(16):
+                rel = f"tiles/{tid}_{mask:02d}.png"
+                self.assertIn(rel, self.manifest["images"], rel)
+                self.assertEqual(png_size(ASSETS / rel), (32, 32), rel)
+
+    def test_palette_covers_every_tile(self):
+        palette = json.loads((ROOT / "data" / "palette.json").read_text(encoding="utf-8"))
+        for tid in self.tiles:
+            self.assertIn(tid, palette["terrain"], tid)
+
+    def test_asset_builder_contains_no_procedural_drawing(self):
+        text = (ROOT / "tools" / "build_assets.py").read_text(encoding="utf-8")
+        for token in ("ImageDraw", "pygame.draw", "draw.rectangle", "draw.ellipse", "draw.line"):
+            self.assertNotIn(token, text, token)
+
     def test_kenney_slice_map_covers_used_tiles(self):
         path = ROOT / "assets" / "raw" / "kenney-slice-map.json"
         self.assertTrue(path.exists())
         data = json.loads(path.read_text(encoding="utf-8"))
         self.assertTrue(data["slices"], "slice map empty")
         self.assertTrue(data["license"].startswith("CC0"))
+
+    def test_sprite_map_slices_are_valid_indices(self):
+        smap = json.loads((ASSETS / "raw" / "sprite-map.json").read_text(encoding="utf-8"))
+        limit = smap["grid"]["cols"] * smap["grid"]["rows"]
+        stack = [smap["entries"]]
+        while stack:
+            node = stack.pop()
+            if isinstance(node, dict):
+                if "slice" in node and isinstance(node["slice"], int):
+                    self.assertGreaterEqual(node["slice"], 0)
+                    self.assertLess(node["slice"], limit)
+                stack.extend(node.values())
+            elif isinstance(node, list):
+                stack.extend(node)
 
 
 if __name__ == "__main__":
