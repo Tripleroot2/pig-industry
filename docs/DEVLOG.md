@@ -156,3 +156,91 @@
 - 真窗口 `--autoquit 240` 退出码 0；`tools/check_assets.py` → 189 图 / 48 电缆掩码 / 189 条映射；
 - 已知：Kenney 1-bit 切片本身是抽象图形，机器是"同一机身 + 不同染色"，需要人类看
   `docs/screenshots/contact_sheet.png` 后再点名单张换片（用 `#切片号` + `sprite_overrides.json`）。
+
+## 第 4 轮 · 2026-11-30（修闪退 + 崩溃报告 + 素材编辑器）
+
+### 本次目标
+对话要求两件事：(1) 有没有适合人类改素材/UI 的方式；(2) 挖东西经常报错，要加日志系统，
+每次错误闪退都产出错误报告。前者做成一个可视化编辑器，后者做成完整的崩溃报告体系；
+顺手把引起闪退的根因修掉。
+
+### 闪退根因（已复现，v0.2.0 必现）
+
+```
+data/tiles.json      grass.drops = [{"item": "dirt", ...}]
+data/items.json      92 个物品，没有 id == "dirt"          ← 缺口
+world.break_tile()   self.drop_item(x, y, "dirt", 1)       ← 掉落物进世界
+render.draw_world()  self.reg.items[d.item].icon           ← KeyError: 'dirt'
+```
+
+因为 `dirt` 不是物品，掉落物永远捡不起来、永远留在地上，所以**每帧都抛同一个异常**：
+挖过一次草之后，游戏就再也进不去了。旧测试没发现，是因为 `test_data.py` 里
+`item_ids = set(items) | set(tiles)` 把"地块 id"当成了"物品 id"的合法来源。
+
+### 新增
+
+**代码**
+- `pigindustry/logs.py`（新模块）：`capture()` 收集时间/版本/Python/pygame/SDL/平台/argv/种子/回合/tick/
+  玩家坐标与手持/光标/附近 5×5 地块/地上掉落物/最近 40 条游戏日志/最近 40 条操作轨迹/完整 traceback，
+  写 `logs/crash-<时间>-<pid>.txt`（人看）+ `.json`（机器看）+ `.png`（崩前最后一帧）；
+  `ActionTrace` 环形缓冲、`SessionLog` 每进程一份、`list_reports()`/`read_report()`/`open_in_explorer()`；
+  所有函数都吞异常——报告系统自己不能把原始错误盖掉；
+- `App.guard()`：事件处理 / 更新 / 渲染各自 try-except，出错只记一次报告 + 屏幕左下角提示，
+  **同一错误连续 3 次才退出**（`MAX_SAME_CRASH`）；`App.show_crash_screen()` 崩时画一屏文本错误页；
+  `App.last_frame` 每 8 帧留一份，报告里的截图才有内容；
+- `--report [路径]`：命令行直接打印最新/指定报告；
+- `Registry.item_or_none()` / `icon_for()` / `name_for()`：查表不再抛异常，未知 id 返回占位图并只提示一次；
+- `Assets.resolve()`（`custom/` 优先）、`Assets.reload()`（F10）、`Assets.placeholder()`（粉色棋盘）；
+- `pigindustry/spritepolicy.py`（新模块）：把选片规则从 `build_assets.py` 抽出来，零第三方依赖，
+  构建脚本 / 编辑器 / 测试三方共用同一套 `SHAPE_RULES`、`stats_from_rgba()`、`pick()`、`load_overrides()`；
+- `tools/asset_studio.py`（新工具，717 行）：tkinter 三栏图形编辑器，**不依赖 Pillow**（用 pygame 读写图片），
+  中栏可点选 1078 格 Kenney 切片，右栏实时预览 + 取色器改 UI 配色，一键保存并重新生成；
+  `--selftest` 无头自检并输出预览图，`--smoke MS` 冒烟测试；
+- `world.TILE_AFTER_BREAK`：矿石挖完 → 石头，其余 → 泥土（旧代码把木头/木板/火把/箱子/电缆全变成石头）；
+- `world.drop_item()` 校验 id：非法 id 拒绝生成掉落物并写日志（宁可丢一件，不让世界状态变必崩）；
+- DEBUG 面板加 **错误**（最近 10 份报告 + 异常摘要 + 点击定位）与 **素材**（每张图来源/custom 还是生成）两个页签；
+- F10 重载素材、F11 标注地块切片号；
+- 无头场景 `crash`（挖遍 20 种地块 + 每挖一块渲染一帧）与 `assets`（custom 覆盖 / F10 重载）；
+- 测试 `test_crash.py`(7)、`test_drops.py`(7)、`test_spritepolicy.py`(13)、`test_asset_studio.py`(9)。
+
+**数据/文档**
+- `data/items.json` 加 `dirt`（泥土，92 → 93 个物品，可拾取可放置）；
+- `assets/items/_missing.png`（未知物品的占位图，仍由 Kenney 切片染色生成）；
+- `docs/EDITING-ASSETS.md`（新）：面向非程序员的素材/UI 修改手册，四种改法 + 速查表 + 排错；
+- `.gitignore` 加 `logs/*` 与 `!logs/.gitkeep`；`run_game.bat` 退出异常时直接报出最新报告文件名。
+
+### 修改
+- `render.py` 与 `ui.py` 的 5 处 `reg.items[...]` 全部改成 `reg.icon_for(...)`；
+- `world.break_tile()` 用 `t.liquid` 判断水域（原来用 `t.zh == "水"` 中文比较）；
+- `tests/test_data.py`：`item_ids` 从 `set(items) | set(tiles)` 收紧成 `set(items)`，
+  并新增"每个地块的掉落必须是物品"断言——这个 bug 就是被旧的宽松断言放过去的；
+- `tools/build_assets.py` 改用 `spritepolicy`，生成 `_missing.png`，清理时跳过 `assets/custom/`；
+- `app.py` 主循环重写为 `run()` + `guard()`，`main()` 顶层也包一层；`__init__` → 0.2.1。
+
+### 删除
+- `build_assets.py` 里内联的 `SHAPE_RULES` 常量与选片/统计实现（移入 `spritepolicy.py`）；
+- `Registry` 里"未知 id 直接 KeyError"的隐式契约（改为显式返回占位图）。
+
+### 本轮踩过的坑
+1. **报告文件名撞车**：同一秒内两次崩溃用同一个文件名互相覆盖，测试直接抓出来了；改成带递增后缀。
+2. **崩前截图是黑的**：崩溃时 `pygame.display.get_surface()` 拿到的是坏帧/空帧；改成平时每 8 帧留一份 `last_frame`。
+3. **`note` 字段没进报告**：`capture(note=...)` 存进了 JSON 却没打印到文本头部，补上"发生位置"一行。
+4. **编辑器窗口一开就炸**：tkinter 模式下先 `pygame.quit()` 再建模型，`convert_alpha()` 报 "cannot convert without pygame.display initialized"；改成全程保留一个 1×1 隐藏 display，退出时再 quit。
+5. **sprite-map 的键是 `entries` 不是 `sprites`**：F11 标注一度全部取不到切片号，按实际结构修正。
+6. **电缆在编辑器里不可见**：`tile_default_cable` 类型的映射条目没被识别，补一个分支（20 种地形刚好全覆盖）。
+7. **空切片包围盒返回 16 而不是 0**：`stats_from_rgba` 对全透明格给出 `[16,16,0,0]`，改为规范化为 0。
+8. **pytest 报 `ModuleNotFoundError: pigindustry`**：手工跑脚本时要设 `PYTHONPATH` 或用 `python -m`，测试内部走 `helpers.py` 已处理。
+
+### 验收
+- `python -m pytest -q` → **111 项通过**（原 74 + 新增 37）；
+- `--headless --scenario crash` → 挖遍 20 种地块 + 每块渲染一帧，全 PASS，无未知掉落物；
+- `--headless --scenario assets` → custom 覆盖优先、F10 重载、移除后回落生成图，全 PASS；
+- `--scenario demo/gui/debug` 回归通过；`tools/check_assets.py` → 191 图 / 93 物品 / 191 条映射；
+- `python tools/asset_studio.py --selftest` → SELFTEST OK，输出 `logs/studio_selftest.png`；
+- 端到端崩溃演练：注入 `KeyError('dirt')` → 游戏不静默死亡，生成 1731B 文本报告 + JSON + 1064KB 截图，
+  屏幕提示 `!! 画面渲染出错，已生成报告 logs/crash-*.txt`，连续 3 次后退出码 1。
+
+### 已知问题 / 下一步
+- 编辑器目前改的是"选片和颜色"，还不能画像素（想手绘请走 `assets/custom/`）；
+- `config.UI_*` 的文字颜色仍要改代码，下一步可以并进 palette；
+- Kenney 1-bit 切片本身抽象，机器是"同机身不同染色"，需要人类看过 `contact_sheet.png` 后点名单张换片。

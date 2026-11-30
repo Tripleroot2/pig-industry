@@ -27,3 +27,7 @@ saves/
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# 崩溃报告与运行日志（logs/.gitkeep 保留空目录）
+logs/*
+!logs/.gitkeep
