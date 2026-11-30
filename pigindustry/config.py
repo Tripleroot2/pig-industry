@@ -7,6 +7,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 DATA = ROOT / "data"
 SAVES = ROOT / "saves"
+LOGS = ROOT / "logs"
 
 TILE = 32
 WINDOW_W, WINDOW_H = 1280, 720

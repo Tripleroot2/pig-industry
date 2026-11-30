@@ -1,9 +1,12 @@
 """Immediate-mode inventory / machine GUIs (keyboard+mouse, no external UI lib)."""
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass, field
 
 import pygame
+
+from . import logs as debug_logs
 
 from .config import (INVENTORY_SLOTS, SLOT, UI_ACCENT, UI_ACCENT_MV, UI_BORDER, UI_DARK, UI_PANEL,
                      UI_TEXT, UI_TEXT_DIM, WINDOW_H, WINDOW_W)
@@ -52,7 +55,7 @@ class Window:
         pass
 
     def draw_stack(self, surf, assets, stack: ItemStack, rect: pygame.Rect) -> None:
-        icon = self.app.reg.items[stack.id].icon
+        icon = self.app.reg.icon_for(stack.id)
         size = 32
         img = assets.scaled(icon, (size, size))
         surf.blit(img, (rect.x + (rect.w - size) // 2, rect.y + (rect.h - size) // 2))
@@ -289,7 +292,7 @@ class PauseWindow(Window):
 class DebugWindow(Window):
     """Debug console: spawn items, place tiles, spawn machines, read the log."""
 
-    TABS = ("物品", "地块", "机器", "日志")
+    TABS = ("物品", "地块", "机器", "日志", "错误", "素材")
 
     def __init__(self, app):
         super().__init__(app, 720, 460)
@@ -300,6 +303,9 @@ class DebugWindow(Window):
         self.cell_ids: list[str] = []
         self.hovered: str | None = None
         self.hover_rect: pygame.Rect | None = None
+        self.reports: list[dict] = []
+        self.report_view = ""
+        self.slice_rows: list[str] = []
         self._layout()
 
     # ----------------------------------------------------------- layout
@@ -326,6 +332,11 @@ class DebugWindow(Window):
             return sorted(app.reg.tiles)
         if self.tab == 2:
             return sorted(app.reg.machines)
+        if self.tab == 4:
+            self.reports = debug_logs.list_reports(10)
+            return [r["path"] for r in self.reports]
+        if self.tab == 5:
+            return self.sprite_rows()[:40]
         return []
 
     # ---------------------------------------------------------- drawing
@@ -340,6 +351,12 @@ class DebugWindow(Window):
                         (20, 20, 24) if chosen else UI_TEXT, align="center")
         if self.tab == 3:
             self.draw_logs(surf, assets)
+            return
+        if self.tab == 4:
+            self.draw_reports(surf, assets)
+            return
+        if self.tab == 5:
+            self.draw_sprites(surf, assets)
             return
         for rect, entry in zip(self.cells, self.cell_ids):
             hover = rect.collidepoint(pygame.mouse.get_pos())
@@ -357,6 +374,10 @@ class DebugWindow(Window):
             hint = ""
         if hint:
             assets.text(surf, hint, (r.x + 16, r.bottom - 24), 12, UI_TEXT_DIM)
+        if self.tab == 5:
+            hint = "素材来源（F10 重载 / F11 标注切片号）；custom/ 下同名文件优先"
+            assets.text(surf, hint, (r.x + 16, r.bottom - 24), 12, UI_TEXT_DIM)
+            return
         if self.hovered:
             item = self.app.reg.items.get(self.hovered) if self.tab == 0 else None
             name = item.zh if item else self.hovered
@@ -396,6 +417,95 @@ class DebugWindow(Window):
             assets.text(surf, f"T{turn:<4} {msg}", (self.rect.x + 18, self.rect.y + 70 + i * 21),
                         12, color)
 
+    # -- tab 4: crash reports ------------------------------------------
+    def draw_reports(self, surf, assets) -> None:
+        r = self.rect
+        entries = self.entries()
+        if not entries:
+            assets.text(surf, "还没有崩溃报告，很好！", (r.x + 18, r.y + 74), 13, UI_TEXT)
+            assets.text(surf, "报告目录：" + str(debug_logs.ensure_dir()),
+                        (r.x + 18, r.y + 98), 11, UI_TEXT_DIM)
+            return
+        for i, rec in enumerate(self.reports[:8]):
+            y = r.y + 70 + i * 44
+            chosen = rec["path"] == self.report_view
+            box = pygame.Rect(r.x + 14, y, r.w - 28, 40)
+            if chosen:
+                pygame.draw.rect(surf, UI_DARK, box, 0)
+            pygame.draw.rect(surf, UI_ACCENT if chosen else UI_BORDER, box, 1)
+            assets.text(surf, rec["time"] + "  " + rec["error"][:60], (box.x + 8, box.y + 6),
+                        12, UI_ACCENT if chosen else UI_TEXT)
+            assets.text(surf, os.path.basename(rec["path"]) + f"  {rec['size']} B",
+                        (box.x + 8, box.y + 22), 11, UI_TEXT_DIM)
+        if self.report_view:
+            tail = debug_logs.read_report(self.report_view, tail=6)
+            for i, line in enumerate(tail):
+                assets.text(surf, line[:96], (r.x + 18, r.bottom - 120 + i * 16), 11, UI_TEXT_DIM)
+
+    # -- tab 5: where every sprite comes from ---------------------------
+    def sprite_rows(self) -> list[str]:
+        rows = []
+        app = self.app
+        for tid in sorted(app.reg.tiles):
+            t = app.reg.tiles[tid]
+            if t.sprite:
+                rows.append("tile:" + tid)
+        for iid in sorted(app.reg.items)[:24]:
+            rows.append("item:" + iid)
+        return rows
+
+    def draw_sprites(self, surf, assets) -> None:
+        r = self.rect
+        app = self.app
+        rows = self.cell_ids or self.sprite_rows()[:40]
+        for i, key in enumerate(rows[:24]):
+            col, row = i % 3, i // 3
+            x, y = r.x + 16 + col * 234, r.y + 66 + row * 42
+            kind, _, name = key.partition(":")
+            if kind == "tile":
+                t = app.reg.tiles.get(name)
+                if t is None or not t.sprite:
+                    continue
+                rel = t.sprite
+                label = t.zh
+            else:
+                item = app.reg.items.get(name)
+                if item is None:
+                    continue
+                rel = item.icon
+                label = item.zh
+            surf.blit(assets.scaled(rel, (32, 32)), (x, y))
+            src = assets.resolve(rel)
+            where = "custom" if src is not None and "custom" in str(src) else "生成"
+            assets.text(surf, f"{label} [{where}]", (x + 38, y + 1), 11, UI_TEXT)
+            slip = self.slice_of(rel)
+            short = rel.replace("tiles/", "").replace("items/", "").replace(".png", "")
+            assets.text(surf, f"{self.clip(short, 22)} {slip}",
+                        (x + 38, y + 17), 10, UI_TEXT_DIM)
+
+    def clip(self, text: str, limit: int) -> str:
+        """Shorten a label so it cannot bleed into the next column."""
+        text = str(text)
+        return text if len(text) <= limit else text[: limit - 1] + "…"
+
+    def slice_of(self, rel: str) -> str:
+        """Best-effort slice number from assets/raw/sprite-map.json."""
+        try:
+            entry = self.app.reg.sprite_map().get("entries", {}).get(rel)
+        except Exception:
+            entry = None
+        if not entry:
+            return ""
+        if "slice" in entry:
+            return "#" + str(entry["slice"])
+        if "slices" in entry:
+            parts = [str(s) for s in entry["slices"]]
+            if len(parts) > 1:  # a pile of 4 slices: show the first + a count
+                return "#" + parts[0] + "+" + str(len(parts) - 1)
+            return "#" + parts[0]
+        base = entry.get("base") or {}
+        return "#" + str(base.get("slice", "?")) if base else ""
+
     # ------------------------------------------------------ interaction
     def on_click(self, pos, button: int) -> bool:
         for i, rect in enumerate(self.tab_rects):
@@ -414,6 +524,15 @@ class DebugWindow(Window):
 
     def activate(self, entry: str) -> None:
         app = self.app
+        if self.tab == 4:
+            self.report_view = entry
+            rec = next((r for r in self.reports if r["path"] == entry), None)
+            app.toast("报告：" + os.path.basename(entry))
+            app.world.log("查看崩溃报告 " + (rec["error"] if rec else os.path.basename(entry)))
+            debug_logs.open_in_explorer(entry)
+            return
+        if self.tab == 5:
+            return
         if self.tab == 0:
             item = app.reg.items.get(entry)
             if item is None:

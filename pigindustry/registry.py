@@ -164,6 +164,8 @@ class Registry:
         self.overclock_time_div = 2
         self.worldgen: dict = {}
         self._manifest: dict | None = None
+        self._sprite_map: dict | None = None
+        self._unknown_icons: set[str] = set()
         self._load()
 
     # -- loading -------------------------------------------------------
@@ -231,6 +233,16 @@ class Registry:
 
         self.worldgen = self._json("worldgen.json")
 
+    def sprite_map(self) -> dict:
+        """assets/raw/sprite-map.json: which Kenney slice every sprite used."""
+        if self._sprite_map is None:
+            try:
+                path = self.data_dir.parent / "assets" / "raw" / "sprite-map.json"
+                self._sprite_map = json.loads(path.read_text(encoding="utf-8"))
+            except Exception:
+                self._sprite_map = {"entries": {}}
+        return self._sprite_map
+
     def _json_manifest(self) -> dict:
         if self._manifest is None:
             self._manifest = json.loads((self.data_dir.parent / "assets" / "manifest.json").read_text(encoding="utf-8"))
@@ -269,3 +281,27 @@ class Registry:
 
     def icon_exists(self, item_id: str) -> bool:
         return item_id in self.items
+
+    # -- safe lookups ------------------------------------------------
+    # Rendering must never raise: one unknown id used to crash the whole
+    # frame loop (v0.2.0: mining grass dropped a "dirt" that was not an item).
+    def item_or_none(self, item_id: str) -> ItemDef | None:
+        return self.items.get(item_id)
+
+    def icon_for(self, item_id: str) -> str:
+        """Icon path for an id, falling back to a visible placeholder."""
+        item = self.items.get(item_id)
+        if item is None:
+            if item_id not in self._unknown_icons:
+                self._unknown_icons.add(item_id)
+                print(f"[猪工业] 未知物品 id「{item_id}」，改用占位图", flush=True)
+            return "items/_missing.png"
+        return item.icon
+
+    def name_for(self, item_id: str) -> str:
+        """Display name for an id, even when the id is not an item."""
+        item = self.items.get(item_id)
+        if item is not None:
+            return item.zh
+        tile = self.tiles.get(item_id)
+        return tile.zh if tile is not None else str(item_id)

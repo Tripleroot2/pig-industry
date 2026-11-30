@@ -13,6 +13,11 @@ from .worldgen import generate
 
 DIRS = ((1, 0), (-1, 0), (0, 1), (0, -1))
 
+# What a tile turns into after it is mined. Ores leave stone; everything else
+# leaves dirt. (Before v0.2.1 everything that was not grass/leaves became
+# stone, so mining a plank cube left an unbreakable-looking stone wall.)
+TILE_AFTER_BREAK = {"default": "dirt", "ore": "stone"}
+
 
 class Drop:
     __slots__ = ("item", "count", "x", "y", "age")
@@ -98,6 +103,7 @@ class World:
         self.rng = random.Random(seed ^ 0x9E3779B9)
         self.energy = EnergyNet(self)
         self.stats = {"mined": 0, "crafted": 0, "placed": 0, "explosions": 0}
+        self._bad_drops: set[str] = set()
 
     # ------------------------------------------------------------ queries
     def inside(self, x: int, y: int) -> bool:
@@ -157,6 +163,19 @@ class World:
             self.toasts.pop(0)
 
     def drop_item(self, x: int, y: int, item_id: str, count: int) -> None:
+        """Spawn a ground drop, but only for ids that really are items.
+
+        A drop whose id has no ItemDef can never be picked up and crashes the
+        renderer every frame (v0.2.0 shipped exactly that for "dirt"), so it is
+        better to lose one item than to poison the world state.
+        """
+        if count <= 0:
+            return
+        if item_id not in self.reg.items:
+            if item_id not in self._bad_drops:
+                self._bad_drops.add(item_id)
+                self.log(f"丢弃了未知物品 id「{item_id}」（不是物品，已忽略）")
+            return
         self.drops.append(Drop(item_id, count, x + 0.5, y + 0.5))
 
     def spawn_machine(self, mid: str, x: int, y: int, facing: int = 0) -> Machine:
@@ -217,7 +236,7 @@ class World:
             self.stats["mined"] += 1
             return True
         t = self.tile_def(x, y)
-        if t.zh == "水":
+        if t.liquid:
             return False
         if t.need and (tool or "") != t.need:
             return False
@@ -236,7 +255,7 @@ class World:
             if "chance" in d and self.rng.random() >= d["chance"]:
                 continue
             self.drop_item(x, y, d["item"], int(d["n"]))
-        self.set_tile(x, y, "dirt" if t.id in ("grass", "leaves") else ("stone" if t.ore else "stone"))
+        self.set_tile(x, y, TILE_AFTER_BREAK["ore"] if t.ore else TILE_AFTER_BREAK["default"])
         self.stats["mined"] += 1
         return True
 

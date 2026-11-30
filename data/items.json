@@ -505,6 +505,17 @@
   "stack": 64
  },
  {
+  "id": "dirt",
+  "zh": "泥土",
+  "en": "Dirt",
+  "icon": {
+   "shape": "block",
+   "material": "stone"
+  },
+  "stack": 64,
+  "place": "dirt"
+ },
+ {
   "id": "log",
   "zh": "原木",
   "en": "Log",

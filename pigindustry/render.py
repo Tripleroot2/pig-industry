@@ -34,7 +34,49 @@ class Renderer:
         if app.window is not None:
             app.window.draw(screen, self.assets)
         self.draw_tooltip(screen)
+        if getattr(app, "show_slices", False):
+            self.draw_slice_marks(screen, wsize)
         self.draw_cursor(screen)
+
+    # -- F11 overlay: which Kenney cell each visible sprite came from ------
+    def draw_slice_marks(self, screen: pygame.Surface, wsize) -> None:
+        app = self.app
+        world = app.world
+        camx, camy = self.camera(wsize)
+        scale = WINDOW_W / float(wsize[0])
+        px, py = app.player.tile_pos()
+        for ty in range(py - 4, py + 5):
+            for tx in range(px - 6, px + 7):
+                if not world.inside(tx, ty):
+                    continue
+                t = world.tile_def(tx, ty)
+                rel = t.sprite
+                if not rel and t.cable:
+                    rel = f"tiles/{t.id}_15.png"
+                if not rel:
+                    continue
+                text = self.slice_label(rel)
+                if not text:
+                    continue
+                x = int((tx * TILE - camx) * scale)
+                y = int((ty * TILE - camy) * scale)
+                self.assets.text(screen, text, (x + 2, y + 2), 10, (255, 240, 160))
+
+    def slice_label(self, rel: str) -> str:
+        try:
+            entry = self.reg.sprite_map().get("entries", {}).get(rel)
+        except Exception:
+            entry = None
+        if entry is None:
+            return ""
+        if "slice" in entry:
+            return "#" + str(entry["slice"])
+        base = entry.get("base") or {}
+        if "slice" in base:
+            return "#" + str(base["slice"])
+        if "slices" in entry:
+            return "#" + str(entry["slices"][0])
+        return ""
 
     def camera(self, wsize) -> tuple[float, float]:
         app = self.app
@@ -81,8 +123,7 @@ class Renderer:
             sx = int(d.x * TILE - camx)
             sy = int(d.y * TILE - camy + math.sin((world.tick_count + d.age) / 8.0) * 2)
             pygame.draw.ellipse(surf, (0, 0, 0, 70), (sx + 6, sy + 24, 20, 7))
-            icon = self.reg.items[d.item].icon
-            surf.blit(assets.scaled(icon, (20, 20)), (sx + 6, sy + 6))
+            surf.blit(assets.scaled(self.reg.icon_for(d.item), (20, 20)), (sx + 6, sy + 6))
 
         # explosions
         for ex, ey, ttl in world.explosions:
@@ -167,7 +208,7 @@ class Renderer:
             draw_slot(assets, screen, rect, selected=(i == app.player.hotbar))
             stack = app.player.inv.slots[36 + i]
             if stack is not None:
-                icon = self.reg.items[stack.id].icon
+                icon = self.reg.icon_for(stack.id)
                 screen.blit(assets.scaled(icon, (32, 32)), (rect.x + 2, rect.y + 2))
                 if stack.count > 1:
                     assets.text(screen, str(stack.count), (rect.right - 3, rect.bottom - 15), 12,
@@ -257,7 +298,7 @@ class Renderer:
         if app.cursor is None:
             return
         mx, my = pygame.mouse.get_pos()
-        icon = self.reg.items[app.cursor.id].icon
+        icon = self.reg.icon_for(app.cursor.id)
         screen.blit(self.assets.scaled(icon, (32, 32)), (mx - 16, my - 16))
         if app.cursor.count > 1:
             self.assets.text(screen, str(app.cursor.count), (mx + 14, my - 2), 12, UI_TEXT,

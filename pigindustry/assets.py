@@ -8,20 +8,70 @@ import pygame
 from .config import ASSETS, UI_FONT_CANDIDATES
 
 
+UNKNOWN_ICON = "items/_missing.png"
+CUSTOM_ROOT = ASSETS / "custom"
+
+
 class Assets:
+    """Image/font cache.
+
+    Two robustness rules, both learned from shipping a crash:
+    1. a missing file returns a magenta/black placeholder instead of raising;
+    2. ``assets/custom/<same relative path>`` wins over the generated file,
+       so a human can drop in an edited PNG without running the builder.
+    """
+
     def __init__(self):
         self._images: dict[str, pygame.Surface] = {}
         self._fonts: dict[tuple[int, bool], pygame.font.Font] = {}
         self._font_path: str | None = None
         self._use_cjk = True
+        self._placeholder: pygame.Surface | None = None
+        self.missing: set[str] = set()
 
     # -- images --------------------------------------------------------
+    def resolve(self, rel: str) -> pathlib.Path | None:
+        """Path actually used for a sprite: custom/ first, then assets/."""
+        custom = CUSTOM_ROOT / rel
+        if custom.is_file():
+            return custom
+        normal = ASSETS / rel
+        if normal.is_file():
+            return normal
+        return None
+
+    def placeholder(self) -> pygame.Surface:
+        """32x32 magenta/black checker, built from Kenney colours at first use."""
+        if self._placeholder is None:
+            surf = pygame.Surface((32, 32), pygame.SRCALPHA)
+            surf.fill((214, 60, 120, 255))
+            for y in range(0, 32, 8):
+                for x in range(0, 32, 8):
+                    if (x // 8 + y // 8) % 2 == 0:
+                        pygame.draw.rect(surf, (24, 18, 24, 255), (x, y, 8, 8))
+            self._placeholder = surf
+        return self._placeholder
+
     def image(self, rel: str) -> pygame.Surface:
         if rel not in self._images:
-            path = ASSETS / rel
-            img = pygame.image.load(str(path)).convert_alpha()
-            self._images[rel] = img
+            path = self.resolve(rel)
+            if path is None:
+                self.missing.add(rel)
+                self._images[rel] = self.placeholder()
+            else:
+                try:
+                    self._images[rel] = pygame.image.load(str(path)).convert_alpha()
+                except Exception:
+                    self.missing.add(rel)
+                    self._images[rel] = self.placeholder()
         return self._images[rel]
+
+    def reload(self) -> None:
+        """Drop every cached image/font so edited files can be re-read (F10)."""
+        self._images.clear()
+        self._fonts.clear()
+        self._font_path = None
+        self.missing.clear()
 
     def scaled(self, rel: str, size: tuple[int, int]) -> pygame.Surface:
         key = f"{rel}@{size[0]}x{size[1]}"
