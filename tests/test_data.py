@@ -10,7 +10,9 @@ class TestData(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.reg = registry()
-        cls.item_ids = set(cls.reg.items) | set(cls.reg.tiles)
+        # Strictly items: the old union with tiles is exactly what let the
+        # v0.2.0 crash through (grass dropped a "dirt" that was only a tile).
+        cls.item_ids = set(cls.reg.items)
 
     def test_voltage_table_matches_gt(self):
         expected = {"ULV": (8, 7), "LV": (32, 30), "MV": (128, 120), "HV": (512, 480)}
@@ -32,6 +34,14 @@ class TestData(unittest.TestCase):
             for r in recipes:
                 for item_id in list(r.inputs) + list(r.outputs) + list(r.chance):
                     self.assertIn(item_id, self.item_ids, f"{kind}/{r.id}: {item_id}")
+
+    def test_every_tile_drop_is_an_item(self):
+        """A drop id that is not an item can never be picked up and crashes
+        the renderer; v0.2.0 shipped exactly that for grass -> "dirt"."""
+        for tid, tile in self.reg.tiles.items():
+            for drop in getattr(tile, "drops", []) or []:
+                self.assertIn(drop["item"], self.reg.items,
+                              f"tile {tid} drops {drop['item']}, which is not an item")
 
     def test_machine_items_exist(self):
         for mid in self.reg.machines:

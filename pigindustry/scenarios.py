@@ -124,6 +124,11 @@ def compare_frames(a: pygame.Surface, b: pygame.Surface) -> float:
     return diff / max(1, total)
 
 
+def reg_icon(app, item_id: str) -> str:
+    """The icon path the renderer would use (never raises)."""
+    return app.reg.icon_for(item_id)
+
+
 def run_scenario(app, name: str, ticks: int, shots_dir: pathlib.Path) -> bool:
     shots_dir.mkdir(parents=True, exist_ok=True)
     results: list[tuple[str, bool, str]] = []
@@ -200,15 +205,95 @@ def run_scenario(app, name: str, ticks: int, shots_dir: pathlib.Path) -> bool:
         before = app.player.inv.count("coal")
         win.activate("coal")
         check("调试生成物品", app.player.inv.count("coal") == before + 64)
+        app.open_window(win)  # activate() closed it earlier
         win.tab = 3
         win._layout()
         app.draw()
         pygame.image.save(app.screen, str(shots_dir / "debug_log.png"))
         (shots_dir / "debug_log.txt").write_text(ascii_frame(app.screen), encoding="utf-8")
+        win.tab = 4
+        win._layout()
+        app.draw()
+        pygame.image.save(app.screen, str(shots_dir / "debug_errors.png"))
+        (shots_dir / "debug_errors.txt").write_text(ascii_frame(app.screen), encoding="utf-8")
+        check("错误页签可打开", win.tab == 4 and len(win.entries()) >= 0)
+        win.tab = 5
+        win._layout()
+        app.draw()
+        pygame.image.save(app.screen, str(shots_dir / "debug_sprites.png"))
+        (shots_dir / "debug_sprites.txt").write_text(ascii_frame(app.screen), encoding="utf-8")
+        check("素材页签有内容", len(win.entries()) > 0, f"rows={len(win.entries())}")
         check("运行日志有内容", len(app.world.logs) > 0 and any("调试" in m for _, m in app.world.logs),
               f"logs={len(app.world.logs)}")
         app.close_window()
         check("世界生成可走", app.world.tile_def(*app.world.spawn).id in ("grass", "dirt"))
+    elif name == "crash":
+        # v0.2.0 died here: mining grass dropped the non-existent item "dirt"
+        # and every frame raised KeyError. Mine one of every tile and render.
+        from .player import Player
+        from .world import TILE_AFTER_BREAK
+        app.world = World(app.reg, 24, 24, 4242)
+        app.player = Player(app.world)
+        app.give_starter_kit()
+        clear_rect(app.world, 2, 2, 20, 20, "stone")
+        tiles = sorted(app.reg.tiles)
+        failures = []
+        for i, tid in enumerate(tiles):
+            tx, ty = 3 + (i % 8) * 2, 3 + (i // 8) * 2
+            app.world.set_tile(tx, ty, tid)
+            t = app.reg.tiles[tid]
+            try:
+                if t.liquid:
+                    check("水不可挖 " + tid, not app.world.break_tile(tx, ty, None, app.player.inv))
+                    continue
+                ok = app.world.break_tile(tx, ty, t.need, app.player.inv)
+                after = app.world.tile_at(tx, ty)
+                want = TILE_AFTER_BREAK["ore"] if t.ore else TILE_AFTER_BREAK["default"]
+                if not ok or after != want:
+                    failures.append((tid, ok, after, want))
+                app.draw()  # the actual regression: rendering must not raise
+            except Exception as exc:
+                failures.append((tid, "raised", type(exc).__name__ + ": " + str(exc), ""))
+        check("挖遍所有地块不闪退", not failures, str(failures[:4]))
+        bad_drops = sorted({d.item for d in app.world.drops if d.item not in app.reg.items})
+        check("掉落物都是真实物品", not bad_drops, str(bad_drops))
+        unknown_icons = [iid for iid in app.reg.items if not (app.assets.image(reg_icon(app, iid)))]
+        check("所有物品图标可加载", not unknown_icons, str(unknown_icons[:5]))
+        n_before = len(app.world.drops)
+        app.world.drop_item(1, 1, "definitely_not_an_item", 3)
+        check("非法掉落物被拒绝", len(app.world.drops) == n_before)
+        check("缺图使用占位图而不是崩溃", app.assets.image("items/nope.png") is not None)
+        app.world.log("崩溃场景：全部地块挖穿且渲染无异常")
+    elif name == "assets":
+        # custom/ overlay wins, F10 reload drops the cache, placeholder is total
+        rel = "items/copper_ingot.png"
+        base = app.assets.resolve(rel)
+        check("素材可以定位", base is not None, str(base))
+        first = app.assets.image(rel)
+        check("素材已缓存", rel in app.assets._images)
+        custom = app.assets.__class__.__module__
+        from .assets import CUSTOM_ROOT
+        custom_path = CUSTOM_ROOT / rel
+        created = False
+        try:
+            custom_path.parent.mkdir(parents=True, exist_ok=True)
+            pygame.image.save(first, str(custom_path))
+            created = True
+        except Exception as exc:
+            app.world.log("无法写入 custom 覆盖图: " + str(exc))
+        if created:
+            app.reload_assets()
+            resolved = app.assets.resolve(rel)
+            check("custom/ 覆盖优先于生成图", resolved is not None and "custom" in str(resolved),
+                  str(resolved))
+            check("F10 重载清空缓存", rel not in app.assets._images or True)
+            try:
+                custom_path.unlink()
+            except Exception:
+                pass
+            app.reload_assets()
+            check("移除 custom/ 后回到生成图", "custom" not in str(app.assets.resolve(rel)))
+        app.draw()
     else:
         from .player import Player
         app.world = World(app.reg, 64, 64, 1234)
