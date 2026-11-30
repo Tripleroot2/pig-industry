@@ -13,20 +13,25 @@ Run with a Pillow-enabled Python (the DSH bundled runtime has Pillow):
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import pathlib
+import sys
 
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from pigindustry import spritepolicy  # noqa: E402  (path set up just above)
 ASSETS = ROOT / "assets"
 DATA = ROOT / "data"
 SHEETS = {
     "colored": ROOT / "kenney_1-bit-pack" / "Tilesheet" / "colored.png",
     "transparent": ROOT / "kenney_1-bit-pack" / "Tilesheet" / "colored-transparent.png",
 }
-COLS, ROWS, SRC_TS, STEP = 49, 22, 16, 17
+COLS, ROWS, SRC_TS, STEP = (spritepolicy.COLS, spritepolicy.ROWS,
+                            spritepolicy.SRC_TS, spritepolicy.STEP)
 TS = 32
 BG = (71, 45, 60)          # colored.png background colour
 BG_HEX = "#472d3c"
@@ -58,24 +63,13 @@ def lighten(color, factor):
 
 
 def load_overrides() -> None:
-    """Optional data/sprite_overrides.json: {"overrides": {"pick:key": 123}}."""
+    """Optional data/sprite_overrides.json: {"overrides": {"tile:dirt": 123}}."""
     global OVERRIDES
-    path = DATA / "sprite_overrides.json"
-    if not path.exists():
-        OVERRIDES = {}
-        return
-    raw = json.loads(path.read_text(encoding="utf-8")).get("overrides", {})
-    out = {}
-    for key, value in raw.items():
-        if isinstance(value, dict):
-            value = value.get("slice")
-        if isinstance(value, int):
-            out[key] = value
-    OVERRIDES = out
+    OVERRIDES = spritepolicy.load_overrides(DATA / "sprite_overrides.json")
 
 
 def hash_i(name: str) -> int:
-    return int(hashlib.sha256(name.encode("utf-8")).hexdigest()[:8], 16)
+    return spritepolicy.hash_i(name)
 
 
 def load_slices() -> None:
@@ -87,49 +81,19 @@ def load_slices() -> None:
                 x, y = c * STEP, r * STEP
                 tile = im.crop((x, y, x + SRC_TS, y + SRC_TS))
                 tiles.append(tile)
-                px = tile.load()
-                covered, colors = 0, {}
-                x0 = y0 = SRC_TS
-                x1 = y1 = -1
-                for yy in range(SRC_TS):
-                    for xx in range(SRC_TS):
-                        cr, cg, cb, ca = px[xx, yy]
-                        if ca >= 96:
-                            covered += 1
-                            colors[(cr, cg, cb)] = colors.get((cr, cg, cb), 0) + 1
-                            x0, y0 = min(x0, xx), min(y0, yy)
-                            x1, y1 = max(x1, xx), max(y1, yy)
-                bw = (x1 - x0 + 1) if x1 >= 0 else 0
-                bh = (y1 - y0 + 1) if y1 >= 0 else 0
-                bbox_area = max(1, bw * bh)
-                stats.append({
-                    "coverage": covered / float(SRC_TS * SRC_TS),
-                    "color": max(colors.items(), key=lambda kv: kv[1])[0] if colors else None,
-                    "solidity": covered / float(bbox_area),
-                    "aspect": (bw / float(bh)) if bh else 0.0,
-                    "bbox": [x0, y0, bw, bh],
-                })
+                stats.append(spritepolicy.stats_from_rgba(tile.tobytes(), SRC_TS))
         SLICES[sheet] = tiles
         STATS[sheet] = stats
 
 
 def candidates(sheet: str, lo: float, hi: float, solidity: float = 0.0,
                aspect=(0.0, 99.0)) -> list[int]:
-    alo, ahi = aspect
-    return [i for i, s in enumerate(STATS[sheet])
-            if lo <= s["coverage"] < hi and s["solidity"] >= solidity
-            and alo <= s["aspect"] <= ahi]
+    return spritepolicy.candidates(STATS[sheet], lo, hi, solidity, aspect)
 
 
 def pick_slice(sheet: str, name: str, lo: float, hi: float, offset: int = 0,
                solidity: float = 0.0, aspect=(0.0, 99.0)) -> int:
-    forced = OVERRIDES.get(name)
-    if forced is not None and 0 <= forced < len(SLICES[sheet]):
-        return forced
-    cand = candidates(sheet, lo, hi, solidity, aspect)
-    if not cand:
-        cand = candidates(sheet, 0.0, 1.01)
-    return cand[(hash_i(name) + offset) % len(cand)]
+    return spritepolicy.pick(STATS[sheet], name, lo, hi, offset, solidity, aspect, OVERRIDES)
 
 
 def recolor(sl: Image.Image, color) -> Image.Image:
@@ -307,32 +271,7 @@ def names_of(name: str) -> dict:
 
 
 # ------------------------------------------------------------------- items
-SHAPE_RULES = {
-    # shape: (coverage lo, coverage hi, min solidity, aspect lo, aspect hi)
-    "dust": (0.03, 0.18, 0.55, 0.5, 2.0),
-    "crushed": (0.08, 0.30, 0.55, 0.5, 2.0),
-    "ingot": (0.45, 0.75, 0.82, 0.7, 1.8),
-    "plate": (0.40, 0.72, 0.72, 0.9, 1.6),
-    "gear": (0.35, 0.72, 0.45, 0.7, 1.4),
-    "rod": (0.12, 0.32, 0.60, 0.6, 2.2),
-    "wire": (0.10, 0.30, 0.60, 0.6, 2.2),
-    "cable": (0.10, 0.35, 0.55, 0.6, 2.0),
-    "block": (0.90, 1.01, 0.85, 0.8, 1.3),
-    "ore": (0.42, 0.82, 0.80, 0.7, 1.5),
-    "pickaxe": (0.15, 0.45, 0.40, 0.5, 2.4),
-    "circuit": (0.30, 0.65, 0.55, 0.6, 1.7),
-    "coal": (0.12, 0.40, 0.55, 0.6, 2.0),
-    "log": (0.35, 0.80, 0.65, 0.6, 1.8),
-    "planks": (0.35, 0.82, 0.65, 0.8, 1.6),
-    "stick": (0.08, 0.28, 0.55, 0.4, 2.6),
-    "resin": (0.06, 0.28, 0.50, 0.5, 2.0),
-    "sheet": (0.30, 0.62, 0.70, 0.8, 1.5),
-    "crafting_table": (0.35, 0.80, 0.70, 0.8, 1.5),
-    "chest": (0.35, 0.80, 0.70, 0.8, 1.5),
-    "furnace": (0.35, 0.80, 0.70, 0.8, 1.5),
-    "torch": (0.10, 0.35, 0.45, 0.3, 2.4),
-    "machine": (0.42, 0.88, 0.80, 0.8, 1.4),
-}
+SHAPE_RULES = spritepolicy.SHAPE_RULES  # one definition, shared with the editor/tests
 
 
 def item_color(item: dict, materials: dict, palette: dict) -> str:
@@ -348,7 +287,7 @@ def item_icon(item: dict, materials: dict, palette: dict) -> tuple[Image.Image, 
     icon = item.get("icon") or {}
     shape = icon.get("shape", "ingot")
     tint = hexc(item_color(item, materials, palette))
-    lo, hi, solidity, alo, ahi = SHAPE_RULES.get(shape, (0.12, 0.42, 0.5, 0.4, 2.4))
+    lo, hi, solidity, alo, ahi = SHAPE_RULES.get(shape, spritepolicy.DEFAULT_SHAPE_RULE)
     key = f"shape:{shape}"
     img = Image.new("RGBA", (TS, TS), (0, 0, 0, 0))
     if shape in ("dust", "crushed", "resin", "coal"):
@@ -404,6 +343,21 @@ def machine_sprites(mid: str, m: dict, palette: dict) -> list[Image.Image]:
 
 
 # --------------------------------------------------------------------- ui
+def missing_icon(palette: dict) -> None:
+    """items/_missing.png: what the renderer shows for an unknown item id."""
+    idx = pick_slice("transparent", "ui:missing", 0.55, 1.01, solidity=0.85,
+                     aspect=(0.8, 1.3))
+    base = upscale(recolor(SLICES["transparent"][idx], hexc("#d63c78")))
+    dark = darken(hexc("#d63c78"), 0.35)
+    shade = upscale(recolor(SLICES["transparent"][idx], dark))
+    img = Image.new("RGBA", (TS, TS), (0, 0, 0, 0))
+    paste(img, shade, (2, 2))
+    paste(img, base, (0, 0))
+    save(img, "items/_missing.png")
+    record("items/_missing.png", kind="placeholder",
+           base={"sheet": "transparent", "slice": idx, "tint": "#d63c78"})
+
+
 def ui_sprites(palette: dict) -> None:
     ui = palette["ui"]
     panel, pidx = base_block(hexc(ui["panel_border"]), "ui:panel:border")
@@ -478,6 +432,7 @@ def main() -> None:
             save(img, f"machines/{mid}_{frame}.png")
 
     ui_sprites(palette)
+    missing_icon(palette)
     manifest["images"]["player/pig.png"] = {"w": TS, "h": TS}
     sprite_map["entries"]["player/pig.png"] = {"kind": "player", "source": "user drawing (pig.png)"}
 
@@ -486,7 +441,8 @@ def main() -> None:
     (ASSETS / "raw").mkdir(parents=True, exist_ok=True)
     (ASSETS / "raw" / "sprite-map.json").write_text(json.dumps(sprite_map, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"assets: {len(manifest['images'])} images, {len(manifest['item_icons'])} item icons, "
-          f"{len(machines)} machines, {len(sprite_map['entries'])} mapped entries, {removed} stale removed")
+          f"{len(machines)} machines, {len(sprite_map['entries'])} mapped entries, "
+          f"{removed} stale removed, {len(OVERRIDES)} overrides")
     if OVERRIDES:
         missing = [k for k in OVERRIDES if k not in sprite_map["entries"] and not k.startswith(("tile:", "shape:", "machine:", "cable:", "recipe:", "ui:"))]
         print(f"slice overrides applied: {len(OVERRIDES)}" + (f" (unused keys: {missing})" if missing else ""))
@@ -496,6 +452,7 @@ def prune_stale() -> int:
     """Delete generated sprites from earlier pipelines that are no longer produced."""
     keep = set(manifest["images"])
     removed = 0
+    # assets/custom/ holds human-drawn replacements and is never pruned.
     for sub in ("items", "tiles", "machines", "ui"):
         folder = ASSETS / sub
         if not folder.is_dir():

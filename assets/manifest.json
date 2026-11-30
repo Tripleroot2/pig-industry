@@ -472,6 +472,10 @@
    "w": 32,
    "h": 32
   },
+  "items/dirt.png": {
+   "w": 32,
+   "h": 32
+  },
   "items/log.png": {
    "w": 32,
    "h": 32
@@ -752,6 +756,10 @@
    "w": 32,
    "h": 32
   },
+  "items/_missing.png": {
+   "w": 32,
+   "h": 32
+  },
   "player/pig.png": {
    "w": 32,
    "h": 32
@@ -808,6 +816,7 @@
   "coal_dust": "items/coal_dust.png",
   "coal": "items/coal.png",
   "redstone_dust": "items/redstone_dust.png",
+  "dirt": "items/dirt.png",
   "log": "items/log.png",
   "planks": "items/planks.png",
   "stick": "items/stick.png",

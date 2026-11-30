@@ -1420,6 +1420,13 @@
    ],
    "tint": "#e5453f"
   },
+  "items/dirt.png": {
+   "kind": "item",
+   "shape": "block",
+   "sheet": "transparent",
+   "slice": 253,
+   "tint": "#9a9a9f"
+  },
   "items/log.png": {
    "kind": "item",
    "shape": "log",
@@ -2172,6 +2179,14 @@
      ]
     }
    ]
+  },
+  "items/_missing.png": {
+   "kind": "placeholder",
+   "base": {
+    "sheet": "transparent",
+    "slice": 253,
+    "tint": "#d63c78"
+   }
   },
   "player/pig.png": {
    "kind": "player",
