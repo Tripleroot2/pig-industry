@@ -22,6 +22,8 @@ python -m pip install -r requirements.txt
 # 2. 运行
 python -m pigindustry
 # 或双击 run_game.bat
+
+# 3. 想改素材/界面？双击 run_asset_studio.bat（图形编辑器）
 ```
 
 要求：Windows + Python 3.10 以上（开发环境 3.12.10）。首次运行会生成 `saves/slot1.json`。
@@ -131,7 +133,7 @@ python -m pigindustry --report 路径.txt  # 打印指定报告
 
 | 方式 | 做什么 |
 | --- | --- |
-| `python tools/asset_studio.py` | 图形编辑器：点选 Kenney 切片、取色器调色、实时预览、一键保存并重建 |
+| 双击 **`run_asset_studio.bat`** | 图形编辑器：点选 Kenney 切片、取色器调色、实时预览、一键保存并重建 |
 | 游戏内 F10 / F11 | 改完立刻看重载后的效果 / 标注每格用的切片号 |
 | 改 `data/palette.json`、`data/sprite_overrides.json` | 手改颜色与切片号，再跑 `tools/build_assets.py` |
 | 往 `assets/custom/` 放同名 PNG | 整张替换你手绘的图，**优先级最高**，不用跑生成脚本 |
@@ -139,13 +141,17 @@ python -m pigindustry --report 路径.txt  # 打印指定报告
 改 UI 的具体位置：面板/槽位是 `assets/ui/panel.png` 与 `slot.png`（32×32 九宫格），
 配色在 `data/palette.json` 的 `ui` 段，界面文字颜色在 `pigindustry/config.py` 的 `UI_*`。
 
+想动代码？[docs/FILES.md](docs/FILES.md) 有全部 46 个 `.py` 的职责说明，
+以及一张「我想改 X 该动哪个文件」的对照表。
+
 ## 版本与文档
 
 - `v0.1.0`：LV→MV 实时移动原型
 - `v0.2.0`：网格同步回合制 + 全 Kenney 切片素材 + 悬停信息 + DEBUG 面板
 - `v0.2.1`：**修复挖矿必现闪退**（草方块掉落不存在的 `dirt`）+ 崩溃报告系统 + 素材编辑器与热重载（当前）
 - 文档：[DESIGN](docs/DESIGN.md) · [ASSETS](docs/ASSETS.md) · [改素材](docs/EDITING-ASSETS.md) ·
-  [DEVLOG](docs/DEVLOG.md) · [VERSIONING](docs/VERSIONING.md) · [GregTech 研究笔记](docs/RESEARCH-gregtech.md)
+  [文件地图](docs/FILES.md) · [DEVLOG](docs/DEVLOG.md) · [VERSIONING](docs/VERSIONING.md) ·
+  [GregTech 研究笔记](docs/RESEARCH-gregtech.md)
 - 验收截图：`docs/screenshots/demo.png`、`gui.png`、`gui_window.png`、`debug_panel.png`、
   `debug_hover.png`、`debug_log.png`、`crash.png`、`contact_sheet.png`
 

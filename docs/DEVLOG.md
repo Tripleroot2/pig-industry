@@ -244,3 +244,41 @@ render.draw_world()  self.reg.items[d.item].icon           ← KeyError: 'dirt'
 - 编辑器目前改的是"选片和颜色"，还不能画像素（想手绘请走 `assets/custom/`）；
 - `config.UI_*` 的文字颜色仍要改代码，下一步可以并进 palette；
 - Kenney 1-bit 切片本身抽象，机器是"同机身不同染色"，需要人类看过 `contact_sheet.png` 后点名单张换片。
+
+## 第 5 轮 · 2026-11-30（素材工作室一键启动 + 文件地图）
+
+### 本次目标
+用户问两件事：项目里那么多 .py 分别是干什么的；给素材工作室写个快速启动的 bat。
+
+### 新增
+- **`run_asset_studio.bat`**（根目录）：双击打开素材工作室，命令行参数原样透传；
+  - 依次探测 `python` / `py`，找不到就提示安装并给出下载地址；
+  - 启动前自检 `import tkinter, pygame`，缺哪个就单独报哪一个，并给对应解决办法；
+  - 出错时 `pause`，不让窗口一闪而过；`cd /d "%~dp0"`，从任意目录调用都能跑对；
+- **`docs/FILES.md`**：46 个 `.py` 的职责地图（游戏本体 19 / 工具 9 / 测试 18），
+  外加 `data/`、根目录、`docs/` 清单，以及一张「我想改 X 该动哪个文件」对照表。
+
+### 修改
+- `README.md` 快速开始加第 3 步（双击 bat），改素材小节与文档列表指向 `FILES.md`；
+- `docs/EDITING-ASSETS.md` 方式 A 改为优先讲双击 bat，自检命令同步，排错表加"bat 一闪而过"一行。
+
+### 本轮踩过的坑
+1. **bat 里直接用 `%PY%` 有隐患**：如果 `python` 解析到一个 `.bat`/`.cmd` 包装脚本（Store 版或某些虚拟环境会这样），
+   不加 `call` 会让控制权永远不回到外层脚本，后续的依赖检查与错误处理全被跳过。统一改成 `call %PY%`。
+2. **验证"缺依赖"分支不能用假 shim 应付**：一开始想用个假 python.bat 冒充，结果 cmd 的 `call` 语义让结果不可信；
+   改用真解释器（DSH 自带的那个没有 pygame）验证退出码语义，再确认分支文案只报缺的那个组件、不误报 tkinter。
+3. **测试数量写错**：初稿按字符数估了个 13/6/9，实际 `pytest --collect-only` 是 11/5/11；改成用收集结果核对，
+   现在文档里 16 个测试文件的数量加起来严格等于 111。
+
+### 验收
+- `run_asset_studio.bat --selftest` → `SELFTEST OK` + `real data files untouched`，退出码 0；
+- `run_asset_studio.bat --smoke 1500` → `GUI smoke ok: 116 targets, 65 colours`，退出码 0；
+- 从 `C:\` 用绝对路径调用 `--smoke` 仍通过（证明 `cd /d "%~dp0"` 生效）；
+- 缺 pygame 的解释器 → 只提示 `- pygame`，不误报 tkinter，退出码 1；
+- 跑完 `git status --short data/` 为空（编辑器和自检都不会写脏数据）；
+- `pytest -q` 111 项通过；五个无头场景全部 `-> OK`。
+
+### 已知问题 / 下一步
+- bat 是黑底控制台窗口，关掉编辑器后控制台自动退出；若想要纯 GUI 体验可换 `pythonw`，但会看不到报错，暂时不换；
+- `tools/` 里 `tilescan.py` / `tileclusters.py` / `slice_map.py` 是早期挑选切片时的辅助脚本，
+  现在素材选择已由 `spritepolicy` + 编辑器覆盖，它们只在需要重新研究 Kenney 图集时才用得上。

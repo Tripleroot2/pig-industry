@@ -22,7 +22,11 @@
 
 ## 1. 四种改法，按省事程度排序
 
-### 方式 A：图形编辑器 `tools/asset_studio.py`（推荐，点鼠标）
+### 方式 A：图形编辑器 `asset_studio.py`（推荐，点鼠标）
+
+**双击项目根目录的 `run_asset_studio.bat`** 就行（会自动找 Python、检查缺不缺组件）。
+
+习惯命令行的话也可以：
 
 ```
 python tools/asset_studio.py
@@ -46,7 +50,7 @@ python tools/asset_studio.py
 自检（不开窗口，验证工具本身没坏）：
 
 ```
-python tools/asset_studio.py --selftest
+run_asset_studio.bat --selftest
 ```
 
 ### 方式 B：游戏里 F10 / F11 边看边改
@@ -194,6 +198,7 @@ python tools/contact_sheet.py      拼一张总览图 docs/screenshots/contact_s
 | 启动时控制台提示「未知物品 id」 | 某个物品 id 没有对应的图标 | 是数据问题，报告里会写是哪个 id |
 | 改了 JSON 但游戏没变 | 生成脚本没跑 / 没按 F10 | 按上面的顺序再来一遍 |
 | 生成脚本报 `palette missing terrain xxx` | 新加了地块但 `palette.json` 里没颜色 | 在 `terrain` 里补一项 |
+| 双击 bat 一闪而过 | 没装 Python 或缺 pygame/tkinter | bat 会停住并说明缺什么；也可以开命令行看完整报错 |
 | 游戏闪退 | 见下 | 看 `logs/crash-*.txt` |
 
 **任何闪退都会在 `logs/` 生成一份报告**（文本 + JSON + 崩前截图）：
