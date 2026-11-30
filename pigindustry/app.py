@@ -9,6 +9,7 @@ import sys
 
 import pygame
 
+from . import logs
 from .assets import Assets
 from .config import (DEFAULT_MINING_HITS, FPS, MINING_HITS, TILE, TURN_REPEAT,
                      WINDOW_H, WINDOW_W)
@@ -49,6 +50,8 @@ def parse_args(argv=None) -> argparse.Namespace:
     ap.add_argument("--seed", type=int, default=None, help="新世界种子")
     ap.add_argument("--new", action="store_true", help="忽略存档，开新世界")
     ap.add_argument("--save", default="slot1", help="存档槽名")
+    ap.add_argument("--report", nargs="?", const="", default=None,
+                    help="打印最近一份崩溃报告（可指定路径）后退出")
     return ap.parse_args(argv)
 
 
@@ -58,6 +61,7 @@ class App:
         if args.headless:
             os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
             os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
+        logs.start_session()
         pygame.init()
         pygame.display.set_caption("猪工业 Pig Industry v0.2")
         self.screen = pygame.display.set_mode((WINDOW_W, WINDOW_H))
@@ -87,6 +91,10 @@ class App:
         self.place_facing = 0
         self.save_slot = args.save
         self.frame = 0
+        self.crash_count = 0
+        self.crash_report = ""
+        self.last_frame = None
+        logs.install(self)
 
         seed = args.seed if args.seed is not None else None
         loaded = None
@@ -314,6 +322,13 @@ class App:
             else:
                 self.toast("没有找到存档")
             return
+        if key == pygame.K_F10:
+            self.reload_assets()
+            return
+        if key == pygame.K_F11:
+            self.show_slices = not getattr(self, "show_slices", False)
+            self.toast("切片号标注：" + ("开" if self.show_slices else "关"))
+            return
         if key == pygame.K_z:
             self.zoom = 1 if self.zoom == 2 else 2
             return
@@ -363,6 +378,7 @@ class App:
         if self.debug_place is not None:
             self.debug_place_at(tx, ty)
             return
+        logs.trace("左键", x=tx, y=ty, tile=self.world.tile_at(tx, ty))
         self.hit_tile(tx, ty)
 
     def hit_tile(self, tx: int, ty: int) -> None:
@@ -372,6 +388,7 @@ class App:
         if self.world.machine_at(tx, ty) is not None:
             self.world.break_tile(tx, ty, self.player.held_tool(), self.player.inv)
             self.world.log(f"拆掉机器 ({tx},{ty})")
+            logs.trace("拆掉机器", x=tx, y=ty)
             self.mine_hits.clear()
             self.mining_target = None
             self.mine_progress = 0.0
@@ -394,6 +411,7 @@ class App:
             self.mine_progress = 0.0
             if ok:
                 self.world.log(f"挖掉 {t.zh} ({tx},{ty})")
+                logs.trace("挖掉地块", tile=t.id, x=tx, y=ty, tool=tool)
             else:
                 self.toast(f"挖不动 {t.zh}")
                 return
@@ -418,6 +436,7 @@ class App:
             return
         self.world.set_tile(tx, ty, tid)
         self.world.stats["placed"] += 1
+        logs.trace("调试放置", tile=tid, x=tx, y=ty)
         self.world.log(f"调试放置 {self.reg.tiles[tid].zh} ({tx},{ty})")
         self.debug_place = None
         self.end_turn()
@@ -504,6 +523,14 @@ class App:
         self.world.log("等待一回合")
         self.end_turn()
 
+    def reload_assets(self) -> None:
+        """F10: drop cached images/fonts so edited files show up immediately."""
+        self.assets.reload()
+        n = len(self.assets.missing)
+        self.toast("素材已重载" + (f"（{n} 张缺失，已用占位图）" if n else ""))
+        self.world.log("重载素材")
+        logs.trace("重载素材", missing=n)
+
     def toggle_debug(self) -> None:
         if isinstance(self.window, DebugWindow):
             self.close_window()
@@ -533,34 +560,130 @@ class App:
     def draw(self) -> None:
         self.renderer.draw(self.screen)
         pygame.display.flip()
+        if self.frame % 8 == 0:  # keep a recent frame for crash reports
+            try:
+                self.last_frame = self.screen.copy()
+            except Exception:
+                pass
+
+    # -- crash resilient loop ------------------------------------------
+    MAX_SAME_CRASH = 3
+
+    def guard(self, stage: str, fn, *a, **kw):
+        """Run one frame stage; a failure writes a report instead of killing us."""
+        try:
+            return fn(*a, **kw)
+        except (KeyboardInterrupt, SystemExit):
+            raise
+        except BaseException as exc:  # noqa: BLE001 - crash reporting is the point
+            report = logs.capture(type(exc), exc, exc.__traceback__, self, note=stage)
+            self.crash_count += 1
+            if report.get("txt"):
+                self.crash_report = report["txt"]
+                name = os.path.basename(report["txt"])
+                self.toast(f"!! {stage}出错，已生成报告 logs/{name}")
+            if self.crash_count >= self.MAX_SAME_CRASH:
+                self.running = False
+            return None
+
+    def show_crash_screen(self) -> None:
+        """Best-effort text screen with the report location."""
+        try:
+            font = pygame.font.Font(None, 22)
+            self.screen.fill((18, 12, 16))
+            lines = ["游戏遇到错误，已生成报告：", "", self.crash_report or "(未写入)", ""]
+            if self.crash_report and os.path.isfile(self.crash_report):
+                lines.append("报告尾部：")
+                lines.extend(logs.read_report(self.crash_report, tail=10))
+            lines.append("")
+            lines.append("按任意键或 4 秒后关闭窗口")
+            y = 20
+            for text in lines:
+                surf = font.render(str(text)[:96], True, (235, 210, 190))
+                self.screen.blit(surf, (24, y))
+                y += 20
+            pygame.display.flip()
+            deadline = pygame.time.get_ticks() + 4000
+            while pygame.time.get_ticks() < deadline:
+                for e in pygame.event.get():
+                    if e.type in (pygame.QUIT, pygame.KEYDOWN, pygame.MOUSEBUTTONDOWN):
+                        return
+                pygame.time.wait(50)
+        except Exception:
+            pass
 
     def run(self) -> int:
-        while self.running:
-            for e in pygame.event.get():
-                self.handle_event(e)
-            dt = min(0.05, self.clock.tick(FPS) / 1000.0)
-            if not self.paused:
-                self.update(dt)
-            self.draw()
-            self.frame += 0
-            if self.args.autoquit and self.frame >= self.args.autoquit:
-                self.running = False
-        save_game(self.world, self.player)
+        try:
+            while self.running:
+                for e in pygame.event.get():
+                    self.guard("事件处理", self.handle_event, e)
+                dt = min(0.05, self.clock.tick(FPS) / 1000.0)
+                if not self.paused:
+                    self.guard("游戏更新", self.update, dt)
+                self.guard("画面渲染", self.draw)
+                if self.args.autoquit and self.frame >= self.args.autoquit:
+                    self.running = False
+        except BaseException as exc:  # noqa: BLE001
+            report = logs.capture(type(exc), exc, exc.__traceback__, self, note="主循环")
+            if report.get("txt"):
+                self.crash_report = report["txt"]
+                self.crash_count += 1
+        try:
+            save_game(self.world, self.player)
+        except Exception as exc:  # a save failure must not hide the crash screen
+            logs.session_log(f"保存失败: {exc}")
+        if self.crash_count:
+            self.show_crash_screen()
         pygame.quit()
-        return 0
+        return 1 if self.crash_count else 0
 
     # ----------------------------------------------------------- headless
     def run_headless(self) -> int:
         from .scenarios import run_scenario
 
-        ok = run_scenario(self, self.args.scenario or "demo", self.args.ticks, pathlib.Path(self.args.shots))
+        try:
+            ok = run_scenario(self, self.args.scenario or "demo", self.args.ticks,
+                              pathlib.Path(self.args.shots))
+        except BaseException as exc:  # noqa: BLE001
+            logs.capture(type(exc), exc, exc.__traceback__, self, note="无头场景")
+            pygame.quit()
+            return 1
         pygame.quit()
         return 0 if ok else 1
 
 
+def print_report(path: str | None = None) -> int:
+    """--report: dump the newest crash report to the console."""
+    target = path or logs.latest_report_path()
+    if not target:
+        print("还没有崩溃报告。logs 目录：" + str(logs.ensure_dir()))
+        return 1
+    print("崩溃报告：" + target)
+    print("-" * 70)
+    try:
+        with open(target, encoding="utf-8", errors="replace") as fh:
+            print(fh.read())
+    except Exception as exc:  # noqa: BLE001
+        print(f"读取失败: {exc}")
+        return 1
+    return 0
+
+
 def main(argv=None) -> int:
     args = parse_args(argv)
-    app = App(args)
-    if args.headless:
-        return app.run_headless()
-    return app.run()
+    if args.report is not None:
+        return print_report(args.report or None)
+    app = None
+    try:
+        app = App(args)
+        if args.headless:
+            return app.run_headless()
+        return app.run()
+    except KeyboardInterrupt:
+        return 130
+    except BaseException as exc:  # noqa: BLE001
+        report = logs.capture(type(exc), exc, exc.__traceback__, app, note="启动" if app is None else "顶层")
+        if report.get("txt"):
+            print("\n已生成崩溃报告：" + report["txt"])
+            print("把这份文件发出来即可定位问题。运行 python -m pigindustry --report 可再次查看。")
+        return 1
