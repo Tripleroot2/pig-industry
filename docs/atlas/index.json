@@ -1,0 +1,32 @@
+{
+ "colored": {
+  "sheet": "colored",
+  "source": "Tilesheet/colored-transparent.png",
+  "tile": 16,
+  "step": 17,
+  "cols": 49,
+  "rows": 22,
+  "total": 1078,
+  "non_empty": 1077,
+  "preview": "docs/atlas/sheet-colored.png",
+  "preview_size": [
+   2604,
+   1526
+  ]
+ },
+ "monochrome": {
+  "sheet": "monochrome",
+  "source": "Tilesheet/monochrome-transparent.png",
+  "tile": 16,
+  "step": 17,
+  "cols": 49,
+  "rows": 22,
+  "total": 1078,
+  "non_empty": 1077,
+  "preview": "docs/atlas/sheet-monochrome.png",
+  "preview_size": [
+   2604,
+   1526
+  ]
+ }
+}
