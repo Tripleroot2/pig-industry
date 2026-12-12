@@ -7,22 +7,24 @@ import time
 
 import arcade
 
-from zhugongye import tiles
-from zhugongye.blackjack import Blackjack
+from zhugongye import hotbar, tiles
 from zhugongye.camera import DragCamera
 from zhugongye.config import Settings
+from zhugongye.inventory import Stack
+from zhugongye.inventory import Inventory
 from zhugongye.log import DEBUG, Log
 from zhugongye.ui import TextCache
+from zhugongye.entities import IronOre, Tree
+from zhugongye.turns import TurnSystem
 from zhugongye.world import (
-    BUTTON_HIT_CELL,
-    BUTTON_HIT_LABEL,
-    BUTTON_STAND_CELL,
-    BUTTON_STAND_LABEL,
+    MIRROR_CELL,
     PLAYER_CELL,
     ROOM_H,
     ROOM_W,
-    SWITCH_CELL,
+    STAIR_DOWN_CELL,
+    STAIR_UP_CELL,
     build_decor,
+    grow,
 )
 
 WALL_THICK = 1
@@ -62,12 +64,19 @@ class MyGameView(arcade.View):
 
         self.tiles = self._build_tiles()
         self.decor = build_decor(self.rng)
+        #: 背包。快捷栏 9 格常驻底部，背包面板按 I 打开。
+        self.inventory = Inventory()
+        self.bag_open = False
 
         self.player = list(PLAYER_CELL)
-        self.switch_on = False
-        self.game = None
-        self.table_open = False
-        self._restart_timer = 0.0
+
+        #: 同步回合制：走一步/攻击一次 = 消耗一回合。
+        self.turns = TurnSystem()
+        #: 场景里的可交互物件。
+        self.trees = []
+        self.ores = []
+        self._initial_spawn()
+
 
         # 输入状态：按住的键、待定的方向（用于斜向判定）、连发计时。
         #: 正在按着的方向键 -> 方向向量。
@@ -83,7 +92,47 @@ class MyGameView(arcade.View):
         self.cam.center_on(px + cell / 2, py + cell / 2)
 
         self.log.debug("场景载入：房间 %dx%d 格" % (ROOM_W, ROOM_H))
-        self.log.add("方向键移动，左键拖动地图，Esc 打开菜单。")
+        self.log.debug("树 %d 棵，铁矿石 %d 个" % (len(self.trees), len(self.ores)))
+        self.log.add("方向键移动、攻击，滚轮缩放，左键拖动地图，Esc 打开菜单。")
+
+    # ---------------------------------------------------------- 物件
+    def _occupied(self):
+        """所有已被物件占住的格子。"""
+        cells = {tuple(t.cell) for t in self.trees}
+        cells |= {tuple(o.cell) for o in self.ores}
+        return cells
+
+    def _initial_spawn(self):
+        """开局按上限长满。"""
+        self.trees = grow(self.rng, Tree, [], set())
+        for tree in self.trees:
+            self.turns.register(tree)
+        self.ores = grow(self.rng, IronOre, [], self._occupied())
+        for ore in self.ores:
+            self.turns.register(ore)
+
+    def entity_at(self, cx, cy):
+        """这一格上的可攻击物件。"""
+        for item in self.trees + self.ores:
+            if tuple(item.cell) == (cx, cy):
+                return item
+        return None
+
+    def _replenish(self):
+        """每回合补一次：数量掉到上限以下才长新的。"""
+        for kind, bucket in ((Tree, self.trees), (IronOre, self.ores)):
+            new = grow(self.rng, kind, bucket, self._occupied())
+            for item in new:
+                bucket.append(item)
+                self.turns.register(item)
+                self.log.debug("长出了新的%s" % item.NAME)
+
+    def _remove(self, item):
+        """物件被打空：移除并注销。"""
+        for bucket in (self.trees, self.ores):
+            if item in bucket:
+                bucket.remove(item)
+        self.turns.unregister(item)
 
     # ---------------------------------------------------------- 资源
     def _build_tiles(self):
@@ -128,6 +177,9 @@ class MyGameView(arcade.View):
             return
         if symbol == s.key_for("fullscreen"):
             self.window.set_fullscreen(not self.window.fullscreen)
+            return
+        if symbol == arcade.key.I:
+            self.toggle_bag()
             return
         if symbol == arcade.key.F11:
             self.window.maximize()
@@ -230,55 +282,123 @@ class MyGameView(arcade.View):
         self.cam.center_on(px + half, py + half)
 
     def try_move(self, dx, dy):
+        """走一格。走向物件所在格 = 原地攻击，人和物件不同格。"""
         tx, ty = self.player[0] + dx, self.player[1] + dy
         if self.is_wall(tx, ty):
             self.log.add("撞到墙了。")
             return
+
+        target = self.entity_at(tx, ty)
+        if target is not None:
+            self.attack(target)
+            return
+
         self.player = [tx, ty]
-        if tuple(self.player) == SWITCH_CELL:
-            self.trigger_switch()
+        self.turns.spend()
+        self._replenish()
 
-    def trigger_switch(self):
-        self.switch_on = not self.switch_on
-        self.log.debug("触发开关：21 点开始")
-        if self.switch_on:
-            self.start_blackjack()
+        if tuple(self.player) == MIRROR_CELL:
+            self.enter_mirror()
+
+    def attack(self, target):
+        """攻击一次，消耗一回合。"""
+        down = target.hit()
+        self.turns.spend()
+        if down:
+            drop, count = target.drops()
+            self._remove(target)
+            leftover = self.inventory.add(drop, count)
+            name = self.item_name(drop)
+            if leftover:
+                self.log.add("背包满了，%s 只装下 %d 个" % (name, count - leftover))
+            else:
+                self.log.add("打倒了%s，获得 %s x%d" % (target.NAME, name, count))
         else:
-            self.log.add("开关关闭。")
-            self.table_open = False
+            self.log.add("攻击%s，还剩 %d 点耐久。" % (target.NAME, target.hp))
+        self._replenish()
 
-    def start_blackjack(self):
-        self.game = Blackjack(random.Random(self.rng.random()))
-        self.game.start()
-        self.table_open = True
-        self._restart_timer = 0.0
-        self.log.debug(
-            "发牌：你 %d 点，庄家明牌 %d 点"
-            % (self.game.player_total, self.game.dealer_total))
+    def item_name(self, index):
+        """素材编号 -> 物品名。"""
+        names = {
+            tiles.BRANCH: "树枝",
+            tiles.IRON: "铁",
+        }
+        return names.get(index, "物品#%d" % index)
+
+    def enter_mirror(self):
+        """走到镜子：传送到 21 点小游戏界面。"""
+        from zhugongye.minigame import MiniGameView
+        self.log.debug("走进镜子，传送去 21 点")
+        game = MiniGameView(settings=self.settings, back_view=self)
+        self.window.show_view(game)
+
+
 
     # ---------------------------------------------------------- 更新
     def on_update(self, delta_time):
-        # 输入计时先跑，且不能因为牌局逻辑提前 return 而被跳过。
+        # 输入计时每帧都要跑，不能被别的逻辑提前 return 跳过。
         self._update_input()
-
-        if not (self.table_open and self.game and self.game.finished):
-            return
-        self._restart_timer += delta_time
-        if self._restart_timer >= RESTART_DELAY:
-            self.log.debug("隔 %.0f 秒，自动开新一局" % RESTART_DELAY)
-            was_on = self.switch_on
-            self.start_blackjack()
-            self.switch_on = was_on
 
     # ---------------------------------------------------------- 鼠标
     def on_mouse_motion(self, x, y, dx, dy):
         self.mouse = (x, y)
 
     def on_mouse_press(self, x, y, button, modifiers):
-        if button == arcade.MOUSE_BUTTON_LEFT:
-            if self._clicked_button(x, y):
-                return
-            self.cam.start_drag(x, y)
+        if button != arcade.MOUSE_BUTTON_LEFT:
+            return
+        # 先给背包/快捷栏，它们在最上层，不能穿透去拖地图。
+        if self._click_inventory(x, y):
+            return
+        if self._clicked_button(x, y):
+            return
+        self.cam.start_drag(x, y)
+
+    # ---------------------------------------------------------- 背包交互
+    def _hotbar_layout(self):
+        scale = self.ui_scale()
+        (ox, oy), total_w, size, gap = hotbar.hotbar_origin(
+            self.window.width, scale)
+        return ox, oy, size, gap
+
+    def _bag_layout(self):
+        """背包面板的位置：屏幕中间偏上。"""
+        scale = self.ui_scale()
+        size = hotbar.SLOT_SIZE * scale * 0.9
+        gap = hotbar.SLOT_GAP * scale
+        cols = 9
+        rows = 3
+        panel_w = cols * size + (cols - 1) * gap
+        panel_h = rows * size + (rows - 1) * gap
+        ox = (self.window.width - panel_w) / 2.0
+        # 格子从下往上排，所以起点要留出整个面板高度。
+        oy = self.window.height / 2.0 - panel_h / 2.0 - 60
+        return ox, oy, size, gap, cols, rows
+
+    def _click_inventory(self, x, y):
+        """点快捷栏或背包面板。返回是否消费了这次点击。"""
+        ox, oy, size, gap = self._hotbar_layout()
+        index = hotbar.hit_slot(x, y, 9, ox, oy, size, gap)
+        if index is not None:
+            self.inventory.click("hotbar", index)
+            return True
+
+        if self.bag_open:
+            box, boy, bsize, bgap, cols, rows = self._bag_layout()
+            index = hotbar.hit_slot(x, y, cols * rows, box, boy, bsize, bgap)
+            if index is not None:
+                self.inventory.click("bag", index)
+                return True
+            # 背包开着时，点面板外也把手上的东西收回。
+            if self.inventory.held is not None:
+                self.inventory.return_held()
+                return True
+        return False
+
+    def toggle_bag(self):
+        self.bag_open = not self.bag_open
+        if not self.bag_open and self.inventory.held is not None:
+            self.inventory.return_held()
+        self.log.debug("背包：%s" % ("打开" if self.bag_open else "关闭"))
 
     def on_mouse_drag(self, x, y, dx, dy, buttons, modifiers):
         if self.cam.dragging and (buttons & arcade.MOUSE_BUTTON_LEFT):
@@ -294,37 +414,7 @@ class MyGameView(arcade.View):
         if steps:
             self.cam.zoom_by(steps, (x, y))
 
-    def _clicked_button(self, x, y):
-        p = self.cam.camera.unproject((x, y))
-        wx, wy = p.x, p.y
-        cx = int(wx // tiles.CELL)
-        cy = self.map_h - 1 - int(wy // tiles.CELL)
-        if (cx, cy) == (BUTTON_HIT_CELL[0] + WALL_THICK,
-                        BUTTON_HIT_CELL[1] + WALL_THICK):
-            self.press_hit()
-            return True
-        if (cx, cy) == (BUTTON_STAND_CELL[0] + WALL_THICK,
-                        BUTTON_STAND_CELL[1] + WALL_THICK):
-            self.press_stand()
-            return True
-        return False
 
-    def press_hit(self):
-        if not self.table_open or self.game is None or self.game.finished:
-            self.log.add("现在没有牌局可以加牌。")
-            return
-        result = self.game.hit()
-        self.log.add("加牌，现在 %d 点。" % self.game.player_total)
-        if result:
-            self.log.debug(result)
-
-    def press_stand(self):
-        if not self.table_open or self.game is None or self.game.finished:
-            self.log.add("现在没有牌局可以停牌。")
-            return
-        result = self.game.stand()
-        self.log.add("停牌。")
-        self.log.debug(result)
 
     # ---------------------------------------------------------- 窗口
     def on_resize(self, width, height):
@@ -337,12 +427,12 @@ class MyGameView(arcade.View):
         self.cam.use()
         self.draw_room()
         self.draw_props()
-        self.draw_table()
+        self.draw_objects()
         self.draw_player()
-        self.draw_buttons()
 
         self.window.default_camera.use()
         self.draw_log()
+        self.draw_hud()
 
     def _blit(self, tex, cx, cy):
         left, bottom = self.cell_to_world(cx, cy)
@@ -350,105 +440,103 @@ class MyGameView(arcade.View):
             tex, arcade.LBWH(left, bottom, tiles.CELL, tiles.CELL))
 
     def draw_room(self):
-        cell = tiles.CELL
         arcade.draw_lbwh_rectangle_filled(
             0, 0, self.world_px[0], self.world_px[1],
             self.tiles.floor_colour)
+        # 墙体统一用 #843 砖墙。这素材的砖块之间是透空缝，所以先铺一层
+        # 深色底再叠砖纹，才不会从砖缝里看见地面。
+        cell = tiles.CELL
+        wall_colour = (44, 38, 54)
         for y in range(self.map_h):
             for x in range(self.map_w):
                 if self.is_wall(x, y):
-                    self._blit(self.tiles.wall(x, y, self.map_w, self.map_h),
-                               x, y)
+                    left, bottom = self.cell_to_world(x, y)
+                    arcade.draw_lbwh_rectangle_filled(
+                        left, bottom, cell, cell, wall_colour)
+                    self._blit(self.tiles.wall_tile, x, y)
         occupied = {tuple(self.player)}
-        if self.table_open and self.game is not None:
-            occupied |= self._card_cells()
         for (rx, ry) in self.decor:
             if (rx, ry) in occupied:
                 continue
             self._blit(self.tiles.deco, rx + WALL_THICK, ry + WALL_THICK)
 
+    def draw_objects(self):
+        """树和铁矿石。被瞄准时加一圈高亮，让「能打」看得出来。"""
+        facing = self.facing_cell()
+        for item in self.trees + self.ores:
+            cx, cy = item.cell
+            left, bottom = self.cell_to_world(cx, cy)
+            cell = tiles.CELL
+            tex = self.tiles.tree if isinstance(item, Tree) else self.tiles.iron_ore
+            if tuple(item.cell) == facing:
+                arcade.draw_lbwh_rectangle_filled(
+                    left - 3, bottom - 3, cell + 6, cell + 6, COLOUR_ACCENT)
+            arcade.draw_texture_rect(tex, arcade.LBWH(left, bottom, cell, cell))
+
+    def facing_cell(self):
+        """玩家正对着的那一格（用来提示「这里能打」）。"""
+        return tuple(self.player)
+
+    def draw_hud(self):
+        """底部快捷栏，以及拿在鼠标上的物品。"""
+        scale = self.ui_scale()
+        (ox, oy), total_w, size, gap = hotbar.hotbar_origin(
+            self.window.width, scale)
+        hotbar.draw_row(
+            self.inventory, "hotbar", ox, oy, self.tiles, self.text,
+            mouse=self.mouse, size=size, gap=gap)
+        hotbar.draw_held(
+            self.inventory.held, self.mouse, self.tiles, self.text, size=size)
+
+        if self.bag_open:
+            self.draw_bag()
+
+        self.text.label(
+            "回合 %d" % self.turns.turn,
+            self.window.width - 20, 20,
+            colour=COLOUR_DIM, size=15,
+            anchor_x="right", anchor_y="bottom")
+
+    def draw_bag(self):
+        """背包面板：半透明底 + 3x9 格。"""
+        ox, oy, size, gap, cols, rows = self._bag_layout()
+        panel_w = cols * size + (cols - 1) * gap
+        panel_h = rows * size + (rows - 1) * gap
+        arcade.draw_lbwh_rectangle_filled(
+            ox - 16, oy - 16, panel_w + 32, panel_h + 32, (16, 14, 22, 240))
+        arcade.draw_lbwh_rectangle_outline(
+            ox - 16, oy - 16, panel_w + 32, panel_h + 32, (110, 100, 128), 2)
+        self.text.label(
+            "背包", ox, oy + panel_h + 26,
+            colour=COLOUR_ACCENT, size=17,
+            anchor_x="left", anchor_y="bottom")
+        hotbar.draw_row(
+            self.inventory, "bag", ox, oy, self.tiles, self.text,
+            mouse=self.mouse, size=size, gap=gap, cols=cols)
+
     def draw_props(self):
-        """开关：素材本身偏暗，加一圈高亮描边才看得出在哪。"""
-        sx = SWITCH_CELL[0] + WALL_THICK
-        sy = SWITCH_CELL[1] + WALL_THICK
+        """楼梯和镜子：加一圈描边，深色地面上才看得出在哪。"""
         cell = tiles.CELL
-        tex = self.tiles.switch_on if self.switch_on else self.tiles.switch_off
-
-        left, bottom = self.cell_to_world(sx, sy)
-        ring = COLOUR_ACCENT if self.switch_on else (96, 86, 120)
-        arcade.draw_lbwh_rectangle_filled(
-            left - 3, bottom - 3, cell + 6, cell + 6, ring)
-        arcade.draw_lbwh_rectangle_filled(
-            left, bottom, cell, cell, self.tiles.floor_colour)
-        arcade.draw_texture_rect(tex, arcade.LBWH(left, bottom, cell, cell))
-
-        self.text.label("开关", left + cell / 2, bottom - 12,
-                        ring, 11, bold=True,
-                        anchor_x="center", anchor_y="center")
+        props = (
+            (STAIR_UP_CELL, self.tiles.stair_up, "上层"),
+            (STAIR_DOWN_CELL, self.tiles.stair_down, "下层"),
+            (MIRROR_CELL, self.tiles.mirror, "镜子"),
+        )
+        for (cx, cy), tex, label in props:
+            left, bottom = self.cell_to_world(cx + WALL_THICK, cy + WALL_THICK)
+            arcade.draw_lbwh_rectangle_filled(
+                left - 3, bottom - 3, cell + 6, cell + 6, (96, 86, 120))
+            arcade.draw_lbwh_rectangle_filled(
+                left, bottom, cell, cell, self.tiles.floor_colour)
+            arcade.draw_texture_rect(tex, arcade.LBWH(left, bottom, cell, cell))
+            self.text.label(label, left + cell / 2, bottom - 12,
+                            COLOUR_ACCENT, 11, bold=True,
+                            anchor_x="center", anchor_y="center")
 
     def draw_player(self):
         self._blit(self.tiles.player,
                    self.player[0] + WALL_THICK,
                    self.player[1] + WALL_THICK)
-
-    def _table_origin(self):
-        return (SWITCH_CELL[0] + WALL_THICK - 5,
-                SWITCH_CELL[1] + WALL_THICK - 3)
-
-    def _card_cells(self):
-        cells = set()
-        if self.game is None:
-            return cells
-        bx = SWITCH_CELL[0] - 5
-        by = SWITCH_CELL[1] - 3
-        for i in range(len(self.game.player)):
-            cells.add((bx + i, by))
-        for i in range(len(self.game.dealer)):
-            cells.add((bx + i, by + 2))
-        return cells
-
-    def draw_table(self):
-        if not self.table_open or self.game is None:
-            return
-        cell = tiles.CELL
-        bx, by = self._table_origin()
-        for i, (suit, rank) in enumerate(self.game.player):
-            self._blit(self.tiles.cards[(suit, rank)], bx + i, by)
-        done = self.game.finished
-        for i, (suit, rank) in enumerate(self.game.dealer):
-            if i > 0 and not done:
-                left, bottom = self.cell_to_world(bx + i, by + 2)
-                arcade.draw_lbwh_rectangle_filled(
-                    left, bottom, cell, cell, (70, 56, 92))
-                continue
-            self._blit(self.tiles.cards[(suit, rank)], bx + i, by + 2)
-        left, bottom = self.cell_to_world(bx, by - 1)
-        self.text.label("你 %d 点" % self.game.player_total, left, bottom,
-                        COLOUR_ACCENT, 14, bold=True)
-        left, bottom = self.cell_to_world(bx, by + 4)
-        shown = ("%d 点" % self.game.dealer_total) if done else "?"
-        self.text.label("庄家 " + shown, left, bottom, COLOUR_DIM, 14, bold=True)
-        if self.game.finished:
-            left, bottom = self.cell_to_world(bx, by - 2)
-            self.text.label(self.game.result, left, bottom, COLOUR_ACCENT, 13)
-
-    def draw_buttons(self):
-        """两个 760 按钮。
-
-        760 号素材本身是米白底色，浅色字会糊成一片，所以文字用深色。
-        """
-        cell = tiles.CELL
-        for (bx, by), label in (
-            (BUTTON_HIT_CELL, BUTTON_HIT_LABEL),
-            (BUTTON_STAND_CELL, BUTTON_STAND_LABEL),
-        ):
-            cx, cy = bx + WALL_THICK, by + WALL_THICK
-            left, bottom = self.cell_to_world(cx, cy)
-            arcade.draw_texture_rect(
-                self.tiles.button, arcade.LBWH(left, bottom, cell, cell))
-            self.text.label(label, left + cell / 2, bottom + cell / 2,
-                            COLOUR_ON_LIGHT, 17, bold=True,
-                            anchor_x="center", anchor_y="center")
 
     def draw_log(self):
         win_w, win_h = arcade.get_window().size

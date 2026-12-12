@@ -189,3 +189,66 @@ Node 的 `fetch` 不行。
 
 **正确**：抓 GitHub 用 `curl.exe -s --ssl-no-revoke <url>`。
 Arcade 的 API 更该直接读 `.venv-new/Lib/site-packages/arcade/`，比网页全。
+
+---
+
+## 本轮新增
+
+### 子 agent 在 plan mode 下无法改文件
+
+**现象**：`subagent` 派出去只交回一份方案，一个字都没写。
+
+**根因**：子 agent 调 `exit_plan_mode` 会被拒：
+`human interaction is unavailable while the calling agent is owned by
+another live agent`。它没有审批通道，只能停在计划模式。
+
+**正确**：在 plan mode 下，**主会话自己动手**，别指望子 agent 落地。
+子 agent 仍适合做「勘察 + 出方案」，它们的产出交给主会话执行。
+
+### Camera2D.projection 的 setter 会乘上 zoom
+
+**现象**：窗口尺寸变几次之后，缩放系数越来越偏。
+
+**根因**：`projection` 的 setter 内部会把矩形乘上当前 `camera.zoom`，
+于是「基准投影」被永久改掉。
+
+**正确**：赋基准投影前先把 zoom 归 1，赋完再恢复。
+
+```python
+zoom = self._zoom
+self.camera.zoom = 1.0
+self.camera.projection = rect
+self.camera.zoom = zoom
+```
+
+### 锚点缩放和 clamp 会打架
+
+**现象**：测缩放锚点时误差几百像素。
+
+**根因**：`clamp()` 在地图比视口小时会强行居中，把锚点补偿覆盖掉。
+这不是 bug，是边界规则的正常行为。
+
+**正确**：测纯数学用足够大的地图（比如 8000×6000）；真实地图上要接受
+「贴边时无法保持锚点」这个限制。
+
+### #843 砖墙的砖缝是透空的
+
+**现象**：平铺砖墙后从砖缝里看见地面，像墙漏光。
+
+**根因**：#843 每 4 行就有 1 行完全透明（砖块之间的灰缝）。
+
+**正确**：先铺一层深色实底再叠砖纹。
+
+```python
+arcade.draw_lbwh_rectangle_filled(left, bottom, cell, cell, (44, 38, 54))
+self._blit(self.tiles.wall_tile, x, y)
+```
+
+### 房间必须小于视口才看得见墙
+
+**现象**：开局画面里一片地面，找不到墙。
+
+**根因**：1280×720 窗口、CELL=48 时只能看到 26×15 格。
+原来房间 40×24，玩家在正中离墙 12 格，墙全在视野外。
+
+**正确**：房间（含墙）不超过 26×15。现在是 22×13 + 一圈墙 = 24×15。

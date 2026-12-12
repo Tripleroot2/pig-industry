@@ -18,10 +18,11 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
 import arcade
 
+from zhugongye import tiles
 from zhugongye.config import Settings
 from zhugongye.menu import BindView, MainMenuView, SettingsView, ThemeView
 from zhugongye.view import SCREEN_HEIGHT, SCREEN_TITLE, SCREEN_WIDTH, MyGameView
-from zhugongye.world import SWITCH_CELL
+from zhugongye.world import MIRROR_CELL
 
 OUT = pathlib.Path(__file__).resolve().parents[1] / "docs" / "screens"
 
@@ -45,18 +46,33 @@ class Shooter(arcade.Window):
 
         game = MyGameView()
         game.settings = self.settings
-        sx, sy = SWITCH_CELL
-        while tuple(game.player) != (sx, sy):
-            dx = 1 if sx > game.player[0] else (-1 if sx < game.player[0] else 0)
-            dy = 1 if sy > game.player[1] else (-1 if sy < game.player[1] else 0)
-            game.try_move(dx, dy)
+        # 先塞点东西进背包，截图才能看出快捷栏和数量。
+        game.inventory.add(tiles.BRANCH, 12)
+        game.inventory.add(tiles.IRON, 5)
+        game.inventory.add(tiles.BRANCH, 64)
+        game.turns.turn = 7
+
+        # 背包面板单独来一张，得先打开。
+        game_bag = MyGameView()
+        game_bag.settings = self.settings
+        game_bag.inventory.add(tiles.BRANCH, 12)
+        game_bag.inventory.add(tiles.IRON, 5)
+        game_bag.inventory.hotbar[3] = None
+        game_bag.inventory.add(tiles.BRANCH, 64)
+        game_bag.bag_open = True
+        game_bag.turns.turn = 7
+
+        from zhugongye.minigame import MiniGameView
+        mg = MiniGameView(settings=self.settings, back_view=game)
 
         self.jobs = [
             ("main-menu", menu),
             ("settings", sv),
             ("binds", bv),
             ("theme", tv),
-            ("game-blackjack", game),
+            ("game-room", game),
+            ("game-bag", game_bag),
+            ("minigame", mg),
         ]
 
     def shoot(self, name):
