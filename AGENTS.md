@@ -1,220 +1,159 @@
 # AGENTS.md —— 给 AI 助手的项目指导
 
-这个文件是给接手本项目的 AI 助手看的。开工前先读完。
+开工前读完这个文件（它每次会话自动加载，务必保持简短）。
+更细的内容在引用文档里，**按需再读**，不要一开始全读。
+
+| 要做什么 | 读哪里 |
+|---|---|
+| 改代码前先了解结构 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
+| 动手前扫一眼已知的坑 | [`docs/PITFALLS.md`](docs/PITFALLS.md) |
+| 查素材编号 | [`docs/atlas/README.md`](docs/atlas/README.md) |
+| 上一轮做到哪了 | [`docs/DEVLOG.md`](docs/DEVLOG.md) |
 
 ---
 
-# 第一条：不要闭门造车
+## 一、不要闭门造车
 
-**这个项目不是为了重复造轮子，也不是为了探索"更有特色"的代码实现方式。**
+**这个项目不是为了重复造轮子，也不是为了探索「更有特色」的实现方式。**
 
-遇到**不那么定制化**的需求——做个主菜单、做个按钮、做个输入框、做个滑块、
-做个文件选择、做个弹窗、做个滚动列表、做个 UI 布局——**先去查现成的**：
+做 UI、主菜单、按钮、输入框、滑块、弹窗、滚动列表这类**不那么定制化**的需求，
+先去查现成的：
 
 1. **先看所引用库的官方文档和自带示例**
-   - 本项目用 Arcade，先看 `arcade.gui` 里有什么。
-     ```python
-     import arcade.gui
-     print([n for n in dir(arcade.gui) if n.startswith("UI")])
-     ```
-   - Arcade 的官方示例就在本地，直接读源码：
-     `.venv-new/Lib/site-packages/arcade/examples/`
-   - 官方文档：<https://api.arcade.academy>（Cloudflare 挡 web_fetch 时，
-     **直接读本地 site-packages 里的源码和 docstring**，比搜网页更可靠）
-
-2. **再看 GitHub 上有没有现成实现可以照抄**
-   - 搜 `python arcade <你要做的东西> example github`
-   - 官方仓库 <https://github.com/pythonarcade/arcade> 的
-     `arcade/examples/` 和 `arcade/gui/` 目录
-
+   - `arcade.gui` 里有 `UIAnchorLayout` / `UIBoxLayout` / `UITextureButton` / `UIInputText` 等
+   - 官方示例就在本地：`.venv-new/Lib/site-packages/arcade/examples/`
+   - 文档站被 Cloudflare 挡时，**直接读 site-packages 的源码和 docstring**，比搜网页可靠
+2. **再看 GitHub 有没有能照抄的**
+   - 抓 GitHub 用 `curl.exe -s --ssl-no-revoke <url>`（`web_fetch` 抓不到，原因见 PITFALLS）
 3. **都没有，才自己写**
 
-自己硬写 UI 的代价是实测过的：手算坐标那一版主菜单，文字全部偏移到按钮右侧，
-主题页溢出、按钮边框压坏、构建直接崩溃——一共 6 个 bug，跑了七八轮才修完。
-换成官方的 `UIAnchorLayout` + `UITextureButton` 之后一次就对。
+代价是实测的：手算坐标那版 UI 出了 6 个 bug，跑了七八轮；
+换官方 `UIAnchorLayout` + `UITextureButton` 之后一次就对。
 
 **省 token 的做法不是少查，是少返工。**
 
 ---
 
-# 第二条：静默测试 ≠ 能看见画面
+## 二、任务怎么分派
 
-`arcade.Window(..., visible=False)` 不弹窗，但你**看不到任何东西**。
-"没报错"不等于"画对了"。上一版主菜单就是这样：测试全绿，实际一团糟。
+```
+用户 ──提需求──► 主会话（拆分 + 派活 + 验收）
+                     │
+                     ├──► 子 agent A（一个独立小任务）
+                     ├──► 子 agent B
+                     └──► 主会话自己检查完成情况
+                              │
+                              ▼
+                        用户验收 + 给指导
+```
 
-**视觉问题必须看像素。** 用 `tools/screenshot.py`：
+### 主会话负责
+
+- **拆分任务**：一次子 agent 只派**一个**独立任务，能独立验证
+- **写清约束**：给子 agent 的 prompt 必须自包含——
+  它看不到对话历史，要告诉它：改哪个文件、不许碰什么、验收标准是什么
+- **划清写入范围**：多个子 agent 并行时，写文件的路径不能重叠
+- **检查完成情况**：子 agent 说「做完了」不算数，主会话要自己跑一遍验证
+
+### 子 agent 负责
+
+- 只做被派的那一件事，不改无关文件
+- 做完报告：改了什么、怎么验证的、有什么没验证
+
+### 用户负责
+
+- **最终验收**，判断做得对不对、要不要调方向
+- 主会话不要替用户做「这样就行了」的判断
+
+### 给子 agent 的 prompt 模板
+
+```
+【背景】猪工业，Arcade 3.x 的 2D 游戏，代码在 zhugongye/。
+【任务】<一句话说清要做什么>
+【涉及文件】<只改这些>；<不许碰的也写出来>
+【约束】<必须遵守的规则，例如"素材编号只能出现在 tiles.py">
+【验收】<用什么命令/什么现象证明做对了>
+【不许】不要重构无关代码，不要新增依赖，不要改别的界面。
+```
+
+---
+
+## 三、视觉问题必须看像素
+
+`visible=False` 只证明「没抛异常」，不证明「画对了」。
 
 ```bash
 .venv-new\Scripts\python.exe -m tools.screenshot
 ```
 
-输出到 `docs/screens/`，然后用 `read_image` 看。
+输出到 `docs/screens/`，然后**打开图看**。没看过就别交付。
 
-## 截图三坑（都踩过）
+截图三个坑（`dispatch_event` 无效、`get_image` 要在 flip 前、HiDPI 2 倍尺寸）
+见 [`docs/PITFALLS.md`](docs/PITFALLS.md)。
 
-1. **必须走正常主循环。**
-   `window.dispatch_event("on_draw")` **不会**调用 `View.on_draw`（实测命中数 0）。
-   手动调用 `view.on_draw()` 只会污染缓冲区，截出来全黑。
-
-2. **`arcade.get_image()` 必须在 `flip()` 之前调用。**
-   flip 会交换前后缓冲，之后读到的是空的后缓冲。
-
-3. **HiDPI 下 `get_image()` 返回 2 倍尺寸**（600×400 的窗口返回 1200×800），
-   要缩回逻辑尺寸。
-
-## 窗口测试的边界
-
-静默窗口（`visible=False`）可以适量开，不会抢焦点。
-但**不允许**几十次反复开关进程。验收一轮开 3~5 次就够了。
+**窗口测试边界**：静默窗口可以适量开（不抢焦点），但验收一轮开 3~5 次就够，
+不许几十次反复开关进程。
 
 ---
 
-# 第三条：Arcade 的坑（已验证，直接照做）
+## 四、每轮对话必须写开发日志
 
-## 文字居中用 anchor，不要用 width + align
+**这是硬性要求，不是可选项。**
 
-```python
-# 错：x 是排版框左边缘，不是中心，文字会整体右移半个框宽
-arcade.Text("开始游戏", cx, cy, width=300, align="center")
+每轮结束前，往 [`docs/DEVLOG.md`](docs/DEVLOG.md) **追加**一条，格式：
 
-# 对：
-arcade.Text("开始游戏", cx, cy, anchor_x="center", anchor_y="center")
+```markdown
+## 第 N 轮 · YYYY-MM-DD · <一句话标题>
+
+**改了什么**
+- ...
+
+**为什么**
+- ...
+
+**验证**
+- 跑了什么、结果如何、哪些没验证
+
+**踩的坑**
+- ...（有就写，并同步到 PITFALLS.md）
+
+**下一步 / 待确认**
+- ...
 ```
 
-实测 `Text("ABCDE", 100, 200, width=300, align="center")` → `left=100, right=400`。
-
-## NinePatchTexture 的四个参数是**边框宽度**，不是坐标
-
-```python
-# 错：把整格当边框，图会被压坏
-arcade.gui.NinePatchTexture(left=0, right=16, top=16, bottom=0, texture=t)
-
-# 对：C=5 是边框宽度（5+6+5=16，正好铺满一格）
-arcade.gui.NinePatchTexture(left=5, right=5, top=5, bottom=5, texture=t)
-```
-
-## UITextureButton 的 style 必须按状态分组
-
-```python
-S = arcade.gui.UITextureButtonStyle
-
-# 错：扁平字段 → ValueError: No style found for state normal
-style = {"font_size": 16, "font_color": (255, 255, 255)}
-
-# 对：
-style = {
-    "normal": S(font_size=16, font_color=...),
-    "hover":  S(font_size=16, font_color=...),
-    "press":  S(font_size=16, font_color=...),
-    "disabled": S(font_size=16, font_color=...),
-}
-```
-
-## 按键名要用 pyglet
-
-```python
-arcade.key.name(sym)                       # 不存在！AttributeError
-from pyglet.window import key as pkey
-pkey.symbol_string(sym)                    # "W" / "F1" / "SPACE"
-```
-
-## arcade.Texture 只吃 RGBA
-
-```python
-Image.new("RGB", ...)   # ValueError: Image mode is not RGBA
-Image.new("RGBA", ...)  # 对
-```
-
-## draw_text 每帧重建字形会告警
-
-用 `arcade.Text` 对象缓存，或 `zhugongye/ui.py` 里的 `TextCache`。
-
-## 全屏不要传尺寸
-
-```python
-window.set_fullscreen(True)          # 对：保持 Windows 分辨率不变
-window.set_fullscreen(True, width=1920, height=1080)   # 会切显示器分辨率
-```
-
-## 窗口缩放后相机要手动更新
-
-`camera.match_window()` 读的是 `window.rect`，某些时机还没更新。
-直接赋 viewport / projection / scissor 更可靠，见 `zhugongye/camera.py`。
+日志是给**下一个会话的自己**看的——那时候这次对话的上下文已经没了。
 
 ---
 
-# 第四条：素材怎么沟通
+## 五、素材不要猜
 
-**不要猜素材编号。** 猜错过很多次。
+猜编号猜错过很多次。
 
 - 全编号总表：`docs/atlas/sheet-colored.png`（Kenney 原图 49×22 排布）
 - 编号规则：`row, col = divmod(index, 49)`
-- 详细说明：`docs/atlas/README.md`
+- **改素材前，先用编号渲染一张 PNG 给用户看，确认后再写进游戏**
 
-**改素材前，先用编号渲染一张 PNG 给用户看，确认后再写进游戏。**
-把错误暴露在图片阶段，而不是等跑起来才发现整张图诡异。
-
-## 已验证的素材编号
-
-| 用途 | 编号 | 说明 |
-|---|---|---|
-| 标准墙体 | 18,19,20,67,68,69,116,117,118 | 九宫格，见下 |
-| 标准地面 | 0 | **100% 透明的空图**，等于"纯色填充" |
-| 地面装饰 | 1 | |
-| 开关 开/关 | 493 / 494 | |
-| 按钮底 | 760 | 米白底，上面必须用深色字 |
-| 扑克牌 | 804/853/902/951 起各 13 张 | 红心/方片/黑桃/梅花，A→K |
-| 主题格 | 440,489,…,1077（14 个） | 列步长 49 |
-
-## 墙体是九宫格，且实线边朝**外**
-
-实测每格的实线边：
-
-```
-#18 上+左   #19 上    #20 上+右
-#67 左      #68 无    #69 右
-#116 下+左  #117 下   #118 下+右
-```
-
-房间的墙要把这面朝**屋内**，所以整张九宫格**旋转 180°** 再用：
-
-```
-房间左上角 -> #118    上边 -> #117    右上角 -> #116
-房间左边   -> #69     内部 -> #68     右边   -> #67
-房间左下角 -> #20     下边 -> #19     右下角 -> #18
-```
-
-代码：`tiles.border_index(x, y, w, h)`
-
-## 主题格用「#」字切九宫格
-
-`CORNER = 5`（5+6+5=16）。四角固定不拉伸，四边单向拉伸，中心双向拉伸。
-代码：`zhugongye/themes.py`
+已验证的编号和墙体朝向见 [`docs/PITFALLS.md`](docs/PITFALLS.md)。
 
 ---
 
-# 第五条：视觉对比度
+## 六、不变量
 
-素材原色是米白 `#cfc6b8`——**浅色底**。
-在浅色素材上写浅色字 = 看不见。
+改代码时**必须保持**：
 
-按钮文字颜色要按底色亮度自动选，见 `menu.py` 的 `text_colour_for()`。
-画在 760 号按钮上的字用 `COLOUR_ON_LIGHT`。
-
----
-
-# 第六条：别忘了更新文档
-
-改了玩家可见的行为，就更新 `README.md`：
-操作表、玩法、结构、踩过的坑。
+1. `blackjack.py` 不许 import arcade —— 保持可单测
+2. 素材编号只出现在 `tiles.py`，别处一律用名字
+3. 菜单层不跟随相机，一律用 `default_camera`
+4. `TileSet` 构造失败要回亮紫，不许崩
+5. `settings.json` 读写失败不许崩
 
 ---
 
-# 交付前自检
+## 交付前自检
 
 ```bash
 .venv-new\Scripts\python.exe -m compileall -q zhugongye tools
 .venv-new\Scripts\python.exe -m tools.screenshot
 ```
 
-然后**打开 `docs/screens/` 里的图看一眼**。没看过就别交付。
+然后打开 `docs/screens/` 看一眼，再写 DEVLOG，最后交付。
