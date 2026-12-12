@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import random
+import time
 
 import arcade
 
@@ -68,6 +69,14 @@ class MyGameView(arcade.View):
         self.table_open = False
         self._restart_timer = 0.0
 
+        # 输入状态：按住的键、待定的方向（用于斜向判定）、连发计时。
+        #: 正在按着的方向键 -> 方向向量。
+        self._held = {}
+        #: (方向, 截止时刻)：等一会儿看有没有第二个方向键凑成斜向。
+        self._pending = None
+        #: 下次连发行动的时刻；None 表示没在连发。
+        self._repeat_at = None
+
         self.cam = DragCamera(*self.world_px)
         self.cam.on_resize()
         px, py = self.cell_to_world(*PLAYER_CELL)
@@ -103,6 +112,10 @@ class MyGameView(arcade.View):
         return max(0.75, min(1.35, s))
 
     # ---------------------------------------------------------- 输入
+    def now(self) -> float:
+        """当前时刻（秒）。抽出来是为了测试时能塞假时钟。"""
+        return time.perf_counter()
+
     def on_key_press(self, symbol, modifiers):
         s = self.settings
         if symbol == s.key_for("menu"):
@@ -132,8 +145,80 @@ class MyGameView(arcade.View):
         elif symbol == s.key_for("right"):
             delta = (1, 0)
         if delta is not None:
-            self.try_move(delta[0], delta[1])
-            self.follow_player()
+            self._direction_pressed(symbol, delta)
+
+    def on_key_release(self, symbol, modifiers):
+        self._held.pop(symbol, None)
+        if not self._held:
+            self._repeat_at = None
+
+    # ---------------------------------------------------------- 方向输入
+    def _direction_pressed(self, symbol, delta):
+        """方向键按下。
+
+        只看单个键立即走会没法斜向移动，所以先压一会儿：等到宽容时间过期
+        还没等到第二个键，才算单方向。第二个键在宽容时间内按到、且两个方向
+        垂直，就合并成斜向，只走一格（消耗 1 回合）。
+        """
+        if symbol in self._held:
+            # 系统重复触发，节奏交给我们自己的连发计时管。
+            return
+        self._held[symbol] = delta
+        now = self.now()
+
+        if self._pending is not None:
+            other, deadline = self._pending
+            perpendicular = (other[0] == 0) != (delta[0] == 0)
+            if now <= deadline and perpendicular:
+                merged = (other[0] + delta[0], other[1] + delta[1])
+                self._pending = None
+                self._go(merged)
+                self._repeat_at = now + self.settings.repeat_delay_ms / 1000.0
+                return
+            # 凑不成斜向，把之前压着的那个方向先兑现。
+            self._pending = None
+            self._go(other)
+
+        self._pending = (delta, now + self.settings.diagonal_ms / 1000.0)
+        self._repeat_at = None
+
+    def _go(self, delta):
+        """走一格（或攻击），然后让镜头跟上。"""
+        self.try_move(delta[0], delta[1])
+        self.follow_player()
+
+    def _held_delta(self):
+        """当前按住的方向合并后的方向向量。"""
+        if not self._held:
+            return None
+        dx = sum(d[0] for d in self._held.values())
+        dy = sum(d[1] for d in self._held.values())
+        if dx == 0 and dy == 0:
+            return None
+        return (max(-1, min(1, dx)), max(-1, min(1, dy)))
+
+    def _update_input(self):
+        """推进斜向判定与连发。不消耗回合的东西不进这里。"""
+        now = self.now()
+        if self._pending is not None:
+            delta, deadline = self._pending
+            if now >= deadline:
+                self._pending = None
+                self._go(delta)
+                self._repeat_at = now + self.settings.repeat_delay_ms / 1000.0
+                return
+
+        if self._repeat_at is None:
+            return
+        if now < self._repeat_at:
+            return
+        delta = self._held_delta()
+        if delta is None:
+            self._repeat_at = None
+            return
+        self._go(delta)
+        # 用当前时刻推下次，而不是累加，掉帧时不会连发好几步。
+        self._repeat_at = now + self.settings.repeat_interval_ms / 1000.0
 
     def open_menu(self):
         from zhugongye.menu import MainMenuView
@@ -173,6 +258,9 @@ class MyGameView(arcade.View):
 
     # ---------------------------------------------------------- 更新
     def on_update(self, delta_time):
+        # 输入计时先跑，且不能因为牌局逻辑提前 return 而被跳过。
+        self._update_input()
+
         if not (self.table_open and self.game and self.game.finished):
             return
         self._restart_timer += delta_time
@@ -201,8 +289,10 @@ class MyGameView(arcade.View):
             self.cam.stop_drag()
 
     def on_mouse_scroll(self, x, y, scroll_x, scroll_y):
-        pos = self.cam.camera.position
-        self.cam.set_position(pos.x + scroll_x * 80, pos.y - scroll_y * 80)
+        """滚轮缩放，以鼠标位置为锚点。缩放不消耗回合。"""
+        steps = scroll_y or scroll_x
+        if steps:
+            self.cam.zoom_by(steps, (x, y))
 
     def _clicked_button(self, x, y):
         p = self.cam.camera.unproject((x, y))

@@ -48,6 +48,26 @@ SWITCH_OFF = 494
 #: 按钮底图。
 BUTTON_TILE = 760
 
+# ---------------------------------------------------------------- 场景物件
+#: 标准墙：米色砖块。房间外墙统一用它，不再用上面的 9 宫格墙体。
+WALL_TILE = 843
+
+#: 楼梯：上楼 / 下楼。
+STAIR_UP = 296
+STAIR_DOWN = 297
+
+#: 镜子：走上去传送到小游戏界面。
+MIRROR = 392
+
+#: 可砍伐的树。
+TREE = 51
+#: 铁矿石（可挖）。
+IRON_ORE = 103
+
+#: 掉落物图标。
+BRANCH = 1013
+IRON = 965
+
 # ---------------------------------------------------------------- 扑克牌
 # 图集里是 4 行 x 13 张，每行一个花色，从 A 到 K 连续编号。
 #    804..816  红心  A..K
@@ -100,6 +120,45 @@ def tint(image, colour):
     solid = Image.new("RGBA", image.size, tuple(colour) + (255,))
     solid.putalpha(mask)
     return solid
+
+
+#: 铁的颜色：冷灰。
+IRON_COLOUR = (154, 163, 173)
+
+#: #965 原图是一个红桶，桶身上有一个 2x2 的方孔（x=10,11 / y=5,6，0 基）。
+#: 这是整张图里唯一被红色四面包住的 2x2 空块，四周颜色都是 (230, 72, 46)。
+#: 做铁的时候要把这个方孔补上，否则看着像个半成品。
+IRON_NOTCH = ((10, 5), (11, 5), (10, 6), (11, 6))
+
+
+def _fill_holes(image, cells):
+    """用四邻的不透明像素把指定的透明格子填满。
+
+    四邻都透明时跳过，保证不会凭空造出孤立的色块。
+    """
+    image = image.convert("RGBA")
+    px = image.load()
+    width, height = image.size
+    for x, y in cells:
+        if px[x, y][3] != 0:
+            continue
+        neighbours = []
+        for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+            if 0 <= nx < width and 0 <= ny < height and px[nx, ny][3] != 0:
+                neighbours.append(px[nx, ny])
+        if not neighbours:
+            continue
+        r = sum(c[0] for c in neighbours) // len(neighbours)
+        g = sum(c[1] for c in neighbours) // len(neighbours)
+        b = sum(c[2] for c in neighbours) // len(neighbours)
+        px[x, y] = (r, g, b, 255)
+    return image
+
+
+def iron_image():
+    """#965 改造成铁：补掉方孔，再换成冷灰色。"""
+    image = _fill_holes(cell_image(IRON), IRON_NOTCH)
+    return tint(image, IRON_COLOUR)
 
 
 def texture(image) -> arcade.Texture:
@@ -167,6 +226,21 @@ class TileSet:
         self.switch_on = safe(SWITCH_ON)
         self.switch_off = safe(SWITCH_OFF)
         self.button = safe(BUTTON_TILE)
+
+        # 场景物件
+        self.wall_tile = safe(WALL_TILE)
+        self.stair_up = safe(STAIR_UP)
+        self.stair_down = safe(STAIR_DOWN)
+        self.mirror = safe(MIRROR)
+        self.tree = safe(TREE)
+        self.iron_ore = safe(IRON_ORE)
+        self.branch = safe(BRANCH)
+
+        # 铁要改色 + 补洞，走单独一条路径。
+        try:
+            self.iron = texture(iron_image())
+        except Exception:  # noqa: BLE001 - 兜底
+            self.iron = texture(fallback_img)
 
         self.cards = {}
         for suit in CARD_BASE:

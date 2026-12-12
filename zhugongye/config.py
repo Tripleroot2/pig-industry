@@ -67,6 +67,20 @@ def key_name(symbol: int) -> str:
     return name.replace("_", " ").title()
 
 
+# ---------------------------------------------------------------- 手感参数
+#: 斜向移动的宽容时间（毫秒）：两个方向键按下时间差在此之内算斜向。
+DEFAULT_DIAGONAL_MS = 60.0
+#: 按住方向键后，过多久开始连续行动（毫秒）。
+DEFAULT_REPEAT_DELAY_MS = 250.0
+#: 连续行动之间的间隔（毫秒）。
+DEFAULT_REPEAT_INTERVAL_MS = 120.0
+
+#: 可调范围：(最小, 最大)。
+DIAGONAL_RANGE = (0.0, 300.0)
+REPEAT_DELAY_RANGE = (0.0, 1000.0)
+REPEAT_INTERVAL_RANGE = (20.0, 500.0)
+
+
 # ---------------------------------------------------------------- 标签
 #: UI 标签 -> 默认主题样式。数值是 THEME_TILES 的下标。
 TAGS = {
@@ -101,6 +115,24 @@ class Settings:
         self.binds = dict(DEFAULT_BINDS)
         self.tag_tiles = dict(DEFAULT_TAG_TILES)
         self.tag_colours = dict(DEFAULT_TAG_COLOURS)
+        #: 手感参数，单位毫秒。
+        self.diagonal_ms = DEFAULT_DIAGONAL_MS
+        self.repeat_delay_ms = DEFAULT_REPEAT_DELAY_MS
+        self.repeat_interval_ms = DEFAULT_REPEAT_INTERVAL_MS
+
+    # ------------------------------------------------------------ 数值
+    @staticmethod
+    def _number(raw, key, default, bounds):
+        """从 raw 里取一个数字：只认有限的 int/float，越界就夹回范围。"""
+        value = raw.get(key, default)
+        # bool 是 int 的子类，要单独挡掉，否则 True 会变成 1。
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            return default
+        value = float(value)
+        if value != value or value in (float("inf"), float("-inf")):
+            return default
+        low, high = bounds
+        return max(low, min(high, value))
 
     # ------------------------------------------------------------ 存取
     @classmethod
@@ -121,6 +153,12 @@ class Settings:
         for tag, value in raw.get("tag_colours", {}).items():
             if tag in TAGS and (value is None or isinstance(value, str)):
                 s.tag_colours[tag] = value
+        s.diagonal_ms = cls._number(
+            raw, "diagonal_ms", s.diagonal_ms, DIAGONAL_RANGE)
+        s.repeat_delay_ms = cls._number(
+            raw, "repeat_delay_ms", s.repeat_delay_ms, REPEAT_DELAY_RANGE)
+        s.repeat_interval_ms = cls._number(
+            raw, "repeat_interval_ms", s.repeat_interval_ms, REPEAT_INTERVAL_RANGE)
         return s
 
     def save(self) -> None:
@@ -130,6 +168,9 @@ class Settings:
             "binds": self.binds,
             "tag_tiles": self.tag_tiles,
             "tag_colours": self.tag_colours,
+            "diagonal_ms": self.diagonal_ms,
+            "repeat_delay_ms": self.repeat_delay_ms,
+            "repeat_interval_ms": self.repeat_interval_ms,
         }
         try:
             PATH.write_text(
